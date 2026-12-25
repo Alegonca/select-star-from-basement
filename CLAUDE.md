@@ -68,6 +68,11 @@ them are rows of the `characters` cabinet; twelve can be met (`TALK TO <name>`, 
 a pixel portrait (`portraits.py`) and an autograph for the book (`AUTOGRAPHS`, no XP). They may be funny and are
 never the culprit of anything. Never base one on a real person, or on a character from a film, series or game.
 
+The browser version (`web/`, made by `uv run web/build.py`, served by GitHub Pages after every
+push to main) runs this same `adventure.py`; `web/web.py` stands in for the terminal. Nothing in
+the game knows about it: keep `ask`, `input` and `pause` calls inside methods of `Game`, call them
+through `self`, and it goes on working. Its DuckDB is older (1.5.1) than the one players install.
+
 ## Data
 
 - Everything in `records/*.json` is invented by `make_records.py` from a fixed seed and is

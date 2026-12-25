@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SELECT * FROM BASEMENT</title>
+<meta name="description" content="A text adventure that teaches SQL, on the invented records of an 80s investment house that does not exist. Play it in your browser: nothing to install.">
+<meta property="og:title" content="SELECT * FROM BASEMENT">
+<meta property="og:description" content="A text adventure that teaches SQL. Nothing to install.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://alegonca.github.io/select-star-from-basement/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath fill='%2307130b' d='M0 0h9v9H0z'/%3E%3Cpath fill='%23ffb627' d='M4 1h1v7H4zM1 4h7v1H1zM2 2h1v1H2zM3 3h1v1H3zM6 2h1v1H6zM5 3h1v1H5zM3 5h1v1H3zM2 6h1v1H2zM5 5h1v1H5zM6 6h1v1H6z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: VT323; src: url(vt323.woff2) format("woff2"); font-display: block }
+@font-face { font-family: Box; src: url(box.woff2) format("woff2"); font-display: block }
+:root { color-scheme: dark; --bg: #07130b; --g: #2cb85a; --b: #8dffa9; --a: #ffb627; --d: #1d8440; --r: #ff6b57; --size: 20px }
+* { box-sizing: border-box }
+html, body { margin: 0; height: 100%; background: #020603; overflow: hidden }
+body { font: var(--size)/1 VT323, Box, "Courier New", monospace; color: var(--g); height: var(--tall, 100dvh); display: flex; flex-direction: column }
+button, input, textarea { font: inherit; color: inherit }
+button { background: none; border: 1px solid var(--d); padding: 0 12px; min-height: 36px; cursor: pointer; white-space: nowrap }
+button:hover { background: #0e2a17; color: var(--b) }
+a { color: var(--g); margin-right: 6px } a:hover { color: var(--b) }
+:focus-visible { outline: 2px solid var(--a); outline-offset: 1px }
+header { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 12px; font-size: 20px; background: #0b1d11; border-bottom: 1px solid #14401f }
+header b { font-weight: 400; color: var(--b); margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#screen { flex: 1; min-height: 0; overflow: auto; background: var(--bg); position: relative; overscroll-behavior: contain; scrollbar-color: #14401f transparent }
+#tube { width: max-content; min-width: 100%; padding: 12px calc((100% - var(--cols, 100) * 1ch) / 2) 16px }
+#log, #now { white-space: pre; font-variant-ligatures: none }
+#log div, #now div { height: 1em }
+#log .fold { height: auto; white-space: pre-wrap; max-width: 60ch }
+.g { color: var(--g) } .b { color: var(--b) } .a { color: var(--a) } .d { color: var(--d) } .r { color: var(--r) }
+.w { color: #d9e8dc } .ww { color: #fff } .c { color: #35b8b8 } .cc { color: #7df3f3 } .cd { color: #237c7c } .y { color: #c98a14 } .yd { color: #8f6210 } .k { color: #7c8b80 }
+i { font-style: normal; display: inline-block; height: 1em; vertical-align: top }
+#entry { display: flex; margin: 0; white-space: pre }
+#line { flex: 1; min-width: 12ch; background: none; border: 0; outline: 0; padding: 0; margin: 0; height: 1em; color: var(--b); caret-color: var(--b); caret-shape: block; border-radius: 0 }
+#keys { flex: none; display: none; gap: 6px; padding: 6px 8px; overflow-x: auto; background: #0b1d11; font-size: 20px; border-top: 1px solid #14401f }
+#keys button { flex: none; min-width: 42px; min-height: 42px }
+@media (pointer: coarse) { #keys.on { display: flex } }
+@media (max-width: 600px) { header .wide { display: none } }
+#start { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: 16px; background: var(--bg); font-size: 22px }
+#start h1 { margin: 0; font-weight: 400; line-height: 1; text-align: left; white-space: pre }
+#art div { height: 1em }
+#start .small { font-size: 18px }
+#start p { margin: 0; max-width: 34em; line-height: 1.15 }
+#bar { width: min(420px, 80vw); height: 22px; border: 2px solid var(--g); padding: 3px }
+#bar div { height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--g) 0 10px, transparent 10px 13px) }
+#go { font-size: 26px; border-color: var(--a); color: var(--a); min-height: 48px; padding: 0 22px }
+dialog { width: min(760px, 94vw); background: #0b1d11; color: var(--g); border: 2px solid var(--g); padding: 16px }
+dialog::backdrop { background: #020603cc }
+dialog p { margin: 0 0 12px; line-height: 1.15 }
+textarea { display: block; width: 100%; height: 38vh; background: var(--bg); color: var(--b); border: 1px solid var(--d); padding: 8px; font-size: 20px; resize: vertical; border-radius: 0 }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+[hidden] { display: none !important }
+</style>
+</head>
+<body>
+<header><b>SELECT * FROM BASEMENT</b><a class="wide" href="https://github.com/Alegonca/select-star-from-basement">About the game</a><button id="stop" hidden>Stop</button><button id="sound">Sound: on</button><button id="tray">Save</button></header>
+<main id="screen">
+  <div id="tube"><div id="log" role="log" aria-live="polite"></div><div id="now"></div>
+    <form id="entry" hidden><span id="lead"></span><input id="line" aria-label="Type a command or a query" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form></div>
+  <section id="start"><h1 aria-label="SELECT * FROM BASEMENT"><span id="art" aria-hidden="true"></span></h1>
+    <p>A text adventure in SQL. Nothing to install: the terminal, the records and the building all run in this page.</p>
+    <div id="bar" role="progressbar" aria-label="Loading"><div></div></div><p id="stage">Carrying the terminal down the stairs ...</p><button id="go" hidden>Switch it on</button><p class="d small">By Alejandro González-Caro. <a href="https://github.com/Alegonca/select-star-from-basement">Code, manual and licence</a> · <a href="notices.txt">What it is built with</a></p></section>
+</main>
+<nav id="keys" aria-label="Quick keys"></nav>
+<dialog id="editor"><p>Your answer sheet. Write as many lines as you like.</p><textarea id="sheet" aria-label="Your query" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><div class="row"><button id="keep">Save it</button><button id="drop">Put it back</button></div></dialog>
+<dialog id="out"><p>Your progress is kept in this browser, on this device. To carry it elsewhere, copy this text, open this box there and paste it in.</p><textarea id="copy" aria-label="Your save, as text" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><p id="said" class="a" role="status"></p><div class="row"><button id="take">Copy</button><button id="load">Load what is in the box</button><button id="shut">Close</button></div></dialog>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const SAVE = "basement-save", PAST = "basement-history", DRAFT = "basement-draft";
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } } };
+const phone = matchMedia("(pointer: coarse)").matches;
+let worker, ready = false, asked = null, busySince = 0, words = [], queue = [], working = false, hurry = false, muted = store.get("basement-muted") === "1";
+let pending = [], past = JSON.parse(store.get(PAST) || "[]"), at = past.length, note = "", told = false;
+
+// ---------- how many letters fit ----------
+await Promise.all([document.fonts.load("20px VT323"), document.fonts.load("20px Box", "█")]).catch(() => {});
+function fit() {
+  const w = $("screen").clientWidth - 12, cols = w < 700 ? 60 : 100;
+  const size = Math.max(12, Math.min(cols === 60 ? 26 : 24, Math.floor(w / cols / .4 * 2) / 2));
+  document.documentElement.style.setProperty("--size", size + "px");
+  document.documentElement.style.setProperty("--cols", cols);
+  return { cols, rows: Math.floor($("screen").clientHeight / size) };
+}
+let room = fit();
+addEventListener("resize", fit);
+if (window.visualViewport) visualViewport.addEventListener("resize", () => {
+  document.documentElement.style.setProperty("--tall", visualViewport.height + "px"); scrollTo(0, 0); down();
+});
+
+// ---------- the screen ----------
+const NAMES = { "": "g", 32: "g", 92: "b", 93: "a", "2;32": "d", 91: "r", 33: "y", 97: "ww", "2;33": "yd", 37: "w", 96: "cc", 90: "k", 36: "c", "2;36": "cd" };
+const INK = { 42: "--g", 102: "--b", 103: "--a" };
+const HUES = { 43: "#c98a14", 47: "#d9e8dc", 107: "#fff", 46: "#35b8b8", 106: "#7df3f3" };
+let row = null, look = "g", back = "", sheet = $("log");
+// on a phone, a line too long for the glass folds under its own text; drawings and tables keep their shape
+function fold(r) {
+  const text = r.textContent;
+  if (room.cols > 60 || text.length <= 60 || /[─-▟]/.test(text)) return;
+  const gap = [...text.matchAll(/\S( {2,})(?=\S)/g)].pop(), lead = text.match(/^ */)[0].length;
+  const hang = gap && gap.index + 1 + gap[1].length <= 28 ? gap.index + 1 + gap[1].length : lead + 2;
+  r.classList.add("fold"); r.style.paddingLeft = hang + "ch"; r.style.textIndent = -hang + "ch";
+}
+function newRow() { if (row) fold(row); row = document.createElement("div"); sheet.append(row); if (sheet.childElementCount > 3000) sheet.firstChild.remove(); }
+function put(text) {
+  for (const bit of text.match(/[▀▄█]+|[^▀▄█]+/g) || []) for (const run of bit.match(/▀+|▄+|█+|[^▀▄█]+/g)) {
+    const span = document.createElement(/[▀▄█]/.test(run) ? "i" : "span");
+    span.className = look;
+    if (span.tagName === "I") {           // half-blocks are painted, so that they meet without a seam
+      const under = back || "transparent", [up, low] = { "▀": ["currentColor", under], "▄": [under, "currentColor"], "█": ["currentColor", "currentColor"] }[run[0]];
+      span.style.cssText = `width:${run.length}ch;background:linear-gradient(${up} 50%,${low} 50%)`;
+      span.setAttribute("aria-hidden", "true");
+    } else { span.textContent = run; if (back) span.style.background = back; }
+    row.append(span);
+  }
+}
+function print(text) {
+  if (!row) newRow();
+  for (const part of text.split(/(\x1b\[[\d;]*m|\n|\x07)/)) {
+    if (part === "\n") newRow();
+    else if (part.startsWith("\x1b[")) {
+      const code = part.slice(2, -1), codes = code.split(";");
+      const bg = codes.find((c) => (c >= 40 && c <= 47) || (c >= 100 && c <= 107));
+      if (code === "0" || code === "") { look = "g"; back = ""; }
+      else if (bg) { back = INK[bg] ? `var(${INK[bg]})` : HUES[bg] || ""; const fg = codes.filter((c) => c !== bg).join(";"); if (fg) look = NAMES[fg] || look; }
+      else look = NAMES[code] || "g";
+    } else if (part && part !== "\x07") put(part);
+  }
+}
+// the title goes down the stairs on the first screen too, in the drawing that fits
+const TITLES = /*TITLES*/{};
+{
+  const wide = innerWidth >= 700, cols = wide ? 94 : 66;
+  sheet = $("art"); print(TITLES[wide ? "wide" : "narrow"]); sheet = $("log"); row = null; look = "g";
+  $("art").style.fontSize = Math.min(24, innerHeight * .46 / $("art").childElementCount, Math.floor(Math.min(innerWidth - 32, 900) / cols / .4 * 4) / 4) + "px";
+}
+const down = () => { $("screen").scrollTop = $("screen").scrollHeight; };
+
+// ---------- what the game sends, in order and at its own pace ----------
+async function show() {
+  if (working) return;
+  working = true;
+  while (pending.length) {
+    const m = pending.shift();
+    if (m.t === "out") { print(m.v); down(); }
+    else if (m.t === "wait") { if (!hurry) await new Promise((ok) => setTimeout(ok, m.v)); }
+    else if (m.t === "clear") { $("log").replaceChildren(); row = null; }
+    else if (m.t === "tune") play(JSON.parse(m.v));
+    else if (m.t === "ask") ask(m);
+  }
+  working = false;
+}
+function ask(m) {
+  asked = m.kind; hurry = false; busySince = 0; $("stop").hidden = true;
+  if (m.kind === "start") { if (told) answer(""); return; }
+  if (m.kind === "edit") { $("sheet").value = m.v; $("editor").showModal(); $("sheet").focus(); return; }
+  if (m.kind === "sync") { tray(); return; }
+  const cut = m.v.lastIndexOf("\n");
+  if (cut >= 0) print(m.v.slice(0, cut + 1));
+  if (!row) newRow();
+  print(m.v.slice(cut + 1));
+  $("lead").replaceChildren(...[...row.childNodes]);
+  row.remove(); row = null; newRow(); row.remove(); row = null;
+  if (queue.length) { $("line").value = ""; return enter(queue.shift()); }
+  $("entry").hidden = false;
+  if (!phone || document.activeElement === $("line") || told) $("line").focus({ preventScroll: true });
+  down();
+}
+function answer(v) { asked = null; busySince = Date.now(); worker.postMessage({ t: "line", v }); }
+function enter(text) {
+  text = text.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\u00a0/g, " ");
+  newRow();
+  row.append(...[...$("lead").childNodes].map((n) => n.cloneNode(true)));
+  look = "b"; back = ""; put(text || " "); look = "g"; row = null; newRow();
+  $("entry").hidden = true;
+  if (text.trim() && past.at(-1) !== text) { past = [...past, text].slice(-300); store.set(PAST, JSON.stringify(past)); }
+  at = past.length;
+  down();
+  answer(text);
+}
+
+// ---------- typing ----------
+const line = $("line");
+const keepDraft = () => { try { sessionStorage.setItem(DRAFT, line.value); } catch {} };
+$("entry").addEventListener("submit", (e) => { e.preventDefault(); const v = line.value; line.value = ""; keepDraft(); enter(v); });
+line.addEventListener("input", keepDraft);
+line.addEventListener("paste", (e) => {
+  const text = (e.clipboardData || { getData: () => "" }).getData("text").replace(/\r/g, "").replace(/\n+$/, "");
+  if (!text.includes("\n")) return;
+  e.preventDefault();
+  const lines = text.split("\n").filter((l) => l.trim());
+  lines[0] = line.value.slice(0, line.selectionStart) + lines[0];
+  line.value = lines.pop();
+  if (lines.length) { const first = lines.shift(), last = line.value; queue = lines; line.value = ""; enter(first); later = last; }
+});
+let later = null;
+setInterval(() => { if (later !== null && asked === "line" && !queue.length && !$("entry").hidden) { line.value = later; later = null; line.focus(); } }, 60);
+function complete() {
+  const before = line.value.slice(0, line.selectionStart), after = line.value.slice(line.selectionStart);
+  const word = before.match(/[\w]*$/)[0];
+  if (!word) return;
+  const found = [...new Map(words.map((w) => [w.toLowerCase(), w])).values()].filter((w) => w.toLowerCase().startsWith(word.toLowerCase()));
+  if (!found.length) return;
+  let same = found[0];
+  for (const f of found) while (!f.toLowerCase().startsWith(same.toLowerCase())) same = same.slice(0, -1);
+  if (same.length > word.length || found.length === 1) {
+    const text = before.slice(0, before.length - word.length) + same;
+    line.value = text + after; line.setSelectionRange(text.length, text.length); keepDraft();
+    $("now").replaceChildren();
+  } else { const div = document.createElement("div"); div.className = "d"; div.textContent = " " + found.slice(0, 12).join("  ") + (found.length > 12 ? "  ..." : ""); $("now").replaceChildren(div); down(); setTimeout(() => $("now").replaceChildren(), 4000); }
+}
+function older(step) { at = Math.max(0, Math.min(past.length, at + step)); line.value = past[at] || ""; line.setSelectionRange(line.value.length, line.value.length); }
+line.addEventListener("keydown", (e) => {
+  if (e.key === "Tab" && !e.shiftKey && line.value) { e.preventDefault(); complete(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); older(-1); }
+  else if (e.key === "ArrowDown") { e.preventDefault(); older(1); }
+  else if (e.key === "c" && e.ctrlKey && line.selectionStart === line.selectionEnd) { line.value = ""; queue = []; enter(""); }
+});
+addEventListener("keydown", (e) => {
+  if (!asked && (e.key === "Enter" || e.key === " " || e.key === "Escape") && told) hurry = true;
+  if (asked === "line" && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && document.activeElement === document.body) line.focus();
+});
+$("screen").addEventListener("click", () => { if (!asked) hurry = true; else if (asked === "line" && !getSelection().toString()) line.focus({ preventScroll: true }); });
+for (const [label, what] of [["ENTER", ""], ["LOOK", "LOOK"], ["HINT", "HINT"], ["SUBMIT", "SUBMIT"], ["TAB", "tab"], ["↑", "up"], ["*", " *"], [";", " ;"], ["'", " '"], ["(", " ("], [")", " )"], ["=", " ="], ["_", " _"]]) {
+  const b = document.createElement("button");
+  b.textContent = label; b.type = "button";
+  b.addEventListener("pointerdown", (e) => e.preventDefault());      // the keyboard stays up
+  b.addEventListener("click", () => {
+    if (!asked) { hurry = true; return; }
+    if (asked !== "line") return;
+    if (what === "tab") complete(); else if (what === "up") older(-1);
+    else if (what[0] === " ") { line.setRangeText(what[1], line.selectionStart, line.selectionEnd, "end"); keepDraft(); }
+    else { const v = what || line.value; line.value = ""; keepDraft(); enter(v); }
+  });
+  $("keys").append(b);
+}
+
+// ---------- sound: one square wave, as it should be ----------
+let audio = null;
+function play(notes) {
+  if (muted || !audio) return;
+  let t = audio.currentTime + .02;
+  for (const [hz, ms] of notes) {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = "square"; o.frequency.value = hz;
+    g.gain.setValueAtTime(.05, t); g.gain.setValueAtTime(.05, t + ms / 1000 - .008); g.gain.linearRampToValueAtTime(0, t + ms / 1000);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + ms / 1000);
+    t += ms / 1000;
+  }
+}
+const label = () => { $("sound").textContent = "Sound: " + (muted ? "off" : "on"); };
+$("sound").addEventListener("click", () => { muted = !muted; store.set("basement-muted", muted ? "1" : "0"); label(); });
+label();
+
+// ---------- the answer sheet and the out-tray ----------
+const shutEditor = (v) => { $("editor").close(); if (asked === "edit") answer(v); line.focus(); };
+$("keep").addEventListener("click", () => shutEditor($("sheet").value.replace(/[‘’]/g, "'").replace(/[“”]/g, '"')));
+$("drop").addEventListener("click", () => shutEditor(""));
+$("editor").addEventListener("cancel", (e) => { e.preventDefault(); shutEditor(""); });
+function tray() { $("copy").value = store.get(SAVE) || ""; $("said").textContent = $("copy").value ? "" : "Nothing to save yet."; $("out").showModal(); }
+const shutTray = () => { $("out").close(); if (asked === "sync") answer(""); };
+$("tray").addEventListener("click", tray);
+$("shut").addEventListener("click", shutTray);
+$("out").addEventListener("cancel", (e) => { e.preventDefault(); shutTray(); });
+$("take").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("copy").value); $("said").textContent = "Copied."; }
+  catch { $("copy").focus(); $("copy").select(); $("said").textContent = "Selected. Copy it with your keyboard or the menu."; }
+});
+$("load").addEventListener("click", () => {
+  const save = readSave($("copy").value);
+  if (!save) { $("said").textContent = "That is not a save from this game. Nothing was changed."; return; }
+  if ($("load").dataset.sure !== "1") { $("load").dataset.sure = "1"; $("said").textContent = "This replaces the progress in this browser. Press Load again to go ahead."; return; }
+  $("load").dataset.sure = "";
+  store.set(SAVE, JSON.stringify(save));
+  $("out").close();
+  begin("The save has been loaded.");
+});
+function readSave(text) {
+  try {
+    const s = JSON.parse(text);
+    if (!s || typeof s["progress.json"] !== "string") return null;
+    const p = JSON.parse(s["progress.json"]);
+    if (!p || typeof p !== "object" || Array.isArray(p)) return null;
+    return Object.fromEntries(Object.entries(s).filter(([k, v]) => typeof v === "string" && /^(progress\.json|PROGRESS\.md|answers\/\d{3}(\.draft\d*)?\.sql)$/.test(k)));
+  } catch { return null; }
+}
+
+// ---------- the engine room ----------
+const STAGES = { warm: "Warming up the tube ..." };
+function begin(why = "") {
+  if (worker) worker.terminate();
+  asked = null; pending = []; queue = []; later = null; ready = false; busySince = 0; note = why;
+  $("stop").hidden = true; $("entry").hidden = true; $("editor").open && $("editor").close();
+  room = fit();
+  if (why) { newRow(); print("\n " + why + "\n The terminal is starting again. It takes a few seconds.\n"); down(); }
+  worker = new Worker(new URL("worker.js", document.baseURI), { type: "module" });
+  worker.onerror = (e) => broken(e.message || "the engine did not start");
+  worker.onmessage = ({ data: m }) => {
+    if (m.t === "load") { $("bar").firstChild.style.width = m.v * 100 + "%"; $("stage").textContent = `Carrying the terminal down the stairs ... ${Math.floor(m.v * 100)}%`; }
+    else if (m.t === "stage") $("stage").textContent = STAGES[m.v];
+    else if (m.t === "ready") { ready = true; $("stage").textContent = "Ready."; $("bar").hidden = true; $("go").hidden = false; if (!told) $("go").focus(); }
+    else if (m.t === "save") { if (!store.set(SAVE, m.v) && !$("said").dataset.warned) { $("said").dataset.warned = 1; pending.push({ t: "out", v: "\x1b[93m This browser will not keep your progress. Use Save, above, to take a copy before you leave.\x1b[0m\n" }); } }
+    else if (m.t === "words") words = JSON.parse(m.v).sql;
+    else if (m.t === "failed") broken(m.v);
+    else { pending.push(m); show(); }
+  };
+  worker.postMessage({ t: "init", ...room, save: readSave(store.get(SAVE) || "") });
+}
+function broken(why) {
+  console.error(why);
+  if (told) { newRow(); print("\n \x1b[91mThe terminal has gone dark. Reload the page; your progress is kept.\x1b[0m\n"); down(); }
+  else $("stage").textContent = "The terminal did not start in this browser. Reload the page, or try a recent Chrome, Edge, Firefox or Safari.";
+}
+$("go").addEventListener("click", () => {
+  try { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {}
+  told = true; $("start").hidden = true; $("keys").classList.add("on"); fit();
+  if (asked === "start") answer("");
+  try { line.value = sessionStorage.getItem(DRAFT) || ""; } catch {}
+});
+// a query that never ends: the player may stop it after a few seconds, and after a minute the page does
+setInterval(() => {
+  const s = busySince && told && ready && !working ? (Date.now() - busySince) / 1000 : 0;
+  $("stop").hidden = !(s > 4);
+  if (s > 60) begin("That query was stopped after a minute. Your progress is kept.");
+}, 500);
+$("stop").addEventListener("click", () => begin("Stopped. Your progress is kept."));
+begin();
+</script>
+</body>
+</html>

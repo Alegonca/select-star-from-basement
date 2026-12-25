@@ -14,3 +14,6 @@ save/
 .claude/worktrees/
 casebook.duckdb.tmp/
 *.health.json
+# the browser version, made by web/build.py
+web/engine/
+web/site/

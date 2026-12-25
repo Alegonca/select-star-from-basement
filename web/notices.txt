@@ -1,0 +1,9 @@
+SELECT * FROM BASEMENT, browser version: what it is made of
+
+The game: Alejandro González-Caro. https://github.com/Alegonca/select-star-from-basement
+  Code PolyForm Noncommercial 1.0.0; words and pictures CC BY-NC 4.0.
+Pyodide 314.0.8 (engine/pyodide*): Mozilla Public License 2.0. Unchanged; source at https://github.com/pyodide/pyodide
+Python 3.14 standard library (engine/python-library.json): Python Software Foundation License. Unchanged, laid out as text; https://docs.python.org/3/license.html
+VT323 (vt323.woff2): copyright The VT323 Project Authors, SIL Open Font License 1.1. https://openfontlicense.org
+Basement Box (box.woff2): drawn for this game.
+DuckDB 1.5.1 (engine/duckdb*): MIT License, below. Unchanged.
