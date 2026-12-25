@@ -1,0 +1,10 @@
+name: A suggestion
+description: A case, a venture, a regular, or a better joke.
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: Everything in the building is invented, so please no real companies, people or places.
+    validations:
+      required: true

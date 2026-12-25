@@ -1,0 +1,15 @@
+{
+  "id": "051",
+  "title": "The guest list",
+  "slug": "the-guest-list",
+  "level": 1,
+  "boss": false,
+  "badge": "Biscuit Auditor",
+  "badge_reason": "Kept the letters from multiplying the biscuits, and the shy ones on the list.",
+  "hints": [
+    "How many regulars are there? How many rows did you get?",
+    "Meetings attended and letters signed are two lists that hang off the same person. Side by side in one join, every letter brings along a full set of biscuits.",
+    "Boil the attendances down to one row per person: count, count of the uninvited, sum of the biscuits. Boil the letters down to one row per writer. LEFT JOIN both to the full list of regulars, and turn the empty numbers into 0."
+  ],
+  "debrief": "The trap was two lists on one person: join attendances and letters directly and each biscuit is eaten once per letter. Totals first, joins afterwards. The other catch is quieter. A few regulars have never been to a meeting, or never signed a letter, and a plain join would have kept them off a list that was meant to have everybody on it."
+}

@@ -1,0 +1,106 @@
+[2;32m CASEBOOK BIOS v1.986  (C) Registry Systems[0m
+[2;32m 640K base memory ... OK[0m
+[2;32m Mounting drive C:\CASEBOOK.DB ... 27,242 records[0m
+[2;32m Loading SELECT * FROM BASEMENT ...[0m
+[92m[0m
+[92m [0m[32m▄█▀▀▀█▄ ██▀▀▀▀▀  ██     ██▀▀▀▀▀  ▄█▀▀█▄  ▀▀██▀▀        [0m[93m▄▄ ▄▄[0m[0m
+[92m [0m[32m▀█▄▄▄▄  ██▄▄▄▄   ██     ██▄▄▄▄  ██         ██         [0m[93m▄▄███▄▄[0m[0m
+[92m [0m[32m▄▄   ██ ██       ██     ██      ▀█▄  ▄▄    ██          [0m[93m▄█▀█▄[0m[0m
+[92m  [0m[32m▀▀▀▀▀  ▀▀▀▀▀▀▀  ▀▀▀▀▀▀ ▀▀▀▀▀▀▀   ▀▀▀▀     ▀▀[0m[0m
+[92m [0m[32m▄▄▄▄▄▄▄ ▄▄▄▄▄▄   ▄▄▄▄▄  ▄▄   ▄▄[0m[0m
+[92m [0m[32m██      ██   ██ ██   ██ ███▄███[0m[0m
+[92m [0m[32m██▀▀▀▀  ██▄▄█▀▀ ██   ██ ██ █ ██[0m[0m
+[92m [0m[32m██      ██ ▀██▄ ▀█▄▄▄█▀ ██   ██[0m[0m
+[92m[0m[0m
+[92m [0m[92m██▀▀▀█▄[0m[0m
+[92m [0m[92m██▄▄▄█▀  ▄█▀█▄[0m[0m
+[92m [0m[92m██   ██ ██   ██ ▄█▀▀▀█▄[0m[0m
+[92m [0m[92m▀▀▀▀▀▀  ██▀▀▀██ ▀█▄▄▄▄  ██▀▀▀▀▀[0m[0m
+[92m [0m[2;32m▀▀▀▀▀▀▀█[0m[92m▀▀   ▀▀ ▄▄   ██ ██▄▄▄▄  ██▄ ▄██[0m[0m
+[92m        [0m[2;32m▀▀▀▀▀▀▀▀█ [0m[92m▀▀▀▀▀  ██      ██▀█▀██ ██▀▀▀▀▀[0m[0m
+[92m                [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀▀▀▀▀▀ ██ ▀ ██ ██▄▄▄▄  ██▄  ██[0m[0m
+[92m                        [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀   ▀▀ ██      ██▀█▄██  ▀▀██▀▀[0m[0m
+[92m                                [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀▀▀▀▀▀ ██  ▀██    ██[0m[0m
+[92m                                        [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀   ▀▀    ██[0m[0m
+[92m                                                [0m[2;32m▀▀▀▀▀▀▀▀█   [0m[92m▀▀[0m[0m
+[92m                                                        [0m[2;32m▀▀▀▀▀▀▀▀[0m[0m
+[92m[0m
+[92m [93mA  T E X T  A D V E N T U R E  I N  S Q L[0m[0m
+[92m [2;32minvented records · 58 cases · 232 training drills[0m[0m
+[92m[0m
+[2;32m An invented investment house, with invented records, about countries[0m
+[2;32m you will not find in any atlas but ours. It is all made up, for[0m
+[2;32m learning SQL.[0m
+[2;32m[0m
+[32m It is your first morning. They have given you a badge, a desk in the[0m
+[32m Registry on the ground floor, and a terminal wired to every filing[0m
+[32m cabinet in the building. The house puts money into ventures, some of[0m
+[32m them bakeries. People will send you questions. The cabinets hold the[0m
+[32m answers, though never quite where you expect.[0m
+[32m[0m
+[32m The lift only stops at floors your badge allows. Solve what lands on[0m
+[32m your desk, and the badge improves.[0m
+[32m[0m
+[2;32m──────────────────────────────────────────────────────────────────────────[0m
+[92m  DESK OFFICER   ·   GROUND FLOOR   ·   0 XP   ·   streak 0[0m
+[32m  Badges: none yet[0m
+[2;32m──────────────────────────────────────────────────────────────────────────[0m
+[32m[0m
+[32m[0m
+[2;32m ORIENTATION · THE ROOM · 1 of 15    (SKIP passes a step, SKIP ALL ends orientation)[0m
+[32m A figure with a lanyard full of keys is waiting by your desk. "I'm the[0m
+[32m Registrar. A quarter of an hour of orientation, then you're on your[0m
+[32m own. Everything here is done by typing a word and pressing ENTER. Start[0m
+[32m by getting your bearings."[0m
+[32m[0m
+[93m ► Type LOOK.[0m
+[32m[0m
+[2;32m[ORIENTATION · step 1 of 15][0m
+[92m> [0m[2;32m[0m
+[2;32m The Registrar shrugs. "Your funeral." TUTORIAL brings me back.[0m
+[2;32m[0m
+[93m Type TRAIN for the Training Room, or CASE for your first real request.[0m
+[2;32m (SHIFT suggests a quarter of an hour's work, if you would rather be told.)[0m
+[2;32m[0m
+[2;32m[GROUND FLOOR · case 032][0m
+[92m> [0m[91m The terminal beeps.[0m
+[91m Binder Error: Referenced column "Contry" not found in FROM clause![0m
+[93m That column is not in the cabinet you named. DESCRIBE <table> lists a[0m
+[93m cabinet's columns; names must match exactly.[0m
+[93m[0m
+[2;32m[GROUND FLOOR · case 032][0m
+[92m> [0m[32m┌───────────┬───────────┐
+│ ShortName │  Country  │
+├───────────┼───────────┤
+│ LANTERN   │ Stereonia │
+│ KITE      │ Modemia   │
+│ ALMOND    │ Stereonia │
+└───────────┴───────────┘
+[0m[2;32m  3 rows · 2 columns[0m
+[2;32m Type SUBMIT to hand this in as your answer.[0m
+[2;32m[0m
+[2;32m[GROUND FLOOR · case 032][0m
+[92m> [0m[93m ✱ Star: "LIMIT is the bouncer. That many records get in and the rest go[0m
+[93m home."[0m
+[92m     SELECT * FROM ventures LIMIT 10[0m
+[2;32m (Lesson 1 in the Training Room.)[0m
+[2;32m[0m
+[2;32m[GROUND FLOOR · case 032][0m
+[92m> [0m[32m[0m
+[32m You put the printout in the pneumatic tube. It rattles away upstairs[0m
+[32m .[0m[32m .[0m[32m .[0m[32m[0m
+[32m[0m
+[91m CLUNK. Your printout returns, and with it a red stamp pressed rather firmly:[0m
+[91m[0m
+[91m     ┌──────────────────────────┐[0m
+[91m     │  WRONG: too few columns  │[0m
+[91m     └──────────────────────────┘[0m
+[91m[0m
+[2;32m Trying again costs nothing. HINT if you are stuck.[0m
+[2;32m[0m
+[2;32m[GROUND FLOOR · case 032][0m
+[92m> [0m[32m[0m
+[32m The terminal winds down with a falling whine. The building carries on[0m
+[32m humming without you.[0m
+[2;32m Progress saved on this computer, in save/. SYNC carries it further.[0m
+[2;32m[0m

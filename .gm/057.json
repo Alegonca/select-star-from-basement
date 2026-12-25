@@ -1,0 +1,15 @@
+{
+  "id": "057",
+  "title": "The old loan in a new hat",
+  "slug": "the-old-loan-in-a-new-hat",
+  "level": 3,
+  "boss": false,
+  "badge": "Hat Collector",
+  "badge_reason": "Followed the same money through every one of its names.",
+  "hints": [
+    "Draw one line on paper. How many joins would you need for three deals? And for four? And if there were nine?",
+    "You do not know the length in advance, so a fixed number of joins will not do. This is the family tree of the Archive again: lesson 26 has the tool.",
+    "A recursive WITH: start with the deals that renew nothing, at step 1, remembering the first deal and its mechanism. Each round, add the deal whose RenewsID is the one you are standing on, and carry the first along. At the end keep, for each first deal, its highest step, if that is 3 or more."
+  ],
+  "debrief": "The trap was the length. Joining the deals to themselves twice finds every line of three, and reports a line of four as one of three with the wrong ending. It looks right, because most of them are. A recursive query stops when the line does. The other half of the work is remembering where you started: the first deal and its mechanism have to be carried down every step, because by the end nothing else knows them."
+}

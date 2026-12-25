@@ -1,0 +1,6 @@
+skip all
+select ShortName, Contry from firms limit 3;
+select ShortName, Country from firms limit 3;
+what limit
+submit
+quit

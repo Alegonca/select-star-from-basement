@@ -1,0 +1,15 @@
+{
+  "id": "017",
+  "title": "The latest word",
+  "slug": "the-latest-word",
+  "level": 3,
+  "boss": false,
+  "badge": "Twin Spotter",
+  "badge_reason": "Kept exactly one latest loan per country, even where two shared the same day.",
+  "hints": [
+    "What makes a row 'the latest' for a country, and can two rows both qualify? Also decide first which loans belong to exactly one country.",
+    "Keeping one row per group is a deduplication job: number the rows within each country in the order you care about and keep the first. The total per country can ride along as a window count.",
+    "Restrict to single-country loans, then per country rank by approval date descending and approved amount descending, keep rank one, and carry a count over the same partition. Cut the date text down to its first ten characters."
+  ],
+  "debrief": "The trap was the tie: some countries have more than one loan approved on the same latest day, so joining back on MAX(date), or using RANK, returns those countries twice. ROW_NUMBER with a complete ORDER BY (date, then amount) is deterministic; with an incomplete one it would pass or fail by luck. Computing the count as a window in the same pass avoids a second scan, and the ISO text dates sort correctly as text so no cast is needed here, though casting makes the intent clearer."
+}

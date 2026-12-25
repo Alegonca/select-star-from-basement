@@ -1,0 +1,15 @@
+{
+  "id": "021",
+  "title": "Everything else",
+  "slug": "everything-else",
+  "level": 0,
+  "boss": false,
+  "badge": "Three-Valued Thinker",
+  "badge_reason": "Remembered that 'not equal' is neither true nor false for a blank, and kept the blanks in 'everything else'.",
+  "hints": [
+    "For one year, count the loans under a standard contract and the ones that are not separately and add them up. Do the two numbers reach the year's total?",
+    "A comparison with a missing value is neither true nor false, it is unknown, and unknown rows fail a filter just like false ones. 'Not equal to X' therefore leaves out the rows where there is nothing to compare. SQL has a null-safe way to say 'different from', and you can also turn the blank into a word first.",
+    "One pass over the loans, grouped by the first four characters of the approval date. Count all rows; count and sum conditionally on the agreement type being different from 'Standard Contract' in a way that treats a blank as different. Sort by the year, latest first."
+  ],
+  "debrief": "The trap: for the loans with no agreement type, AgreementType <> 'Standard Contract' evaluates to NULL, not true, so they vanish from 'everything else' without any error. IS DISTINCT FROM, a COALESCE to a placeholder, or an explicit OR ... IS NULL all fix it. A quick habit worth keeping: when you split a total into 'X' and 'not X', check that the two parts add up to the total. And taking the year from the first four characters of the text avoids any time-zone shift on the loans dated 1 January."
+}

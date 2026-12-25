@@ -1,0 +1,15 @@
+{
+  "id": "002",
+  "title": "The regulars",
+  "slug": "the-regulars",
+  "level": 0,
+  "boss": false,
+  "badge": "Zero Sceptic",
+  "badge_reason": "Told a placeholder zero apart from a real measurement before averaging.",
+  "hints": [
+    "Before you average anything, look at what values the share of regulars actually takes in each trade. Is a blank the only way a venture can say nothing?",
+    "AVG and COUNT(column) skip NULLs on their own, but a zero is a perfectly good number to them. You need an aggregate that only looks at some of the rows in a group, while another column still counts all of them.",
+    "One pass over the ventures, grouped by trade. Column 2 counts every row. Columns 3 and 4 are conditional aggregates that only consider rows with a share above zero. Do not filter those rows out of the whole query, or column 2 shrinks with them. Multiply by 100 and round at the very end."
+  ],
+  "debrief": "The trap: in this data a zero share is a placeholder, and a trade can be almost all zeros, so a plain AVG lands far below what the reporting ventures average. The opposite slip is a WHERE that removes the zeros and quietly shrinks the count of all ventures too. Conditional aggregation (FILTER, or CASE inside the aggregate) keeps both in one pass; NULLIF(share, 0) is a tidy alternative. Worth showing the reporting count next to any such average, as this case does, so the reader sees how thin the base is."
+}

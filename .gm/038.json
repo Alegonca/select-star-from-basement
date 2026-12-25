@@ -1,0 +1,15 @@
+{
+  "id": "038",
+  "title": "Early, on the day, or after",
+  "slug": "early-on-the-day-or-after",
+  "level": 0,
+  "boss": false,
+  "badge": "Pile Sorter",
+  "badge_reason": "Kept an empty date out of the other three piles.",
+  "hints": [
+    "Add up your columns 3 to 6. Do they come to column 2 on every line?",
+    "A comparison with an empty date is neither true nor false, so an ELSE at the end of a CASE quietly collects the empty ones. Give them a test of their own.",
+    "One pass over the instalments, grouped by the year of the due date. Four conditional counts: paid earlier than due, equal, later, and paid date missing (IS NULL)."
+  ],
+  "debrief": "The trap was the ELSE. 'Not before and not on the day' sounds like 'after', but an empty payment date falls in there too, because every comparison with it is unknown. Test for the blank first, or give each pile its own test. The dates are text here, and it does no harm: YYYY-MM-DD sorts like the calendar."
+}

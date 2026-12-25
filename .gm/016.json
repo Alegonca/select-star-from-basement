@@ -1,0 +1,15 @@
+{
+  "id": "016",
+  "title": "Four corners",
+  "slug": "four-corners",
+  "level": 3,
+  "boss": false,
+  "badge": "Region Wrangler",
+  "badge_reason": "Got every loan onto one of four lines, including the one whose region name would not do.",
+  "hints": [
+    "Before pivoting anything, check how many different regions the data really gives you, and whether every loan has one of the four. Does it come to four?",
+    "This is conditional aggregation: one count per stage inside a single GROUP BY. The grouping key needs repairing first; a second column describes the region and can fill the gap. The last column is easiest as 'none of the above'.",
+    "Derive a clean region key per loan (the first piece of the region code, mapped to a full name), group by it, and write one filtered count per column: repaid, paying out, cancelled, and everything that is none of those."
+  ],
+  "debrief": "The trap was the grouping key: a loan can lack a usable region name (a blank, or a name that is not one of the four) and some region codes are doubled up like 'STAT, ST', so grouping by either column as published gives more than four lines. Fix the key in one place (a CTE) and keep the pivot itself boring. COUNT with FILTER, or SUM of 1/0, gives a true 0 in empty cells, whereas COUNT of a CASE with ELSE 0 counts every row. Two habits that outlast one copy of the records: a small code-to-name lookup survives new data where a hard-coded name does not, and a last column defined as 'none of the above' still adds up when a status is renamed or a new one appears."
+}

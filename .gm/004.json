@@ -1,0 +1,15 @@
+{
+  "id": "004",
+  "title": "The factsheet",
+  "slug": "the-factsheet",
+  "level": 0,
+  "boss": false,
+  "badge": "Fan-out Survivor",
+  "badge_reason": "Counted each venture's budget once, however many countries it covers.",
+  "hints": [
+    "Add up your money column across the trades and compare it with the plain total of house money over all ventures. Do they agree?",
+    "A join returns one row per match. A venture with twelve countries appears twelve times after the join, budget included. DISTINCT rescues a count; it does not rescue a sum.",
+    "Compute the two things at their own grain: ventures and money per trade straight from the ventures, and distinct countries per trade from ventures joined to their country list. Then put the two per-trade results side by side, joined on trade."
+  ],
+  "debrief": "The trap: a venture has one budget but can have dozens of country rows, so joining first and summing afterwards counts the money once per country and inflates the total several times over. COUNT(DISTINCT ...) hides the problem for the counts, which is what makes the sum so easy to miss. Aggregate each measure at its own grain and join the small results, and keep the habit of reconciling a grand total against the base table before handing anything over."
+}

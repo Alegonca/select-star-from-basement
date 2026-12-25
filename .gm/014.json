@@ -1,0 +1,15 @@
+{
+  "id": "014",
+  "title": "Crossing the line",
+  "slug": "crossing-the-line",
+  "level": 2,
+  "boss": false,
+  "badge": "Frame Wrangler",
+  "badge_reason": "Made a running total move one venture at a time through meetings where many ventures share a date.",
+  "hints": [
+    "Print the running total next to the ventures of one busy meeting. Does it go up venture by venture, or does it jump once?",
+    "A running total ordered by a column with duplicates treats the duplicates as one step: by default the window frame takes in every row that ties with the current one. The order needs to be unique, or the frame needs to count rows rather than values.",
+    "Compute a running sum over all ventures ordered by meeting date and then reference, so that each venture has its own total. Compare each venture's total with the total just before it, keep the ventures where the number of whole 5-billion blocks went up, and label each with the mark it reached."
+  ],
+  "debrief": "The trap was the window frame: with ORDER BY on the meeting date alone, the default frame is RANGE up to the current row, which includes every venture of the same meeting, so they all show the meeting's closing total and the 'first past the line' is just the first reference on the list. Give the window a unique sort key (date, then reference) and, to make the intent visible, say ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW. Finding the crossing by comparing floor(total / 5e9) before and after each venture is tidier than hard-coding the thresholds, and keeps working when the next mark is reached."
+}

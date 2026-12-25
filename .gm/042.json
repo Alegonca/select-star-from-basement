@@ -1,0 +1,15 @@
+{
+  "id": "042",
+  "title": "Tea for the table",
+  "slug": "tea-for-the-table",
+  "level": 1,
+  "boss": false,
+  "badge": "Cup Counter",
+  "badge_reason": "Counted every cup once, however many ventures and votes came with it.",
+  "hints": [
+    "Take the first meeting on the list and read its number of cups. Does your first year show the same number?",
+    "There are three grains here, one inside the other: a meeting, its ventures, and the votes on each venture. A number that belongs to a meeting is repeated as soon as you join anything smaller to it.",
+    "Make one small total per meeting for the ventures, and one for the votes against (votes reach their meeting through the venture). LEFT JOIN both to the full list of meetings, so there is still one row per meeting, and only then group by year."
+  ],
+  "debrief": "The trap was the fan-out, twice over. Join the meetings to their ventures and each meeting's cups appear once per venture; join the votes as well and they appear once per vote, by which time the year has served enough tea to float the building. DISTINCT inside the sum does not save you either, since two meetings may well serve the same number of cups. Bring each smaller thing up to one row per meeting before it touches the cups. The second catch: two meetings approved nothing, and a plain join leaves them, and their tea, out."
+}

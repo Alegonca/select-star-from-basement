@@ -1,0 +1,15 @@
+{
+  "id": "039",
+  "title": "Subtotals",
+  "slug": "subtotals",
+  "level": 3,
+  "boss": false,
+  "badge": "Subtotal Keeper",
+  "badge_reason": "Counted the whole afresh instead of adding up its parts.",
+  "hints": [
+    "Take a venture in the Arcade Shore and the Upper Glow. How many times should it count on the row for the Neon Strand?",
+    "Different things cannot be added up: a count of distinct ventures has to be made again at each level. SQL can group at two levels in one go, or you can stack two queries.",
+    "Join the countries to their ventures (keeping countries without any), and count distinct countries and distinct ventures, grouped by region and subregion, and again by region alone: GROUPING SETS, ROLLUP or UNION ALL. Label the row of the whole region, and mind that `All` has to sort first."
+  ],
+  "debrief": "The trap was adding up the subregions to get the region: a venture that spans two subregions is counted twice. Sums and plain counts can be added up from their parts; distinct counts, medians and averages cannot, and have to be worked out again from the records at each level. GROUPING SETS does both levels in one pass, and GROUPING(column) tells a subtotal row from a row whose value is simply missing."
+}

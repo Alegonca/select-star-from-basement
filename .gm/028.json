@@ -1,0 +1,15 @@
+{
+  "id": "028",
+  "title": "One value, one meaning",
+  "slug": "one-value-one-meaning",
+  "level": 4,
+  "boss": false,
+  "badge": "Lookup Sceptic",
+  "badge_reason": "Checked every arrow on the whiteboard, counting a missing value as evidence rather than as nothing.",
+  "hints": [
+    "Two kinds of blanks behave differently here. What should happen to rows with nothing on the left of the arrow, and what does it mean when the same left-hand value is seen once with a right-hand value and once without?",
+    "This is a functional dependency check: per left-hand value, how many different right-hand values are there? Counting distinct values ignores NULLs, so the missing one has to be added back deliberately.",
+    "Stack the eight rules as rows of (rule, left value, right value); drop the rows with no left value; per rule and left value compute the number of rows and the number of different right values, plus one if any is missing; then per rule count the left values, those with more than one right value, and the rows under them."
+  ],
+  "debrief": "The trap was NULL on both sides of the arrow. A plain count of distinct right-hand values ignores the missing ones, so a rule can look perfectly clean when a left-hand value is seen both with and without its partner; and if the rows with no left-hand value are kept, they form one huge group that reports as the largest group although it is not a value at all. For the Drawing Office's version, on the records this case was written on: the rules with zero breaks are safe lookup tables; the working-group number does not fix its date, so that date stays on the loan; and a label does not identify a tag, which is one more reason to key tags on their ID. Casting both sides to text is a cheap way to stack rules of different types."
+}

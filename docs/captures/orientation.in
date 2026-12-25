@@ -1,0 +1,18 @@
+look
+examine tube
+talk
+tables
+skip
+describe firms
+peek firms Type
+skip
+SELECT * FROM firms LIMIT 5;
+B
+SELECT ShortName, Country FROM firms LIMIT 5;
+SELECT ShortName FROM firms WHERE Type = 'Chain';
+SELECT COUNT(*) FROM firms;
+submit
+SELECT COUNT(*) FROM firms WHERE Size = 'Large';
+submit
+map
+quit

@@ -1,0 +1,15 @@
+{
+  "id": "005",
+  "title": "Who carries the portfolio",
+  "slug": "who-carries-the-portfolio",
+  "level": 0,
+  "boss": true,
+  "badge": "Roll Caller",
+  "badge_reason": "Kept the ventures whose firm is not on the firm list, and got the ratio right on top.",
+  "hints": [
+    "Two checks. Do your venture counts add up to the number of ventures in the portfolio? And is 'outside money per house voltine for the group' the same thing as the typical ratio of a single venture?",
+    "An inner join keeps only rows that find a partner, and an outer join only protects the side you start from. For the last column, a ratio for a group is total over total; averaging per-venture ratios gives every venture the same weight regardless of its size.",
+    "Start from the ventures and keep every one of them while looking up the firm's type, so that a missing match yields an empty type you can relabel. Group by that label. Count distinct firms using the identifier that lives on the venture side, count rows for ventures, sum house money, and divide summed outside money by summed house money before rounding."
+  ],
+  "debrief": "Trap one: some firms that hold ventures are missing from the firm list, so an inner join (or a LEFT JOIN that starts from the firm list) silently drops their ventures and the money that goes with them. Trap two: outside money per house voltine for a group is sum over sum; the average of per-venture ratios comes out differently, because it lets a small venture weigh as much as a large one. Count the distinct firms on the identifier from the venture side, since the firm-list side is NULL for the unlisted ones, and reconcile the venture count against the base table as a routine last step."
+}

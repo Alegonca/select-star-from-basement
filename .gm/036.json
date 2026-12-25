@@ -1,0 +1,15 @@
+{
+  "id": "036",
+  "title": "The whole floor",
+  "slug": "the-whole-floor",
+  "level": 3,
+  "boss": false,
+  "badge": "Line Walker",
+  "badge_reason": "Followed every line to the end, including the ones that pass through an empty chair.",
+  "hints": [
+    "Take one floor and draw it. What happens to the clerks under somebody who has left?",
+    "A column that points back into its own table is a tree, and a tree of unknown depth needs a recursive query. Decide with care where the test on the leaving date goes: walking the tree and counting people are two different steps.",
+    "Start the recursion with the people whose manager is the one with no manager, carrying each head's ID along. In each step, join staff on ManagerID to the people found so far, with no test on the leaving date. When the walk is finished, group by head and count only those still here."
+  ],
+  "debrief": "The trap was the place of the filter. Put LeftOn IS NULL inside the recursive step and the walk stops at the first empty chair, losing everyone below it. Walk the whole tree first, then count who is still here. The same goes for any hierarchy with retired nodes: closed cost centres, discontinued products, merged departments."
+}

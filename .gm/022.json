@@ -1,0 +1,15 @@
+{
+  "id": "022",
+  "title": "In so many words",
+  "slug": "in-so-many-words",
+  "level": 0,
+  "boss": false,
+  "badge": "Case Cracker",
+  "badge_reason": "Found the word however it was capitalised, where a plain LIKE sees less than a third of the matches.",
+  "hints": [
+    "Pull up the names your search finds, then scan a page of names it did not find. How is the word written at the start of a title?",
+    "Pattern matching with LIKE compares letter by letter, and to it a capital D and a small d are different letters. Either use the case-insensitive version of the operator, or bring the name to one case before you compare.",
+    "One pass over the ventures, grouped by trade. Count every row; count and sum conditionally on a case-insensitive match for the word anywhere in the name; give the conditional sum a fallback of zero. Do not move the match into a filter on the whole query, or the count of all ventures shrinks and a trade disappears."
+  ],
+  "debrief": "The trap: LIKE is case-sensitive here, as in most databases. '%deluxe%' finds some names and '%Deluxe%' finds others; the bus needs both, which takes ILIKE or lower(name) LIKE '%deluxe%'. Two colleague notes: a substring search also matches inside longer words, so it is worth eyeballing the hits once before quoting a count; and a trade with no hits needs the conditional aggregate (and a COALESCE on the sum), since a WHERE would have removed its row altogether."
+}

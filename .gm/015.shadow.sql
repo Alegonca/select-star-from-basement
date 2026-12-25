@@ -1,0 +1,4 @@
+-- Shadow for 015. A copy of the records may have no year in which ventures were approved and no country appeared for the first time.
+-- One venture whose only country was reached long before moves to a meeting in a year of its own.
+-- say: Your query would mishandle a year in which ventures were approved and no country was new.
+UPDATE ventures SET Meeting = 'M.87', MeetingDate = '1987-03-11' WHERE VentureID = (SELECT max(pc.VentureID) FROM venture_countries pc WHERE pc.VentureID IN (SELECT VentureID FROM venture_countries GROUP BY VentureID HAVING count(*) = 1) AND pc.CountryID IN (SELECT c2.CountryID FROM venture_countries c2 JOIN ventures p2 ON p2.VentureID = c2.VentureID GROUP BY c2.CountryID HAVING count(DISTINCT year(CAST(p2.MeetingDate AS DATE))) > 2 AND max(CAST(p2.MeetingDate AS DATE)) > DATE '1984-01-01'));

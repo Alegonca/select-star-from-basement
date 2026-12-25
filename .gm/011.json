@@ -1,0 +1,15 @@
+{
+  "id": "011",
+  "title": "The podium",
+  "slug": "the-podium",
+  "level": 2,
+  "boss": false,
+  "badge": "Tie Breaker",
+  "badge_reason": "Kept every tied venture on the podium and skipped the right positions after them.",
+  "hints": [
+    "Look at the amounts near the top of each group before you rank anything. Are the top three amounts always three different numbers?",
+    "There are three ranking functions and they differ only in what they do with equal values. One numbers rows blindly, one shares a position and then skips, one shares a position and does not skip.",
+    "Rank every venture inside its trade-and-ownership group by house money, largest first, with the function that shares and skips. Do that in a first step, then keep the rows whose position is 3 or less, and sort by trade, ownership, position, reference."
+  ],
+  "debrief": "The trap was ties: where ventures share a place, ROW_NUMBER silently drops a venture and never shows a shared position, while DENSE_RANK lets a fourth amount onto the podium. Say which tie rule you used when you hand a top-N list to someone, because the row count is no longer N. A CTE (or QUALIFY in DuckDB) keeps the ranking and the filter readable, since a window result cannot be filtered in the WHERE of the same SELECT."
+}

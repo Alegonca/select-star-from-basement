@@ -1,0 +1,15 @@
+{
+  "id": "035",
+  "title": "Rungs of the ladder",
+  "slug": "rungs-of-the-ladder",
+  "level": 1,
+  "boss": false,
+  "badge": "Ladder Inspector",
+  "badge_reason": "Put words in the order they mean, not the order they are spelt.",
+  "hints": [
+    "Sort your result and read the first column aloud. Is that the order anybody climbs a ladder in? And does any country stand on the ladder more than once?",
+    "Text sorts by its letters, so the order has to come from you: a CASE can give each group a rung number to sort by. A country with several ventures must still be one country.",
+    "Start from the countries and LEFT JOIN the list that links them to ventures. Group by income group, count distinct countries, distinct countries that found a match, and distinct ventures, then ORDER BY a CASE that turns each group into 1 to 4."
+  ],
+  "debrief": "The trap was the order: ORDER BY on the group name gives Four, One, Three, Two, which is alphabetical and means nothing. When words carry an order, the order has to be written down somewhere: in a CASE, or better in a small table of rungs that every report can join to. The second catch was counting after the join: a country with nine ventures is on nine rows, so the countries need COUNT(DISTINCT ...)."
+}

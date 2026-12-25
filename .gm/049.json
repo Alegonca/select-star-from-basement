@@ -1,0 +1,15 @@
+{
+  "id": "049",
+  "title": "The till came first",
+  "slug": "the-till-came-first",
+  "level": 3,
+  "boss": false,
+  "badge": "Matchmaker",
+  "badge_reason": "Matched on the firm and the country together, one row per place.",
+  "hints": [
+    "Say aloud what one row stands for before you count anything. Is it a firm, a country, a venture, or something made of two of them?",
+    "Each side has to be brought to the same shape first: firm, country, earliest day. On both sides the country lives in a list of its own. Then the two shapes meet on two columns at once.",
+    "Step one: firm, country and earliest meeting date, from the ventures with their firms and their countries. Step two: firm, country and earliest approval, from the loans with their countries. LEFT JOIN two to one on firm and country, bring in the type, and sort each place into one of three piles by comparing the two days."
+  ],
+  "debrief": "Six cabinets, and the trap was the key that joins them. On the firm alone, a loan for a till in one country is taken as the start of a venture in another. On the country alone, one firm's till starts everybody's venture. The pair is the key, and both sides have to be cut down to one row per pair before they meet, or a firm with four loans in a place counts it four times. A second catch was in the dates: a day and the same day with midnight written after it are different texts, and the longer one sorts later. Cut both to ten characters, or cast them."
+}

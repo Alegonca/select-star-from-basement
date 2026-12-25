@@ -1,0 +1,16 @@
+{
+  "id": "032",
+  "title": "However it was typed",
+  "slug": "however-it-was-typed",
+  "level": 0,
+  "boss": false,
+  "desk": true,
+  "badge": "Shift Key Sceptic",
+  "badge_reason": "Did not trust the capital letters in a title, and found the loans that an exact match leaves on the shelf.",
+  "hints": [
+    "Look at a handful of titles before you filter. Is the phrase always the whole title? Is it always written with the same capitals?",
+    "The equals sign compares the whole text, letter for letter. A pattern with % on both sides finds the words anywhere in the title, and one of the two pattern words ignores capitals while the other does not. Lesson 2 has both.",
+    "One cabinet, three columns, two tests joined with AND: the status equals the exact word Paying Out, and the title matches a pattern, % on both sides of the two words, using the pattern word that ignores capitals. No sorting needed."
+  ],
+  "debrief": "The trap: text is compared letter for letter. Asking for a title equal to 'Grand Opening' finds only some of the loans, because most titles say more than that. LIKE '%Grand Opening%' finds more and looks finished, but the words are not always written with those capitals; ILIKE finds them all. The same care in reverse applies to the status: 'Paying Out' is a tidy code, so the equals sign is right there, capital P included. A habit worth keeping: before filtering on text that people typed, look at a few values and count how many ways the same thing was written."
+}

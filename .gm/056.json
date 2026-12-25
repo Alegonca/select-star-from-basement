@@ -1,0 +1,15 @@
+{
+  "id": "056",
+  "title": "Repaid in fondue",
+  "slug": "repaid-in-fondue",
+  "level": 2,
+  "boss": false,
+  "badge": "Fondue Broker",
+  "badge_reason": "Knew what a pot is worth, and counted each debt once.",
+  "hints": [
+    "Two of your three figures belong to a deal and one belongs to a repayment. How many repayments can a deal have?",
+    "If the amount of a deal passes through a join with its repayments, it is counted once for each. And look at the handshake: what is a hundred million times an empty rate?",
+    "One step per deal: amount * (1 + coalesce(rate, 0) / 100 * years), for lending deals due in time. One step per deal again for what came back: quantity times worth, with an empty worth as 0. LEFT JOIN the second to the first, then group by mechanism."
+  ],
+  "debrief": "Three things wanted to go wrong. Joined straight to the repayments, a deal that was paid back in six parts owes its money six times, and paying on time looks like a bad habit. An empty rate makes the whole sum empty, and SUM then leaves the deal out without a word, which hides every handshake. And the quantities are not money until they are multiplied by what one is worth. Totals per deal first, on both sides, and then the join has nothing left to multiply. The percentage is a ratio of the two sums, not an average of the deals."
+}

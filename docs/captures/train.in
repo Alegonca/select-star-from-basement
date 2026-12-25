@@ -1,0 +1,5 @@
+skip all
+SELECT * FROM BASEMENT;
+train
+star
+quit

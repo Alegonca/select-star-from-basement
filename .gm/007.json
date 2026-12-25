@@ -1,0 +1,15 @@
+{
+  "id": "007",
+  "title": "Side by side",
+  "slug": "side-by-side",
+  "level": 1,
+  "boss": false,
+  "badge": "Chasm Jumper",
+  "badge_reason": "Put two independent one-to-many sets on one line without letting them multiply each other.",
+  "hints": [
+    "Add up your loans column and compare it with the total starter money approved overall. Is it in the same universe?",
+    "Ventures and starter loans have nothing to do with each other except the region. Join both to the region in one go and every venture is paired with every loan; distinct counts hide it, sums do not.",
+    "Build two small summaries separately, each one row per region: ventures and their house money on one side, loans and approved money on the other. Only then join the two summaries on region."
+  ],
+  "debrief": "The trap was a chasm join: two unrelated one-to-many sets hung off the same key multiply each other, so each region's money is repeated many times over while the DISTINCT counts still look right. Aggregate each side to one row per region first, then join the aggregates. It is also much cheaper: the naive version builds a great pile of intermediate rows to produce a handful."
+}

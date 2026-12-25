@@ -1,0 +1,24 @@
+name: Something went wrong
+description: The game stopped, looked odd, or marked an answer you think is right as wrong.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you typed, and what came back. A screenshot is welcome.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the building
+      description: The case or lesson number, if there was one. It is in the square brackets above the prompt.
+      placeholder: case 012, or lesson 9 drill 3
+  - type: dropdown
+    id: computer
+    attributes:
+      label: Your computer
+      options: [Windows, macOS, Linux, Steam Deck, Something with a turbo button]
+  - type: markdown
+    attributes:
+      value: If it is about a case, please do not paste a full solution. Other people may be on the same floor.

@@ -1,0 +1,15 @@
+{
+  "id": "030",
+  "title": "Dates in disguise",
+  "slug": "dates-in-disguise",
+  "level": 4,
+  "boss": false,
+  "badge": "Type Setter",
+  "badge_reason": "Profiled eight text columns without losing the blanks, and told a day from a moment by the values rather than the format.",
+  "hints": [
+    "A profile has to count what is not there. Whatever you use to line the eight columns up, check what it does with missing values; and ask whether a long text with zeros in it is really a time.",
+    "Stack the columns into rows of (column name, value). UNION ALL keeps the NULLs; UNPIVOT leaves them out unless told otherwise. The type follows from the time part of the values, not from the length of the text.",
+    "One row per original row and column, name plus text value, blanks included; per name count the rows and the non-missing values, take the smallest and largest of the first ten characters read as a date, and count the values whose time part exists and is not midnight; then derive the percentage and the proposed type and sort."
+  ],
+  "debrief": "The trap was the stacking step: UNPIVOT drops NULLs by default, so every column comes out complete and the row counts quietly shrink to the number of filled cells. The second catch is judging by format: several loans columns look like timestamps but hold midnight in every single row. For the Drawing Office's version, on the records this case was written on: seven DATE columns and one TIMESTAMP, with NOT NULL only where the profile shows no gaps, and the earliest and latest values are a free sanity check on the range. Taking the day from the text as written avoids a time-zone shift that could move a midnight value to the previous day."
+}

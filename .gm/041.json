@@ -1,0 +1,15 @@
+{
+  "id": "041",
+  "title": "Full marks",
+  "slug": "full-marks",
+  "level": 0,
+  "boss": false,
+  "badge": "Fair Marker",
+  "badge_reason": "Let a nought count as a nought and left the empty boxes out of it.",
+  "hints": [
+    "Look at the lowest scores, and at the visits with no score at all. Which of the two should pull an average down?",
+    "The floor is a fact about the visitor and the trade is a fact about the venture. The visit is the card that knows them both. AVG and COUNT of a column already treat an empty box the way this request wants.",
+    "Start from the visits. Join the people on whoever made the visit and the ventures on whatever was visited. Group by floor and trade: count the rows, count the score column, average the score column, round."
+  ],
+  "debrief": "The trap was the empty box. Turning a missing score into 0 makes every forgetful visitor a severe one; dropping the noughts makes every severe visitor vanish. AVG and COUNT(column) skip what is missing and keep a nought, which is right here. In case 002 it was the other way round: there a zero stood for \"not reported\". No rule settles it for every column. Somebody has to say what the zero means, and here the request did."
+}

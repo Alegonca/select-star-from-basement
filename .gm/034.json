@@ -1,0 +1,16 @@
+{
+  "id": "034",
+  "title": "Either way",
+  "slug": "either-way",
+  "level": 0,
+  "boss": false,
+  "desk": true,
+  "badge": "Bracket Keeper",
+  "badge_reason": "Put brackets round the OR, so 'food' applied to both halves of 'private or large'.",
+  "hints": [
+    "Add the trade to your columns for a moment and read down it. Is every row what the cook asked for?",
+    "When AND and OR share a WHERE, AND is applied first, whatever order you typed them in. Brackets decide which tests belong together. Lesson 2 has a drill on exactly this. For the sort: DESC belongs only to the column it follows, so a second sort column after the comma still runs A to Z.",
+    "One cabinet, four columns. The trade test, then AND, then a bracket holding the ownership test OR the size test. Sort by house money largest first, then by the approved reference."
+  ],
+  "debrief": "The trap: AND binds tighter than OR. Trade = 'Food' AND Ownership = 'Private' OR Scale = 'Large' is read as (food and private) or large, so every Large venture of any trade walks in, and the list grows several times too long. Brackets round the OR make the trade apply to both halves. The check that catches it costs one column: show the thing you filtered on and read down it. Ventures can show exactly the same house money, which is why the approved reference is there as a second sort column; DESC applies only to the column it follows."
+}

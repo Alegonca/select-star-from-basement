@@ -1,0 +1,15 @@
+{
+  "id": "015",
+  "title": "Around the world",
+  "slug": "around-the-world",
+  "level": 2,
+  "boss": true,
+  "badge": "Passport Control",
+  "badge_reason": "Stamped each country once, in its first year, and counted each venture's money once however many countries it lists.",
+  "hints": [
+    "Two things to check by hand: does your venture count add up to the number of ventures in the portfolio, and can your final country total be larger than the number of different countries that appear at all?",
+    "The money and venture columns live at venture level; the country columns live at country level. Work them out separately and bring them together at the end. For the map, a running total of 'different countries this year' counts returning countries again: what you need per country is the year it first appears.",
+    "Three building blocks: (a) per year, the number of ventures and their house money, from ventures alone; (b) per country, the earliest approval year across all ventures that list it; (c) per year, how many countries have that year as their first. Join (a) and (c) on year, show 0 where no country debuts, and add running totals of money and of new countries ordered by year."
+  ],
+  "debrief": "Two traps. Joining ventures to their country lists before counting repeats every multi-country venture once per country, which inflates both the venture count and the money several times over. And countries reached is a cumulative distinct count: summing each year's distinct countries re-counts every country that comes back, so the fix is to reduce each country to its first year (MIN, or ROW_NUMBER = 1) and run a total over those debuts. Separate CTEs at venture grain and country grain make the grain of each number obvious to a reviewer, and two quick sanity checks protect the result: the last cumulative figures should equal the portfolio's total house money and the number of distinct countries on any venture."
+}

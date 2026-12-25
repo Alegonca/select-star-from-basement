@@ -1,0 +1,15 @@
+{
+  "id": "037",
+  "title": "As far as we know",
+  "slug": "as-far-as-we-know",
+  "level": 2,
+  "boss": false,
+  "badge": "Last Page Reader",
+  "badge_reason": "Took the latest figure each venture wrote down, and only that one.",
+  "hints": [
+    "Pick one venture with several forms and read them in order of year. Which number would you quote for it?",
+    "Adding up all the years counts the early figures again and again, because each form already includes the ones before. You want one row per venture and measure: the latest year among the forms that have a figure.",
+    "First drop the forms with no figure. Then number the remaining rows within each venture and measure, latest year first, and keep number 1. Group what is left by measure: count, sum of the figure, sum of the target, and their ratio."
+  ],
+  "debrief": "The trap was adding up a running total: every early form is included again in the later ones. The second catch was the blank: if you take the latest year first and only then look at the figure, ventures whose last form is blank drop out or count as zero. Filter first, then rank. When a column is cumulative, somebody will SUM it one day, so it is worth saying so in its name."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "026",
+  "title": "Both hats",
+  "slug": "both-hats",
+  "level": 1,
+  "boss": false,
+  "badge": "Existence Proof",
+  "badge_reason": "Asked whether a match exists instead of joining to every match, and the loans total stayed whole.",
+  "hints": [
+    "Add your two loan counts together, and your two money totals. Do they give the number of starter loans and the starter money approved overall?",
+    "You only need to know whether a partner has a venture, yes or no. A join answers a different question: it returns one row for every venture the partner has, and the loan comes along each time. Look for the construct that tests for existence without multiplying rows.",
+    "One pass over the starter loans. Label each loan with a CASE around an existence test against the list of firms on ventures (or outer-join to that list reduced to one row per firm first). Group by the label; count loans, count distinct partner identifiers, sum the approved amount."
+  ],
+  "debrief": "The trap: joining loans to the list of firms on ventures to see who 'has a venture' repeats each loan once per venture of its partner, so the loans turn into many times as many rows and the money explodes, while the distinct partner count still looks right. When the question is 'is there at least one', use EXISTS or IN, or join to a deduplicated list of keys. Loans with no partner fall into the second group on their own, since nothing equals NULL. Reconciling the two groups against the plain loans total is the one-line check that catches this."
+}

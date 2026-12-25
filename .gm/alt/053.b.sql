@@ -1,0 +1,1 @@
+SELECT Name, Kind, (SELECT count(*) FROM deals d WHERE d.MechanismID = m.MechanismID) AS k, (SELECT max(Amount) FROM deals d WHERE d.MechanismID = m.MechanismID) FROM mechanisms m ORDER BY k DESC, Name;

@@ -1,0 +1,15 @@
+{
+  "id": "046",
+  "title": "After the ribbon",
+  "slug": "after-the-ribbon",
+  "level": 2,
+  "boss": false,
+  "badge": "Follow-up Walker",
+  "badge_reason": "Measured from the approval to the first visit after it, and kept the ones still waiting.",
+  "hints": [
+    "Look at the earliest visit to a few ventures and at the day each was approved. Which comes first?",
+    "\"The first visit\" and \"the first visit since the approval\" are two different dates. The test on the day has to act before you pick the earliest. And a venture with no such visit must still have a row.",
+    "Per venture: LEFT JOIN its visits with two conditions in the ON (same venture, and not earlier than the meeting), and take the smallest visit date. That is one row per venture. Bring in the firm's type with outer joins, then group by it: count rows, count the dates found, median of the difference, and count of the missing."
+  ],
+  "debrief": "Two traps. Taking each venture's earliest visit and then asking whether it came after the meeting loses every venture that was looked at both before and after: its first visit is too early, and the one that mattered is never considered. Filter first, then take the minimum. And written in WHERE, that same filter removes the ventures nobody has been to since, who were the reason for asking. In the ON it only decides which visits match. A median suits a waiting time, by the way, because one very long wait moves it hardly at all."
+}

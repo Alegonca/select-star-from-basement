@@ -1,0 +1,15 @@
+{
+  "id": "031",
+  "title": "One drawer for every tag",
+  "slug": "one-drawer-for-every-tag",
+  "level": 4,
+  "boss": true,
+  "badge": "Closure Keeper",
+  "badge_reason": "Closed the tag table under its own parent links, pooling the lists before deciding what was missing.",
+  "hints": [
+    "Two things to settle first. If every parent ID must be a row, what happens to a parent that no list ever shows as a tag? And can you tell which parents are missing by looking at one list at a time?",
+    "Pool the three lists into one row per tag ID before anything else; the parents absent from the pooled list need rows of their own. The root is a recursive walk up the parent links, and it has to run on the completed table so that it can end on those added rows.",
+    "One deduplicated list of (ID, label, parent) from the three lists, with no parent for the list that has none; add one row per parent ID not found in that list, with no label and no parent; then a recursive walk that starts every row at itself and climbs one parent link per step, counting the steps, and keep for each row the step where there is no further parent; join back and sort by ID."
+  ],
+  "debrief": "Two traps. First, closure: a parent link has to land on a row, and a good many parent IDs are never listed as a tag anywhere, so the table needs placeholder rows for them; leave them out and the foreign key cannot be switched on, and those branches have no top to resolve to. Second, pooling: which parents are missing only comes out right after the lists are pooled into one row per tag ID, because a parent absent from one hierarchical list is sometimes present in the other; deciding list by list gives a different number each time and invents placeholders for tags that exist. For the Drawing Office's version, on the records this case was written on: load placeholders first and flag them, so the constraint holds from day one and the labels can be filled in when somebody finds them. The flat list shares no IDs with the other two, which suggests two vocabularies in one table; a column saying which vocabulary a tag belongs to would be an honest addition."
+}

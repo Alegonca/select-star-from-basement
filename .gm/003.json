@@ -1,0 +1,15 @@
+{
+  "id": "003",
+  "title": "Three periods",
+  "slug": "three-periods",
+  "level": 0,
+  "boss": false,
+  "badge": "Time Lord",
+  "badge_reason": "Kept every loan in the period its date says, and the periods in calendar order although their names do not sort that way.",
+  "hints": [
+    "Two things to look at. What does an approval date really look like in this cabinet, character by character, and what would happen to a loan approved on the very last day of a period? And in what order do your three rows come out?",
+    "These dates are text, so comparisons are alphabetical: fine for text that is exactly year-month-day, wrong on the last day of a period if anything follows the day. The period names are text too, and sorted as text they do not come out in calendar order in either direction. Sort by something that is a date.",
+    "A CASE expression turns the approval date into one of three labels, using the first ten characters of the date or strictly-less-than cut-offs. Group by that label; count rows, sum the approved amount, and average the day difference between two values cast to dates. Order by something chronological, such as the earliest approval date in each group, newest first."
+  ],
+  "debrief": "The trap: the three period names are text, and text sorts by its characters, so ORDER BY the name puts the rows in an order no calendar would recognise, whichever direction you pick. Sort by a date taken from the group, or by a position you assign. A second trap depends on the copy of the records: where the dates are published with a time on the end, a date on the last day of a period is a longer text than the cut-off and compares as later, so those loans slide into the next period. Half-open ranges (date < first day of the next period) are the habit that survives any date format; cutting to the first ten characters before casting is the other. Either way the dates are text until you cast them, which the day difference needs."
+}

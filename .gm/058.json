@@ -1,0 +1,15 @@
+{
+  "id": "058",
+  "title": "Only on Tuesdays",
+  "slug": "only-on-tuesdays",
+  "level": 2,
+  "boss": false,
+  "badge": "Tuesday Person",
+  "badge_reason": "Counted the days themselves, not a seventh of them.",
+  "hints": [
+    "Take a deal that runs for eight days, from a Tuesday to a Tuesday. How many Tuesdays is that? What does eight divided by seven say?",
+    "Dividing by seven gives nearly the right number, and nearly is the difficulty. The surest count is of the days themselves: a list of dates, and a question put to each.",
+    "Turn the two texts into dates. Make a row for each day of each deal, with generate_series or range and an UNNEST or a join, up to and including the last. Then count all the rows, and those whose dayname is the one in the catalogue."
+  ],
+  "debrief": "The trap was dividing by seven. Two years hold 104 or 105 Tuesdays, and which of the two depends on the day it starts. Division cannot know that. Writing out the days and counting them is dull and right. The smaller catch is the end: subtracting the dates counts the nights between them, one fewer than the days, and range stops short of its last value, where generate_series does not. Whether an end is included is worth asking aloud every time."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "024",
+  "title": "Since the new period",
+  "slug": "since-the-new-period",
+  "level": 1,
+  "boss": false,
+  "badge": "Left Standing",
+  "badge_reason": "Kept every country on the page by putting the date test where an outer join can survive it.",
+  "hints": [
+    "Count the rows you hand back and compare with the number of islands in the list of countries. Then check column 2 for one country against all of its ventures, old and new.",
+    "An outer join keeps a country with no match by filling the other side with NULLs. A WHERE condition on that other side is then tested against NULL, fails, and the country is gone again. Where a condition is written decides whether it limits the matches or limits the result.",
+    "Start from the island countries, outer-join their venture links and the ventures. Leave the date out of WHERE: count all matched ventures for column 2 and count conditionally on the meeting date for column 3 (or join a second time with the date inside the join condition). Group by country; sort by column 3, column 2, name."
+  ],
+  "debrief": "The trap: LEFT JOIN ... WHERE p.MeetingDate >= '1984-01-01' quietly becomes an inner join, because the NULLs that kept the unmatched countries fail the date test; some islands drop off the page and column 2 shrinks to recent ventures only. A filter on the outer side belongs in the ON clause or inside the aggregate (FILTER, or CASE). Two smaller points: the Island flag in the country list is 0/1 while the one on ventures is true/false, so check which you are reading; and count a column from the outer side, not count(*), or a country with no venture shows 1."
+}

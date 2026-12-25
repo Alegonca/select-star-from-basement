@@ -1,0 +1,15 @@
+{
+  "id": "047",
+  "title": "Every stamp in the passport",
+  "slug": "every-stamp-in-the-passport",
+  "level": 3,
+  "boss": false,
+  "badge": "Passport Officer",
+  "badge_reason": "Asked whether anything was missing, rather than how much was there.",
+  "hints": [
+    "Turn the question round. What would have to exist for a firm to lose its plaque?",
+    "The thing to tick off is a pair: this firm, this country. Make the list of pairs that ought to be there and the list of pairs that are, and compare them pair by pair. Counting visits says nothing about which countries they went to.",
+    "List one: different firm and country pairs from the ventures. List two: firm and country from the visits, through the venture, with the earliest day per pair. LEFT JOIN two to one on both columns, group by firm, and keep the firms where the number of matches equals the number of countries. The number of visits is a separate total, joined at the end."
+  ],
+  "debrief": "This is relational division, a grand name for \"all of them\". It never comes from a WHERE, since a row can say that a country was seen but no row can say that nothing is missing. Two ways work: count what ought to be there and what is there, or ask NOT EXISTS for a gap. The trap was matching on one half of the pair: joining the visits on the country alone lets one firm travel on another firm's ticket. The visits needed a total of their own, because once they are joined to the pairs each is repeated."
+}

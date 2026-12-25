@@ -1,0 +1,101 @@
+[2;32m CASEBOOK BIOS v1.986  (C) Registry Systems[0m
+[2;32m 640K base memory ... OK[0m
+[2;32m Mounting drive C:\CASEBOOK.DB ... 27,242 records[0m
+[2;32m Loading SELECT * FROM BASEMENT ...[0m
+[92m[0m
+[92m [0m[32m▄█▀▀▀█▄ ██▀▀▀▀▀  ██     ██▀▀▀▀▀  ▄█▀▀█▄  ▀▀██▀▀        [0m[93m▄▄ ▄▄[0m[0m
+[92m [0m[32m▀█▄▄▄▄  ██▄▄▄▄   ██     ██▄▄▄▄  ██         ██         [0m[93m▄▄███▄▄[0m[0m
+[92m [0m[32m▄▄   ██ ██       ██     ██      ▀█▄  ▄▄    ██          [0m[93m▄█▀█▄[0m[0m
+[92m  [0m[32m▀▀▀▀▀  ▀▀▀▀▀▀▀  ▀▀▀▀▀▀ ▀▀▀▀▀▀▀   ▀▀▀▀     ▀▀[0m[0m
+[92m [0m[32m▄▄▄▄▄▄▄ ▄▄▄▄▄▄   ▄▄▄▄▄  ▄▄   ▄▄[0m[0m
+[92m [0m[32m██      ██   ██ ██   ██ ███▄███[0m[0m
+[92m [0m[32m██▀▀▀▀  ██▄▄█▀▀ ██   ██ ██ █ ██[0m[0m
+[92m [0m[32m██      ██ ▀██▄ ▀█▄▄▄█▀ ██   ██[0m[0m
+[92m[0m[0m
+[92m [0m[92m██▀▀▀█▄[0m[0m
+[92m [0m[92m██▄▄▄█▀  ▄█▀█▄[0m[0m
+[92m [0m[92m██   ██ ██   ██ ▄█▀▀▀█▄[0m[0m
+[92m [0m[92m▀▀▀▀▀▀  ██▀▀▀██ ▀█▄▄▄▄  ██▀▀▀▀▀[0m[0m
+[92m [0m[2;32m▀▀▀▀▀▀▀█[0m[92m▀▀   ▀▀ ▄▄   ██ ██▄▄▄▄  ██▄ ▄██[0m[0m
+[92m        [0m[2;32m▀▀▀▀▀▀▀▀█ [0m[92m▀▀▀▀▀  ██      ██▀█▀██ ██▀▀▀▀▀[0m[0m
+[92m                [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀▀▀▀▀▀ ██ ▀ ██ ██▄▄▄▄  ██▄  ██[0m[0m
+[92m                        [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀   ▀▀ ██      ██▀█▄██  ▀▀██▀▀[0m[0m
+[92m                                [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀▀▀▀▀▀ ██  ▀██    ██[0m[0m
+[92m                                        [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀   ▀▀    ██[0m[0m
+[92m                                                [0m[2;32m▀▀▀▀▀▀▀▀█   [0m[92m▀▀[0m[0m
+[92m                                                        [0m[2;32m▀▀▀▀▀▀▀▀[0m[0m
+[92m[0m
+[92m [93mA  T E X T  A D V E N T U R E  I N  S Q L[0m[0m
+[92m [2;32minvented records · 58 cases · 232 training drills[0m[0m
+[92m[0m
+[2;32m An invented investment house, with invented records, about countries[0m
+[2;32m you will not find in any atlas but ours. It is all made up, for[0m
+[2;32m learning SQL.[0m
+[2;32m[0m
+[32m It is your first morning. They have given you a badge, a desk in the[0m
+[32m Registry on the ground floor, and a terminal wired to every filing[0m
+[32m cabinet in the building. The house puts money into ventures, some of[0m
+[32m them bakeries. People will send you questions. The cabinets hold the[0m
+[32m answers, though never quite where you expect.[0m
+[32m[0m
+[32m The lift only stops at floors your badge allows. Solve what lands on[0m
+[32m your desk, and the badge improves.[0m
+[32m[0m
+[2;32m──────────────────────────────────────────────────────────────────────────[0m
+[92m  DESK OFFICER   ·   GROUND FLOOR   ·   0 XP   ·   streak 0[0m
+[32m  Badges: none yet[0m
+[2;32m──────────────────────────────────────────────────────────────────────────[0m
+[32m[0m
+[32m[0m
+[2;32m ORIENTATION · THE ROOM · 1 of 15    (SKIP passes a step, SKIP ALL ends orientation)[0m
+[32m A figure with a lanyard full of keys is waiting by your desk. "I'm the[0m
+[32m Registrar. A quarter of an hour of orientation, then you're on your[0m
+[32m own. Everything here is done by typing a word and pressing ENTER. Start[0m
+[32m by getting your bearings."[0m
+[32m[0m
+[93m ► Type LOOK.[0m
+[32m[0m
+[2;32m[ORIENTATION · step 1 of 15][0m
+[92m> [0m[2;32m[0m
+[2;32m The Registrar shrugs. "Your funeral." TUTORIAL brings me back.[0m
+[2;32m[0m
+[93m Type TRAIN for the Training Room, or CASE for your first real request.[0m
+[2;32m (SHIFT suggests a quarter of an hour's work, if you would rather be told.)[0m
+[2;32m[0m
+[2;32m[GROUND FLOOR · case 032][0m
+[92m> [0m[32m[0m
+[2;32m       ┌─────┐┌─────┐┌─────┐┌─────┐       ║[0m
+[2;32m       │ [=] ││ [=] ││ [=] ││ [=] │       ║[0m
+[2;32m       ├─────┤├─────┤├─────┤├─────┤       ║    ┌─────────┐[0m
+[2;32m       │ [=] ││ [=] ││ [=] ││ [=] │       ║    │ >_      │[0m
+[2;32m       ├─────┤├─────┤├─────┤├─────┤     ╔═╝    └─────────┘[0m
+[2;32m       │ [=] ││ [=] ││ [=] ││ [=] │     ╚[ IN ]  ═════════[0m
+[2;32m       └─────┘└─────┘└─────┘└─────┘[0m
+[92m[0m
+[92m GROUND FLOOR: THE REGISTRY[0m
+[32m A long room of grey filing cabinets and one humming terminal: yours.[0m
+[32m The carpet is the colour of old tea. A pneumatic tube by the desk[0m
+[32m delivers requests from upstairs. The lift is at the north end; your[0m
+[32m badge does not open it yet. One cabinet drawer stands a finger's width[0m
+[32m open, and you are fairly sure you closed it.[0m
+[2;32m You could EXAMINE: cabinets, carpet, display, lift, map, mug,[0m
+[2;32m noticeboard, plant, terminal, tube, window. Someone is here to TALK to.[0m
+[93m Not on the staff, and here anyway: Kevin Fourthnote and Dolores Fax.[0m
+[93m TALK TO KEVIN, for instance.[0m
+[93m[0m
+[93m A folder sits in your in-tray: case 032, "However it was typed".[0m
+[32m[0m
+[2;32m[GROUND FLOOR · case 032][0m
+[92m> [0m[32m The Registrar: "Before you query a cabinet, DESCRIBE it. Guessing at[0m
+[32m labels is how afternoons disappear."[0m
+[32m[0m
+[2;32m[GROUND FLOOR · case 032][0m
+[92m> [0m[32m A white mug with a chip in the rim, sitting on your desk as if it had[0m
+[32m always been there. On the side, in faded letters: PROPERTY OF THE THIRD[0m
+[32m FLOOR. This is the ground floor. Nobody has come for it.[0m
+[32m[0m
+[2;32m[GROUND FLOOR · case 032][0m
+[92m> [0m[32m[0m
+[32m You switch off the terminal. The green glow fades slowly.[0m
+[2;32m Progress saved on this computer, in save/. SYNC carries it further.[0m
+[2;32m[0m

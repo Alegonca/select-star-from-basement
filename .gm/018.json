@@ -1,0 +1,15 @@
+{
+  "id": "018",
+  "title": "One size fits several",
+  "slug": "one-size-fits-several",
+  "level": 3,
+  "boss": false,
+  "badge": "Comma Splitter",
+  "badge_reason": "Split the multi-size firms cleanly, stray spaces and all.",
+  "hints": [
+    "Look at the distinct values of a firm's size before grouping by it. Are there really only four?",
+    "Some values are lists inside a text cell. Split the text into one row per size, then pivot the risk class with conditional aggregation.",
+    "Turn each firm into one row per listed size (split on the comma, unnest, trim), drop the firms without a size, group by the cleaned size, and count per class by matching the start of the risk text."
+  ],
+  "debrief": "The trap was the list in a cell: values like 'Medium, Small' must become one row per size, and splitting on the comma alone leaves ' Small' with a leading space as its own group. Trim right where you split. Note that the rows now add up to more than the number of firms, which is correct here but worth a comment in the query. Matching the class with a prefix test is sturdier than taking the first piece of the risk text, because some firms have a punt level and no class."
+}

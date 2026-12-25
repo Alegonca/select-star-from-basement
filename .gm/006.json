@@ -1,0 +1,15 @@
+{
+  "id": "006",
+  "title": "Heads, not rows",
+  "slug": "heads-not-rows",
+  "level": 1,
+  "boss": false,
+  "badge": "Head Counter",
+  "badge_reason": "Counted countries and ventures, not the rows a join happened to produce.",
+  "hints": [
+    "Check one region against common sense: can a region have more countries with a venture than it has countries?",
+    "After the join there is one row per country-venture pair. A plain count counts pairs; you want distinct countries and distinct ventures. Also ask what happens to a country, or a whole region, with no venture at all.",
+    "Start from the countries, attach their venture links with an outer join so countries without any are kept, group by region, and use three distinct counts: countries, countries that found a link, ventures."
+  ],
+  "debrief": "The trap was counting rows of a join: one row per country-venture pair inflates the country count and the venture count alike, and an inner join would drop a region whose countries have no venture. COUNT(DISTINCT ...) on the right key fixes each number, and counting a column from the outer side gives 0 for free where nothing matched. Be explicit about which key each count is on; it is the first thing a reviewer looks for."
+}

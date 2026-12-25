@@ -1,0 +1,171 @@
+[2;32m CASEBOOK BIOS v1.986  (C) Registry Systems[0m
+[2;32m 640K base memory ... OK[0m
+[2;32m Mounting drive C:\CASEBOOK.DB ... 27,242 records[0m
+[2;32m Loading SELECT * FROM BASEMENT ...[0m
+[92m[0m
+[92m [0m[32m▄█▀▀▀█▄ ██▀▀▀▀▀  ██     ██▀▀▀▀▀  ▄█▀▀█▄  ▀▀██▀▀        [0m[93m▄▄ ▄▄[0m[0m
+[92m [0m[32m▀█▄▄▄▄  ██▄▄▄▄   ██     ██▄▄▄▄  ██         ██         [0m[93m▄▄███▄▄[0m[0m
+[92m [0m[32m▄▄   ██ ██       ██     ██      ▀█▄  ▄▄    ██          [0m[93m▄█▀█▄[0m[0m
+[92m  [0m[32m▀▀▀▀▀  ▀▀▀▀▀▀▀  ▀▀▀▀▀▀ ▀▀▀▀▀▀▀   ▀▀▀▀     ▀▀[0m[0m
+[92m [0m[32m▄▄▄▄▄▄▄ ▄▄▄▄▄▄   ▄▄▄▄▄  ▄▄   ▄▄[0m[0m
+[92m [0m[32m██      ██   ██ ██   ██ ███▄███[0m[0m
+[92m [0m[32m██▀▀▀▀  ██▄▄█▀▀ ██   ██ ██ █ ██[0m[0m
+[92m [0m[32m██      ██ ▀██▄ ▀█▄▄▄█▀ ██   ██[0m[0m
+[92m[0m[0m
+[92m [0m[92m██▀▀▀█▄[0m[0m
+[92m [0m[92m██▄▄▄█▀  ▄█▀█▄[0m[0m
+[92m [0m[92m██   ██ ██   ██ ▄█▀▀▀█▄[0m[0m
+[92m [0m[92m▀▀▀▀▀▀  ██▀▀▀██ ▀█▄▄▄▄  ██▀▀▀▀▀[0m[0m
+[92m [0m[2;32m▀▀▀▀▀▀▀█[0m[92m▀▀   ▀▀ ▄▄   ██ ██▄▄▄▄  ██▄ ▄██[0m[0m
+[92m        [0m[2;32m▀▀▀▀▀▀▀▀█ [0m[92m▀▀▀▀▀  ██      ██▀█▀██ ██▀▀▀▀▀[0m[0m
+[92m                [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀▀▀▀▀▀ ██ ▀ ██ ██▄▄▄▄  ██▄  ██[0m[0m
+[92m                        [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀   ▀▀ ██      ██▀█▄██  ▀▀██▀▀[0m[0m
+[92m                                [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀▀▀▀▀▀ ██  ▀██    ██[0m[0m
+[92m                                        [0m[2;32m▀▀▀▀▀▀▀▀█[0m[92m▀▀   ▀▀    ██[0m[0m
+[92m                                                [0m[2;32m▀▀▀▀▀▀▀▀█   [0m[92m▀▀[0m[0m
+[92m                                                        [0m[2;32m▀▀▀▀▀▀▀▀[0m[0m
+[92m[0m
+[92m [93mA  T E X T  A D V E N T U R E  I N  S Q L[0m[0m
+[92m [2;32minvented records · 58 cases · 232 training drills[0m[0m
+[92m[0m
+[2;32m An invented investment house, with invented records, about countries[0m
+[2;32m you will not find in any atlas but ours. It is all made up, for[0m
+[2;32m learning SQL.[0m
+[2;32m[0m
+[32m It is your first morning. They have given you a badge, a desk in the[0m
+[32m Registry on the ground floor, and a terminal wired to every filing[0m
+[32m cabinet in the building. The house puts money into ventures, some of[0m
+[32m them bakeries. People will send you questions. The cabinets hold the[0m
+[32m answers, though never quite where you expect.[0m
+[32m[0m
+[32m The lift only stops at floors your badge allows. Solve what lands on[0m
+[32m your desk, and the badge improves.[0m
+[32m[0m
+[2;32m──────────────────────────────────────────────────────────────────────────[0m
+[92m  DESK OFFICER   ·   GROUND FLOOR   ·   0 XP   ·   streak 0[0m
+[32m  Badges: none yet[0m
+[2;32m──────────────────────────────────────────────────────────────────────────[0m
+[32m[0m
+[32m[0m
+[2;32m ORIENTATION · THE ROOM · 1 of 15    (SKIP passes a step, SKIP ALL ends orientation)[0m
+[32m A figure with a lanyard full of keys is waiting by your desk. "I'm the[0m
+[32m Registrar. A quarter of an hour of orientation, then you're on your[0m
+[32m own. Everything here is done by typing a word and pressing ENTER. Start[0m
+[32m by getting your bearings."[0m
+[32m[0m
+[93m ► Type LOOK.[0m
+[32m[0m
+[2;32m[ORIENTATION · step 1 of 15][0m
+[92m> [0m[2;32m[0m
+[2;32m The Registrar shrugs. "Your funeral." TUTORIAL brings me back.[0m
+[2;32m[0m
+[93m Type TRAIN for the Training Room, or CASE for your first real request.[0m
+[2;32m (SHIFT suggests a quarter of an hour's work, if you would rather be told.)[0m
+[2;32m[0m
+[2;32m[GROUND FLOOR · case 032][0m
+[92m> [0m[91m The terminal beeps.[0m
+[91m Catalog Error: Table with name BASEMENT does not exist![0m
+[93m There is no cabinet by that name. TABLES lists the twenty-five that[0m
+[93m exist.[0m
+[93m[0m
+[2;32m[GROUND FLOOR · case 032][0m
+[92m> [0m[32m[0m
+[32m You take the BASEMENT key and go down the stairs.[0m
+[32m[0m
+[2;32m       ┌────────────────────────────────────────────┐[0m
+[2;32m       │  SELECT    what you want                   │[0m
+[2;32m       │  FROM      the cabinet it lives in         │[0m
+[2;32m       │  WHERE     which records           ░░░     │[0m
+[2;32m       │  ORDER BY  how to line them up    ░░░░░    │[0m
+[2;32m       │  ;                                 ░░░     │[0m
+[2;32m       └────────────────────────────────────────────┘[0m
+[2;32m         ═══════════════════════════════   [■] [■] ·[0m
+[92m[0m
+[92m BASEMENT: THE TRAINING ROOM[0m
+[32m A low room that smells of chalk. One terminal, one blackboard, and a[0m
+[32m practice set of the same filing cabinets as upstairs. Nothing counts[0m
+[32m against you down here. The stairs up are behind you.[0m
+[2;32m[0m
+[2;32m IN THE TRAINING ROOM[0m
+[2;32m   (any SQL)   run it, look at the result[0m
+[2;32m   SUBMIT      hand in the last result for the current drill[0m
+[2;32m   HINT        a free pointer[0m
+[2;32m   A / B / C   answer a WHAT DO YOU THINK question[0m
+[2;32m   (a word)    fill a gap, or try an answer on a lock[0m
+[2;32m   ANSWER      show a query that works (then type it yourself)[0m
+[2;32m   LESSON      the blackboard again: explanation, pattern, drill[0m
+[2;32m   LESSONS     all the lessons and your progress[0m
+[2;32m   LESSON 4    jump to lesson 4[0m
+[2;32m   NEXT        pass over this drill for now[0m
+[2;32m   PUZZLE      a query in pieces to put back in order[0m
+[2;32m   WARMUP      old drills that are due back.   SHIFT   today's card[0m
+[2;32m   STAR        the assistant: help in three steps, without the answer[0m
+[2;32m   WHAT <word> what a SQL word means.   QUIZ   five quick questions[0m
+[2;32m   PEEK <table> <column>   what values a column holds[0m
+[2;32m   TALK        ask the Chalk Keeper.   EXAMINE <thing>   look closely[0m
+[2;32m   TALK TO <name>   somebody who should not be here.   AUTOGRAPHS[0m
+[2;32m   SHEET       every pattern on one page[0m
+[2;32m   UP          back upstairs to your desk and the real cases[0m
+[2;32m[0m
+[32m[0m
+[2;32m A small * blinks in the corner of the screen, then clears its throat.[0m
+[93m "ASTERISK. Built-in assistant, version 1.986. Call me Star. In SELECT *[0m
+[93m I am the part that means everything, and I have never once been allowed[0m
+[93m to forget it."[0m
+[93m "Type STAR when you are stuck and I help in steps. I do not simply hand[0m
+[93m it over; I respect you more than that, slightly. WHAT and a word, and I[0m
+[93m explain the word."[0m
+[32m[0m
+[2;32m──────────────────────────────────────────────────────────────────────────[0m
+[92m LESSON 1: SELECT: ASKING FOR COLUMNS[0m
+[93m The tea trolley attendant has stopped outside the Training Room. He[0m
+[93m would like a few lists copied onto the blackboard, and there is no[0m
+[93m chalk: the chalk tin on the ledge has a three-letter combination lock.[0m
+[93m Somebody has scratched 'Baudora' on the lid.[0m
+[32m[0m
+[32m A cabinet (a table) holds records (rows), and every record has the same[0m
+[32m named columns. Every query starts the same way: SELECT the columns you[0m
+[32m want, FROM the cabinet that holds them. Separate column names with[0m
+[32m commas; a star means all columns. LIMIT caps how many records come[0m
+[32m back. The semicolon ends the query. You did all of this upstairs with[0m
+[32m the Registrar watching; down here it is other cabinets, and it counts.[0m
+[32m[0m
+[92m     SELECT column_a, column_b FROM cabinet;[0m
+[92m     SELECT * FROM cabinet LIMIT 10;[0m
+[2;32m[0m
+[2;32m The Chalk Keeper types one, so you can see it work:[0m
+[92m   > SELECT ShortName, Country, Type FROM firms LIMIT 5[0m
+[32m┌───────────┬───────────┬──────────┐
+│ ShortName │  Country  │   Type   │
+├───────────┼───────────┼──────────┤
+│ LANTERN   │ Stereonia │ Overseas │
+│ KITE      │ Modemia   │ Family   │
+│ ... 3 more, left out here        │
+└───────────┴───────────┴──────────┘
+[0m[2;32m  5 rows · 3 columns[0m
+[93m ↑ Three column names were asked for, so three columns came back, in[0m
+[93m that order; LIMIT 5 stopped it after five records.[0m
+[2;32m──────────────────────────────────────────────────────────────────────────[0m
+[93m ► ◆□□□□╡□  1 of 6 · WHAT DO YOU THINK? Read the query on the[0m
+[93m blackboard. What will come back?[0m
+[32m[0m
+[92m     SELECT CountryName, Region FROM countries LIMIT 4[0m
+[32m[0m
+[32m     A)  4 columns and 2 records[0m
+[32m     B)  2 columns and 4 records[0m
+[32m     C)  2 columns and all 96 records[0m
+[2;32m[0m
+[2;32m Type A, B or C.[0m
+[2;32m[0m
+[2;32m[BASEMENT · lesson 1 of 30 · drill 1 of 6][0m
+[92m> [0m[93m ✱ Star: "I will not pick for you. I will cross one out: it is not C.[0m
+[93m LIMIT 4 is there for a reason: it stops the list long before the[0m
+[93m cabinet runs out."[0m
+[2;32m[0m
+[2;32m[0m
+[2;32m[BASEMENT · lesson 1 of 30 · drill 1 of 6][0m
+[92m> [0m[32m[0m
+[32m You square the folders in your tray and switch off. The tube rattles[0m
+[32m once more, for someone else.[0m
+[2;32m Progress saved on this computer, in save/. SYNC carries it further.[0m
+[2;32m[0m

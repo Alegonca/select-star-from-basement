@@ -1,0 +1,431 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="920" viewBox="0 0 840 920" font-family="VT323, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="20" role="img">
+<title>SELECT * FROM BASEMENT: first morning</title>
+<style>@font-face{font-family:VT323;src:url(data:font/woff2;base64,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)}</style>
+<defs><radialGradient id="glow" cx="50%" cy="45%" r="80%"><stop offset="0" stop-color="#0b2013"/><stop offset="1" stop-color="#040805"/></radialGradient></defs>
+<rect x="1" y="1" width="838" height="918" rx="5" fill="url(#glow)" stroke="#1f9d49" stroke-width="2"/>
+<path fill="#35d46b" d="M2 2H838V26H2z"/>
+<text x="20" y="20" fill="#04140a">SELECT * FROM BASEMENT</text>
+<text x="820" y="20" fill="#04140a" text-anchor="end">FIRST MORNING</text>
+<text x="28" y="54" fill="#1f9d49" textLength="64" lengthAdjust="spacingAndGlyphs">CASEBOOK</text>
+<text x="100" y="54" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">BIOS</text>
+<text x="140" y="54" fill="#1f9d49" textLength="48" lengthAdjust="spacingAndGlyphs">v1.986</text>
+<text x="204" y="54" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">(C)</text>
+<text x="236" y="54" fill="#1f9d49" textLength="64" lengthAdjust="spacingAndGlyphs">Registry</text>
+<text x="308" y="54" fill="#1f9d49" textLength="56" lengthAdjust="spacingAndGlyphs">Systems</text>
+<text x="28" y="72" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">640K</text>
+<text x="68" y="72" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">base</text>
+<text x="108" y="72" fill="#1f9d49" textLength="48" lengthAdjust="spacingAndGlyphs">memory</text>
+<text x="164" y="72" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">...</text>
+<text x="196" y="72" fill="#1f9d49" textLength="16" lengthAdjust="spacingAndGlyphs">OK</text>
+<text x="28" y="90" fill="#1f9d49" textLength="64" lengthAdjust="spacingAndGlyphs">Mounting</text>
+<text x="100" y="90" fill="#1f9d49" textLength="40" lengthAdjust="spacingAndGlyphs">drive</text>
+<text x="148" y="90" fill="#1f9d49" textLength="112" lengthAdjust="spacingAndGlyphs">C:\CASEBOOK.DB</text>
+<text x="268" y="90" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">...</text>
+<text x="300" y="90" fill="#1f9d49" textLength="48" lengthAdjust="spacingAndGlyphs">27,242</text>
+<text x="356" y="90" fill="#1f9d49" textLength="56" lengthAdjust="spacingAndGlyphs">records</text>
+<text x="28" y="108" fill="#1f9d49" textLength="56" lengthAdjust="spacingAndGlyphs">Loading</text>
+<text x="92" y="108" fill="#1f9d49" textLength="48" lengthAdjust="spacingAndGlyphs">SELECT</text>
+<text x="148" y="108" fill="#1f9d49" textLength="8" lengthAdjust="spacingAndGlyphs">*</text>
+<text x="164" y="108" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">FROM</text>
+<text x="204" y="108" fill="#1f9d49" textLength="64" lengthAdjust="spacingAndGlyphs">BASEMENT</text>
+<text x="276" y="108" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">...</text>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M28 139h8.2v9.2H28z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M36 130h8.2v18.2H36z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M44 130h24.2v9.2H44z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M68 130h8.2v18.2H68z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M76 139h8.2v9.2H76z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M92 130h16.2v18.2H92z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M108 130h40.2v9.2H108z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M164 130h16.2v18.2H164z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M220 130h16.2v18.2H220z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M236 130h40.2v9.2H236z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M292 139h8.2v9.2H292z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M300 130h8.2v18.2H300z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M308 130h16.2v9.2H308z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M324 130h8.2v18.2H324z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M332 139h8.2v9.2H332z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M356 130h16.2v9.2H356z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M372 130h16.2v18.2H372z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M388 130h16.2v9.2H388z"/>
+<path fill="#ffb627" shape-rendering="crispEdges" d="M436 139h16.2v9.2H436z"/>
+<path fill="#ffb627" shape-rendering="crispEdges" d="M460 139h16.2v9.2H460z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M508 130h16.2v18.2H508z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M524 130h40.2v9.2H524z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M572 130h16.2v18.2H572z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M588 130h24.2v9.2H588z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M612 130h8.2v18.2H612z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M620 139h8.2v9.2H620z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M636 139h8.2v9.2H636z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M644 130h8.2v18.2H644z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M652 130h24.2v9.2H652z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M676 130h8.2v18.2H676z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M684 139h8.2v9.2H684z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M700 130h16.2v18.2H700z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M716 139h8.2v9.2H716z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M732 139h8.2v9.2H732z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M740 130h16.2v18.2H740z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M28 148h8.2v9.2H28z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M36 148h8.2v18.2H36z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M44 157h32.2v9.2H44z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M92 148h16.2v18.2H92z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M108 157h32.2v9.2H108z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M164 148h16.2v18.2H164z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M220 148h16.2v18.2H220z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M236 157h32.2v9.2H236z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M284 148h16.2v18.2H284z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M372 148h16.2v18.2H372z"/>
+<path fill="#ffb627" shape-rendering="crispEdges" d="M428 157h16.2v9.2H428z"/>
+<path fill="#ffb627" shape-rendering="crispEdges" d="M444 148h24.2v18.2H444z"/>
+<path fill="#ffb627" shape-rendering="crispEdges" d="M468 157h16.2v9.2H468z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M508 148h16.2v18.2H508z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M524 157h32.2v9.2H524z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M572 148h16.2v18.2H572z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M604 157h8.2v9.2H604z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M612 148h16.2v18.2H612z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M636 148h16.2v18.2H636z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M676 148h16.2v18.2H676z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M700 148h16.2v18.2H700z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M716 148h8.2v9.2H716z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M724 148h8.2v18.2H724z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M732 148h8.2v9.2H732z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M740 148h16.2v18.2H740z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M28 175h16.2v9.2H28z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M68 166h16.2v18.2H68z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M92 166h16.2v18.2H92z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M164 166h16.2v18.2H164z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M220 166h16.2v18.2H220z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M284 166h8.2v9.2H284z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M292 166h8.2v18.2H292z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M300 175h8.2v9.2H300z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M324 175h16.2v9.2H324z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M372 166h16.2v18.2H372z"/>
+<path fill="#ffb627" shape-rendering="crispEdges" d="M436 175h8.2v9.2H436z"/>
+<path fill="#ffb627" shape-rendering="crispEdges" d="M444 166h8.2v18.2H444z"/>
+<path fill="#ffb627" shape-rendering="crispEdges" d="M452 166h8.2v9.2H452z"/>
+<path fill="#ffb627" shape-rendering="crispEdges" d="M460 166h8.2v18.2H460z"/>
+<path fill="#ffb627" shape-rendering="crispEdges" d="M468 175h8.2v9.2H468z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M508 166h16.2v18.2H508z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M572 166h16.2v18.2H572z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M588 166h8.2v9.2H588z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M596 166h16.2v18.2H596z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M612 175h8.2v9.2H612z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M636 166h16.2v18.2H636z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M676 166h16.2v18.2H676z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M700 166h16.2v18.2H700z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M724 166h8.2v9.2H724z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M740 166h16.2v18.2H740z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M36 184h40.2v9.2H36z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M92 184h56.2v9.2H92z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M164 184h48.2v9.2H164z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M220 184h56.2v9.2H220z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M300 184h32.2v9.2H300z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M372 184h16.2v9.2H372z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M508 184h16.2v9.2H508z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M572 184h16.2v9.2H572z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M604 184h24.2v9.2H604z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M644 184h40.2v9.2H644z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M700 184h16.2v9.2H700z"/>
+<path fill="#35d46b" shape-rendering="crispEdges" d="M740 184h16.2v9.2H740z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M28 211h48.2v9.2H28z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M28 220h16.2v18.2H28z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M68 220h16.2v18.2H68z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M140 229h24.2v9.2H140z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M28 238h16.2v18.2H28z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M44 238h24.2v9.2H44z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M68 238h8.2v18.2H68z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M76 247h8.2v9.2H76z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M124 247h8.2v9.2H124z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M132 238h8.2v18.2H132z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M140 238h8.2v9.2H140z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M156 238h8.2v9.2H156z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M164 238h8.2v18.2H164z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M172 247h8.2v9.2H172z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M228 247h40.2v9.2H228z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M28 256h16.2v18.2H28z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M44 265h24.2v9.2H44z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M68 256h8.2v18.2H68z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M76 256h8.2v9.2H76z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M124 256h16.2v18.2H124z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M140 265h24.2v9.2H140z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M164 256h16.2v18.2H164z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M220 256h16.2v18.2H220z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M260 256h16.2v9.2H260z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M316 265h56.2v9.2H316z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M28 283h96.2v9.2H28z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M124 274h16.2v18.2H124z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M164 274h16.2v18.2H164z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M228 274h32.2v9.2H228z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M260 274h8.2v18.2H260z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M268 283h8.2v9.2H268z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M316 274h16.2v18.2H316z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M412 283h16.2v9.2H412z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M452 283h16.2v9.2H452z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M116 292h8.2v18.2H116z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M124 301h96.2v9.2H124z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M220 292h8.2v9.2H220z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M228 292h8.2v18.2H228z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M236 301h24.2v9.2H236z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M260 292h8.2v18.2H260z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M268 292h8.2v9.2H268z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M316 292h16.2v18.2H316z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M332 292h32.2v9.2H332z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M412 292h24.2v18.2H412z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M436 301h8.2v9.2H436z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M444 292h24.2v18.2H444z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M508 301h56.2v9.2H508z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M212 310h8.2v18.2H212z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M220 319h96.2v9.2H220z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M316 310h16.2v18.2H316z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M332 319h40.2v9.2H332z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M412 310h16.2v18.2H412z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M436 310h8.2v18.2H436z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M452 310h16.2v18.2H452z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M508 310h16.2v18.2H508z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M604 319h16.2v9.2H604z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M644 319h16.2v9.2H644z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M308 328h8.2v18.2H308z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M316 337h96.2v9.2H316z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M412 328h16.2v18.2H412z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M452 328h16.2v18.2H452z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M508 328h16.2v18.2H508z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M524 328h32.2v9.2H524z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M604 328h24.2v18.2H604z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M628 337h8.2v9.2H628z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M644 328h16.2v18.2H644z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M708 337h48.2v9.2H708z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M404 346h8.2v18.2H404z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M412 355h96.2v9.2H412z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M508 346h16.2v18.2H508z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M524 355h40.2v9.2H524z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M604 346h16.2v18.2H604z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M628 346h8.2v9.2H628z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M636 346h24.2v18.2H636z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M724 346h16.2v18.2H724z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M500 364h8.2v18.2H500z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M508 373h96.2v9.2H508z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M604 364h16.2v18.2H604z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M644 364h16.2v18.2H644z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M724 364h16.2v18.2H724z"/>
+<text x="28" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">A</text>
+<text x="52" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">T</text>
+<text x="68" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">E</text>
+<text x="84" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">X</text>
+<text x="100" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">T</text>
+<text x="124" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">A</text>
+<text x="140" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">D</text>
+<text x="156" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">V</text>
+<text x="172" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">E</text>
+<text x="188" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">N</text>
+<text x="204" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">T</text>
+<text x="220" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">U</text>
+<text x="236" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">R</text>
+<text x="252" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">E</text>
+<text x="276" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">I</text>
+<text x="292" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">N</text>
+<text x="316" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">S</text>
+<text x="332" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">Q</text>
+<text x="348" y="396" fill="#ffb627" textLength="8" lengthAdjust="spacingAndGlyphs">L</text>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M596 382h8.2v18.2H596z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M604 391h96.2v9.2H604z"/>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M724 382h16.2v18.2H724z"/>
+<text x="28" y="414" fill="#1f9d49" textLength="64" lengthAdjust="spacingAndGlyphs">invented</text>
+<text x="100" y="414" fill="#1f9d49" textLength="56" lengthAdjust="spacingAndGlyphs">records</text>
+<text x="164" y="414" fill="#1f9d49" textLength="8" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="180" y="414" fill="#1f9d49" textLength="16" lengthAdjust="spacingAndGlyphs">58</text>
+<text x="204" y="414" fill="#1f9d49" textLength="40" lengthAdjust="spacingAndGlyphs">cases</text>
+<text x="252" y="414" fill="#1f9d49" textLength="8" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="268" y="414" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">232</text>
+<text x="300" y="414" fill="#1f9d49" textLength="64" lengthAdjust="spacingAndGlyphs">training</text>
+<text x="372" y="414" fill="#1f9d49" textLength="48" lengthAdjust="spacingAndGlyphs">drills</text>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M692 400h8.2v18.2H692z"/>
+<path fill="#1f9d49" shape-rendering="crispEdges" d="M700 409h56.2v9.2H700z"/>
+<text x="28" y="450" fill="#1f9d49" textLength="16" lengthAdjust="spacingAndGlyphs">An</text>
+<text x="52" y="450" fill="#1f9d49" textLength="64" lengthAdjust="spacingAndGlyphs">invented</text>
+<text x="124" y="450" fill="#1f9d49" textLength="80" lengthAdjust="spacingAndGlyphs">investment</text>
+<text x="212" y="450" fill="#1f9d49" textLength="48" lengthAdjust="spacingAndGlyphs">house,</text>
+<text x="268" y="450" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">with</text>
+<text x="308" y="450" fill="#1f9d49" textLength="64" lengthAdjust="spacingAndGlyphs">invented</text>
+<text x="380" y="450" fill="#1f9d49" textLength="64" lengthAdjust="spacingAndGlyphs">records,</text>
+<text x="452" y="450" fill="#1f9d49" textLength="40" lengthAdjust="spacingAndGlyphs">about</text>
+<text x="500" y="450" fill="#1f9d49" textLength="72" lengthAdjust="spacingAndGlyphs">countries</text>
+<text x="580" y="450" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">you</text>
+<text x="612" y="450" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">will</text>
+<text x="652" y="450" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">not</text>
+<text x="684" y="450" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">find</text>
+<text x="724" y="450" fill="#1f9d49" textLength="16" lengthAdjust="spacingAndGlyphs">in</text>
+<text x="28" y="468" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">any</text>
+<text x="60" y="468" fill="#1f9d49" textLength="40" lengthAdjust="spacingAndGlyphs">atlas</text>
+<text x="108" y="468" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">but</text>
+<text x="140" y="468" fill="#1f9d49" textLength="40" lengthAdjust="spacingAndGlyphs">ours.</text>
+<text x="188" y="468" fill="#1f9d49" textLength="16" lengthAdjust="spacingAndGlyphs">It</text>
+<text x="212" y="468" fill="#1f9d49" textLength="16" lengthAdjust="spacingAndGlyphs">is</text>
+<text x="236" y="468" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">all</text>
+<text x="268" y="468" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">made</text>
+<text x="308" y="468" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">up,</text>
+<text x="340" y="468" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">for</text>
+<text x="372" y="468" fill="#1f9d49" textLength="64" lengthAdjust="spacingAndGlyphs">learning</text>
+<text x="444" y="468" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">SQL.</text>
+<text x="28" y="504" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">It</text>
+<text x="52" y="504" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">is</text>
+<text x="76" y="504" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">your</text>
+<text x="116" y="504" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">first</text>
+<text x="164" y="504" fill="#35d46b" textLength="64" lengthAdjust="spacingAndGlyphs">morning.</text>
+<text x="236" y="504" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">They</text>
+<text x="276" y="504" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">have</text>
+<text x="316" y="504" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">given</text>
+<text x="364" y="504" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">you</text>
+<text x="396" y="504" fill="#35d46b" textLength="8" lengthAdjust="spacingAndGlyphs">a</text>
+<text x="412" y="504" fill="#35d46b" textLength="48" lengthAdjust="spacingAndGlyphs">badge,</text>
+<text x="468" y="504" fill="#35d46b" textLength="8" lengthAdjust="spacingAndGlyphs">a</text>
+<text x="484" y="504" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">desk</text>
+<text x="524" y="504" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">in</text>
+<text x="548" y="504" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">the</text>
+<text x="580" y="504" fill="#35d46b" textLength="64" lengthAdjust="spacingAndGlyphs">Registry</text>
+<text x="652" y="504" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">on</text>
+<text x="676" y="504" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">the</text>
+<text x="28" y="522" fill="#35d46b" textLength="48" lengthAdjust="spacingAndGlyphs">ground</text>
+<text x="84" y="522" fill="#35d46b" textLength="48" lengthAdjust="spacingAndGlyphs">floor,</text>
+<text x="140" y="522" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">and</text>
+<text x="172" y="522" fill="#35d46b" textLength="8" lengthAdjust="spacingAndGlyphs">a</text>
+<text x="188" y="522" fill="#35d46b" textLength="64" lengthAdjust="spacingAndGlyphs">terminal</text>
+<text x="260" y="522" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">wired</text>
+<text x="308" y="522" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">to</text>
+<text x="332" y="522" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">every</text>
+<text x="380" y="522" fill="#35d46b" textLength="48" lengthAdjust="spacingAndGlyphs">filing</text>
+<text x="436" y="522" fill="#35d46b" textLength="56" lengthAdjust="spacingAndGlyphs">cabinet</text>
+<text x="500" y="522" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">in</text>
+<text x="524" y="522" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">the</text>
+<text x="556" y="522" fill="#35d46b" textLength="72" lengthAdjust="spacingAndGlyphs">building.</text>
+<text x="636" y="522" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">The</text>
+<text x="668" y="522" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">house</text>
+<text x="28" y="540" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">puts</text>
+<text x="68" y="540" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">money</text>
+<text x="116" y="540" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">into</text>
+<text x="156" y="540" fill="#35d46b" textLength="72" lengthAdjust="spacingAndGlyphs">ventures,</text>
+<text x="236" y="540" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">some</text>
+<text x="276" y="540" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">of</text>
+<text x="300" y="540" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">them</text>
+<text x="340" y="540" fill="#35d46b" textLength="72" lengthAdjust="spacingAndGlyphs">bakeries.</text>
+<text x="420" y="540" fill="#35d46b" textLength="48" lengthAdjust="spacingAndGlyphs">People</text>
+<text x="476" y="540" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">will</text>
+<text x="516" y="540" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">send</text>
+<text x="556" y="540" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">you</text>
+<text x="588" y="540" fill="#35d46b" textLength="80" lengthAdjust="spacingAndGlyphs">questions.</text>
+<text x="676" y="540" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">The</text>
+<text x="28" y="558" fill="#35d46b" textLength="64" lengthAdjust="spacingAndGlyphs">cabinets</text>
+<text x="100" y="558" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">hold</text>
+<text x="140" y="558" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">the</text>
+<text x="172" y="558" fill="#35d46b" textLength="64" lengthAdjust="spacingAndGlyphs">answers,</text>
+<text x="244" y="558" fill="#35d46b" textLength="48" lengthAdjust="spacingAndGlyphs">though</text>
+<text x="300" y="558" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">never</text>
+<text x="348" y="558" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">quite</text>
+<text x="396" y="558" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">where</text>
+<text x="444" y="558" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">you</text>
+<text x="476" y="558" fill="#35d46b" textLength="56" lengthAdjust="spacingAndGlyphs">expect.</text>
+<text x="28" y="594" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">The</text>
+<text x="60" y="594" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">lift</text>
+<text x="100" y="594" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">only</text>
+<text x="140" y="594" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">stops</text>
+<text x="188" y="594" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">at</text>
+<text x="212" y="594" fill="#35d46b" textLength="48" lengthAdjust="spacingAndGlyphs">floors</text>
+<text x="268" y="594" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">your</text>
+<text x="308" y="594" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">badge</text>
+<text x="356" y="594" fill="#35d46b" textLength="56" lengthAdjust="spacingAndGlyphs">allows.</text>
+<text x="420" y="594" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">Solve</text>
+<text x="468" y="594" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">what</text>
+<text x="508" y="594" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">lands</text>
+<text x="556" y="594" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">on</text>
+<text x="580" y="594" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">your</text>
+<text x="620" y="594" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">desk,</text>
+<text x="668" y="594" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">and</text>
+<text x="700" y="594" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">the</text>
+<text x="28" y="612" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">badge</text>
+<text x="76" y="612" fill="#35d46b" textLength="72" lengthAdjust="spacingAndGlyphs">improves.</text>
+<path fill="none" stroke="#1f9d49" stroke-width="1.4" d="M24 643H20M24 643H28M32 643H28M32 643H36M40 643H36M40 643H44M48 643H44M48 643H52M56 643H52M56 643H60M64 643H60M64 643H68M72 643H68M72 643H76M80 643H76M80 643H84M88 643H84M88 643H92M96 643H92M96 643H100M104 643H100M104 643H108M112 643H108M112 643H116M120 643H116M120 643H124M128 643H124M128 643H132M136 643H132M136 643H140M144 643H140M144 643H148M152 643H148M152 643H156M160 643H156M160 643H164M168 643H164M168 643H172M176 643H172M176 643H180M184 643H180M184 643H188M192 643H188M192 643H196M200 643H196M200 643H204M208 643H204M208 643H212M216 643H212M216 643H220M224 643H220M224 643H228M232 643H228M232 643H236M240 643H236M240 643H244M248 643H244M248 643H252M256 643H252M256 643H260M264 643H260M264 643H268M272 643H268M272 643H276M280 643H276M280 643H284M288 643H284M288 643H292M296 643H292M296 643H300M304 643H300M304 643H308M312 643H308M312 643H316M320 643H316M320 643H324M328 643H324M328 643H332M336 643H332M336 643H340M344 643H340M344 643H348M352 643H348M352 643H356M360 643H356M360 643H364M368 643H364M368 643H372M376 643H372M376 643H380M384 643H380M384 643H388M392 643H388M392 643H396M400 643H396M400 643H404M408 643H404M408 643H412M416 643H412M416 643H420M424 643H420M424 643H428M432 643H428M432 643H436M440 643H436M440 643H444M448 643H444M448 643H452M456 643H452M456 643H460M464 643H460M464 643H468M472 643H468M472 643H476M480 643H476M480 643H484M488 643H484M488 643H492M496 643H492M496 643H500M504 643H500M504 643H508M512 643H508M512 643H516M520 643H516M520 643H524M528 643H524M528 643H532M536 643H532M536 643H540M544 643H540M544 643H548M552 643H548M552 643H556M560 643H556M560 643H564M568 643H564M568 643H572M576 643H572M576 643H580M584 643H580M584 643H588M592 643H588M592 643H596M600 643H596M600 643H604M608 643H604M608 643H612M616 643H612M616 643H620M624 643H620M624 643H628M632 643H628M632 643H636M640 643H636M640 643H644M648 643H644M648 643H652M656 643H652M656 643H660M664 643H660M664 643H668M672 643H668M672 643H676M680 643H676M680 643H684M688 643H684M688 643H692M696 643H692M696 643H700M704 643H700M704 643H708M712 643H708M712 643H716M720 643H716M720 643H724M728 643H724M728 643H732M736 643H732M736 643H740M744 643H740M744 643H748M752 643H748M752 643H756"/>
+<text x="36" y="666" fill="#8dffa9" textLength="32" lengthAdjust="spacingAndGlyphs">DESK</text>
+<text x="76" y="666" fill="#8dffa9" textLength="56" lengthAdjust="spacingAndGlyphs">OFFICER</text>
+<text x="156" y="666" fill="#8dffa9" textLength="8" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="188" y="666" fill="#8dffa9" textLength="48" lengthAdjust="spacingAndGlyphs">GROUND</text>
+<text x="244" y="666" fill="#8dffa9" textLength="40" lengthAdjust="spacingAndGlyphs">FLOOR</text>
+<text x="308" y="666" fill="#8dffa9" textLength="8" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="340" y="666" fill="#8dffa9" textLength="8" lengthAdjust="spacingAndGlyphs">0</text>
+<text x="356" y="666" fill="#8dffa9" textLength="16" lengthAdjust="spacingAndGlyphs">XP</text>
+<text x="396" y="666" fill="#8dffa9" textLength="8" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="428" y="666" fill="#8dffa9" textLength="48" lengthAdjust="spacingAndGlyphs">streak</text>
+<text x="484" y="666" fill="#8dffa9" textLength="8" lengthAdjust="spacingAndGlyphs">0</text>
+<text x="36" y="684" fill="#35d46b" textLength="56" lengthAdjust="spacingAndGlyphs">Badges:</text>
+<text x="100" y="684" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">none</text>
+<text x="140" y="684" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">yet</text>
+<path fill="none" stroke="#1f9d49" stroke-width="1.4" d="M24 697H20M24 697H28M32 697H28M32 697H36M40 697H36M40 697H44M48 697H44M48 697H52M56 697H52M56 697H60M64 697H60M64 697H68M72 697H68M72 697H76M80 697H76M80 697H84M88 697H84M88 697H92M96 697H92M96 697H100M104 697H100M104 697H108M112 697H108M112 697H116M120 697H116M120 697H124M128 697H124M128 697H132M136 697H132M136 697H140M144 697H140M144 697H148M152 697H148M152 697H156M160 697H156M160 697H164M168 697H164M168 697H172M176 697H172M176 697H180M184 697H180M184 697H188M192 697H188M192 697H196M200 697H196M200 697H204M208 697H204M208 697H212M216 697H212M216 697H220M224 697H220M224 697H228M232 697H228M232 697H236M240 697H236M240 697H244M248 697H244M248 697H252M256 697H252M256 697H260M264 697H260M264 697H268M272 697H268M272 697H276M280 697H276M280 697H284M288 697H284M288 697H292M296 697H292M296 697H300M304 697H300M304 697H308M312 697H308M312 697H316M320 697H316M320 697H324M328 697H324M328 697H332M336 697H332M336 697H340M344 697H340M344 697H348M352 697H348M352 697H356M360 697H356M360 697H364M368 697H364M368 697H372M376 697H372M376 697H380M384 697H380M384 697H388M392 697H388M392 697H396M400 697H396M400 697H404M408 697H404M408 697H412M416 697H412M416 697H420M424 697H420M424 697H428M432 697H428M432 697H436M440 697H436M440 697H444M448 697H444M448 697H452M456 697H452M456 697H460M464 697H460M464 697H468M472 697H468M472 697H476M480 697H476M480 697H484M488 697H484M488 697H492M496 697H492M496 697H500M504 697H500M504 697H508M512 697H508M512 697H516M520 697H516M520 697H524M528 697H524M528 697H532M536 697H532M536 697H540M544 697H540M544 697H548M552 697H548M552 697H556M560 697H556M560 697H564M568 697H564M568 697H572M576 697H572M576 697H580M584 697H580M584 697H588M592 697H588M592 697H596M600 697H596M600 697H604M608 697H604M608 697H612M616 697H612M616 697H620M624 697H620M624 697H628M632 697H628M632 697H636M640 697H636M640 697H644M648 697H644M648 697H652M656 697H652M656 697H660M664 697H660M664 697H668M672 697H668M672 697H676M680 697H676M680 697H684M688 697H684M688 697H692M696 697H692M696 697H700M704 697H700M704 697H708M712 697H708M712 697H716M720 697H716M720 697H724M728 697H724M728 697H732M736 697H732M736 697H740M744 697H740M744 697H748M752 697H748M752 697H756"/>
+<text x="28" y="756" fill="#1f9d49" textLength="88" lengthAdjust="spacingAndGlyphs">ORIENTATION</text>
+<text x="124" y="756" fill="#1f9d49" textLength="8" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="140" y="756" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">THE</text>
+<text x="172" y="756" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">ROOM</text>
+<text x="212" y="756" fill="#1f9d49" textLength="8" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="228" y="756" fill="#1f9d49" textLength="8" lengthAdjust="spacingAndGlyphs">1</text>
+<text x="244" y="756" fill="#1f9d49" textLength="16" lengthAdjust="spacingAndGlyphs">of</text>
+<text x="268" y="756" fill="#1f9d49" textLength="16" lengthAdjust="spacingAndGlyphs">15</text>
+<text x="316" y="756" fill="#1f9d49" textLength="40" lengthAdjust="spacingAndGlyphs">(SKIP</text>
+<text x="364" y="756" fill="#1f9d49" textLength="48" lengthAdjust="spacingAndGlyphs">passes</text>
+<text x="420" y="756" fill="#1f9d49" textLength="8" lengthAdjust="spacingAndGlyphs">a</text>
+<text x="436" y="756" fill="#1f9d49" textLength="40" lengthAdjust="spacingAndGlyphs">step,</text>
+<text x="484" y="756" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">SKIP</text>
+<text x="524" y="756" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">ALL</text>
+<text x="556" y="756" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">ends</text>
+<text x="596" y="756" fill="#1f9d49" textLength="96" lengthAdjust="spacingAndGlyphs">orientation)</text>
+<text x="28" y="774" fill="#35d46b" textLength="8" lengthAdjust="spacingAndGlyphs">A</text>
+<text x="44" y="774" fill="#35d46b" textLength="48" lengthAdjust="spacingAndGlyphs">figure</text>
+<text x="100" y="774" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">with</text>
+<text x="140" y="774" fill="#35d46b" textLength="8" lengthAdjust="spacingAndGlyphs">a</text>
+<text x="156" y="774" fill="#35d46b" textLength="56" lengthAdjust="spacingAndGlyphs">lanyard</text>
+<text x="220" y="774" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">full</text>
+<text x="260" y="774" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">of</text>
+<text x="284" y="774" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">keys</text>
+<text x="324" y="774" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">is</text>
+<text x="348" y="774" fill="#35d46b" textLength="56" lengthAdjust="spacingAndGlyphs">waiting</text>
+<text x="412" y="774" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">by</text>
+<text x="436" y="774" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">your</text>
+<text x="476" y="774" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">desk.</text>
+<text x="524" y="774" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">"I'm</text>
+<text x="564" y="774" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">the</text>
+<text x="596" y="774" fill="#35d46b" textLength="80" lengthAdjust="spacingAndGlyphs">Registrar.</text>
+<text x="684" y="774" fill="#35d46b" textLength="8" lengthAdjust="spacingAndGlyphs">A</text>
+<text x="28" y="792" fill="#35d46b" textLength="56" lengthAdjust="spacingAndGlyphs">quarter</text>
+<text x="92" y="792" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">of</text>
+<text x="116" y="792" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">an</text>
+<text x="140" y="792" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">hour</text>
+<text x="180" y="792" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">of</text>
+<text x="204" y="792" fill="#35d46b" textLength="96" lengthAdjust="spacingAndGlyphs">orientation,</text>
+<text x="308" y="792" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">then</text>
+<text x="348" y="792" fill="#35d46b" textLength="48" lengthAdjust="spacingAndGlyphs">you're</text>
+<text x="404" y="792" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">on</text>
+<text x="428" y="792" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">your</text>
+<text x="468" y="792" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">own.</text>
+<text x="508" y="792" fill="#35d46b" textLength="80" lengthAdjust="spacingAndGlyphs">Everything</text>
+<text x="596" y="792" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">here</text>
+<text x="636" y="792" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">is</text>
+<text x="660" y="792" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">done</text>
+<text x="700" y="792" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">by</text>
+<text x="28" y="810" fill="#35d46b" textLength="48" lengthAdjust="spacingAndGlyphs">typing</text>
+<text x="84" y="810" fill="#35d46b" textLength="8" lengthAdjust="spacingAndGlyphs">a</text>
+<text x="100" y="810" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">word</text>
+<text x="140" y="810" fill="#35d46b" textLength="24" lengthAdjust="spacingAndGlyphs">and</text>
+<text x="172" y="810" fill="#35d46b" textLength="64" lengthAdjust="spacingAndGlyphs">pressing</text>
+<text x="244" y="810" fill="#35d46b" textLength="48" lengthAdjust="spacingAndGlyphs">ENTER.</text>
+<text x="300" y="810" fill="#35d46b" textLength="40" lengthAdjust="spacingAndGlyphs">Start</text>
+<text x="348" y="810" fill="#35d46b" textLength="16" lengthAdjust="spacingAndGlyphs">by</text>
+<text x="372" y="810" fill="#35d46b" textLength="56" lengthAdjust="spacingAndGlyphs">getting</text>
+<text x="436" y="810" fill="#35d46b" textLength="32" lengthAdjust="spacingAndGlyphs">your</text>
+<text x="476" y="810" fill="#35d46b" textLength="80" lengthAdjust="spacingAndGlyphs">bearings."</text>
+<path fill="#ffb627" fill-rule="evenodd" transform="translate(28 832)" d="M.5 4.5l7 4.5l-7 4.5z"/>
+<text x="44" y="846" fill="#ffb627" textLength="32" lengthAdjust="spacingAndGlyphs">Type</text>
+<text x="84" y="846" fill="#ffb627" textLength="40" lengthAdjust="spacingAndGlyphs">LOOK.</text>
+<text x="20" y="882" fill="#1f9d49" textLength="96" lengthAdjust="spacingAndGlyphs">[ORIENTATION</text>
+<text x="124" y="882" fill="#1f9d49" textLength="8" lengthAdjust="spacingAndGlyphs">·</text>
+<text x="140" y="882" fill="#1f9d49" textLength="32" lengthAdjust="spacingAndGlyphs">step</text>
+<text x="180" y="882" fill="#1f9d49" textLength="8" lengthAdjust="spacingAndGlyphs">1</text>
+<text x="196" y="882" fill="#1f9d49" textLength="16" lengthAdjust="spacingAndGlyphs">of</text>
+<text x="220" y="882" fill="#1f9d49" textLength="24" lengthAdjust="spacingAndGlyphs">15]</text>
+<text x="20" y="900" fill="#8dffa9" textLength="8" lengthAdjust="spacingAndGlyphs">&gt;</text>
+<path fill="#8dffa9" shape-rendering="crispEdges" d="M36 886h8.2v18.2H36z"/>
+</svg>

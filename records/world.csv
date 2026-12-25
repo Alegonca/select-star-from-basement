@@ -1,0 +1,97 @@
+CountryName,Code2,Code3,Region,Subregion,IncomeGroup,Island,FirstCall
+Afterglow,AF,AFT,Neon Strand,Midnight Bay,One light,0,1
+Alloya,AL,ALL,Chrome Belt,Turbine Flats,Three lights,0,0
+Amperine,AM,AMP,Neon Strand,Upper Glow,One light,0,1
+Antennor,AN,ANT,Static Sea,Carrier Reef,One light,0,1
+Arcadine,AR,ARC,Neon Strand,Arcade Shore,Three lights,0,0
+Baudora,BD,BAU,Neon Strand,Upper Glow,Two lights,0,0
+Bitmar,BT,BIT,Static Sea,Carrier Reef,One light,1,1
+Blank Cay,BK,BLA,Static Sea,Hiss Atoll,Two lights,1,0
+Blinkor,BL,BLI,Neon Strand,Arcade Shore,Two lights,0,0
+Bonusia,BN,BON,Neon Strand,Arcade Shore,One light,0,0
+Cabriola Bay,CB,CAB,Neon Strand,Midnight Bay,Two lights,0,0
+Carburine,CA,CAR,Chrome Belt,Gear Valley,Two lights,0,0
+Chromara,CH,CHR,Chrome Belt,Assembly Plains,Four lights,0,0
+Clutchland,CL,CLU,Chrome Belt,Gear Valley,Three lights,0,0
+Coinovar,CN,COI,Neon Strand,Arcade Shore,One light,0,1
+Crackle Islands,CR,CRA,Static Sea,Hiss Atoll,Two lights,1,0
+Cursoria,CS,CUR,Vector Alps,Raster Pass,Four lights,0,0
+Dashmoor,DH,DAS,Chrome Belt,Assembly Plains,Two lights,0,0
+Delaya,DL,DEL,Static Sea,Echo Islands,One light,1,1
+Dial Rock,DC,DIA,Static Sea,Carrier Reef,One light,1,1
+Dimmerland,DM,DIM,Neon Strand,Upper Glow,Four lights,1,0
+Disconia,DS,DIS,Neon Strand,Boulevard Delta,Three lights,0,0
+Doppelia,DP,DOP,Static Sea,Echo Islands,Three lights,1,0
+Dropout,DR,DRO,Static Sea,Hiss Atoll,One light,1,1
+Dynamora,DY,DYN,Chrome Belt,Gear Valley,Two lights,0,0
+Echolia,EC,ECH,Static Sea,Echo Islands,One light,1,1
+Extra Isle,EX,EXT,Neon Strand,Arcade Shore,Three lights,1,0
+Fadelia,FD,FAD,Static Sea,Echo Islands,One light,1,1
+Far Signal,FR,FAR,Static Sea,Carrier Reef,One light,1,1
+Filamenta,FL,FIL,Neon Strand,Upper Glow,Three lights,0,0
+Gearlock,GR,GEA,Chrome Belt,Gear Valley,Three lights,0,0
+Glitteron,GL,GLI,Neon Strand,Boulevard Delta,One light,0,1
+Gridmark,GD,GRI,Vector Alps,Lower Grid,Four lights,0,0
+Hiscoria,HS,HIS,Neon Strand,Arcade Shore,Three lights,0,0
+Hissland,HL,HSS,Static Sea,Hiss Atoll,Two lights,0,0
+Holomar,HM,HOL,Vector Alps,Lower Grid,Four lights,0,0
+Hubmoor,HB,HUB,Chrome Belt,Assembly Plains,One light,0,1
+Hushara,HH,HUS,Static Sea,Hiss Atoll,Three lights,1,0
+Isometra,IS,ISO,Vector Alps,Lower Grid,Three lights,0,0
+Joystria (United Arcades of),JY,JOY,Neon Strand,Arcade Shore,One light,0,1
+Laserine,LS,LAS,Vector Alps,Lower Grid,Four lights,0,0
+Late Harbour,LT,LAT,Neon Strand,Midnight Bay,Three lights,1,0
+Leader Tape,LD,LEA,Static Sea,Cassette Isles,Two lights,1,0
+Longwave (Commonwealth of Nine Dials),LN,LON,Static Sea,Carrier Reef,Three lights,1,0
+Loopland,LP,LOO,Static Sea,Echo Islands,One light,1,1
+Lumenia,LM,LUM,Neon Strand,Upper Glow,Three lights,0,0
+Magnetria,MG,MAG,Chrome Belt,Turbine Flats,Three lights,0,0
+Marquee,MQ,MAR,Neon Strand,Boulevard Delta,One light,0,1
+Mirrorbal,MR,MIR,Neon Strand,Boulevard Delta,Two lights,0,0
+Modemia,MD,MOD,Neon Strand,Upper Glow,Two lights,0,0
+Moonlane,MN,MOO,Neon Strand,Midnight Bay,Two lights,1,0
+Murmura,MM,MUR,Static Sea,Echo Islands,One light,1,1
+Neonara,NN,NEO,Neon Strand,Boulevard Delta,Four lights,0,0
+Nightora (Free Ports of the Small Hours),NG,NGH,Neon Strand,Midnight Bay,Three lights,0,0
+Operator's Rest,OP,OPE,Static Sea,Hiss Atoll,One light,1,1
+Overdub,OV,OVE,Static Sea,Cassette Isles,Two lights,1,0
+Pausewell,PS,PAU,Static Sea,Cassette Isles,One light,1,1
+Phosphora,PH,PHO,Vector Alps,Raster Pass,Three lights,0,0
+Pinballo,PN,PIN,Neon Strand,Arcade Shore,Two lights,0,0
+Pistonia,PT,PIS,Chrome Belt,Assembly Plains,Two lights,0,0
+Pixelhorn,PX,PIX,Vector Alps,Upper Grid,Two lights,0,0
+Playback,PL,PLA,Static Sea,Cassette Isles,Four lights,1,0
+Polygonia,PY,POL,Vector Alps,Upper Grid,Three lights,0,0
+Port Mono,PR,POR,Static Sea,Echo Islands,Four lights,1,0
+Rasteria (Upper Cantons of),RS,RAS,Vector Alps,Raster Pass,Four lights,0,0
+Receivia,RC,REC,Static Sea,Carrier Reef,One light,0,1
+Reverba,RV,REV,Static Sea,Echo Islands,Two lights,1,0
+Rewind Isles,RW,REW,Static Sea,Cassette Isles,Two lights,1,0
+Rivetia,RT,RIV,Chrome Belt,Gear Valley,Three lights,0,0
+Robotania,RB,ROB,Chrome Belt,Turbine Flats,One light,0,1
+Rollerine,RL,ROL,Neon Strand,Boulevard Delta,Two lights,0,0
+Saxolan,SX,SAX,Neon Strand,Midnight Bay,One light,0,1
+Scanline,SA,SCA,Vector Alps,Raster Pass,Three lights,0,0
+Sequinia,SQ,SEQ,Neon Strand,Boulevard Delta,Two lights,0,0
+Servonia,SV,SER,Chrome Belt,Turbine Flats,Four lights,0,0
+Shortwave,SR,SHR,Static Sea,Carrier Reef,One light,1,1
+Shoulderpad Sound,SH,SHO,Neon Strand,Boulevard Delta,Three lights,0,0
+Side B,SD,SID,Static Sea,Cassette Isles,One light,1,1
+Skylina,SK,SKY,Neon Strand,Midnight Bay,Three lights,0,0
+Solderia,SI,SOL,Chrome Belt,Turbine Flats,Two lights,0,0
+Spoolia,SO,SPO,Static Sea,Cassette Isles,One light,0,1
+Spritania,SP,SPR,Neon Strand,Arcade Shore,One light,0,1
+Sprocketry,SC,SPC,Chrome Belt,Gear Valley,Three lights,0,0
+Squelch,SL,SQU,Static Sea,Hiss Atoll,Two lights,1,0
+Stereonia,SE,STE,Chrome Belt,Assembly Plains,Four lights,0,0
+Strobia,ST,STR,Neon Strand,Boulevard Delta,One light,0,1
+Sunsetta,SN,SUN,Neon Strand,Midnight Bay,Three lights,0,0
+Switchford,SW,SWI,Neon Strand,Upper Glow,Four lights,0,0
+Tokenor,TK,TOK,Neon Strand,Arcade Shore,Two lights,0,1
+Tuner Bay,TN,TUN,Static Sea,Carrier Reef,Four lights,1,0
+Turbonia (Federated Workshops of),TR,TUR,Chrome Belt,Assembly Plains,Three lights,0,0
+Vectorin,VC,VEC,Vector Alps,Upper Grid,Three lights,0,0
+Velvara (Grand Duchy of),VL,VEL,Neon Strand,Boulevard Delta,Four lights,0,0
+Voltaro,VT,VOL,Neon Strand,Upper Glow,One light,0,1
+White Noise Keys,WH,WHI,Static Sea,Hiss Atoll,One light,1,1
+Wireframe,WR,WIR,Vector Alps,Upper Grid,Four lights,0,0

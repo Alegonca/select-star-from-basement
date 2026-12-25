@@ -1,0 +1,31 @@
+SELECT * FROM BASEMENT (SQL Casebook)
+Copyright (c) 2026 Alejandro González-Caro
+
+You may use, share and change this game, and build your own from it, as long
+as you credit Alejandro González-Caro and do not use it commercially.
+The two licences below are the actual terms. This summary does not replace them.
+
+1. The software (the code)
+   PolyForm Noncommercial License 1.0.0
+   https://polyformproject.org/licenses/noncommercial/1.0.0
+   Full text: LICENSES/PolyForm-Noncommercial-1.0.0.txt
+
+   Required Notice: Copyright (c) 2026 Alejandro González-Caro (https://github.com/Alegonca/select-star-from-basement)
+
+2. The words and pictures (the story, rooms, characters, lessons, cases,
+   manual, documentation and drawings, including where they sit inside code files)
+   Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+   https://creativecommons.org/licenses/by-nc/4.0/
+   Full text: LICENSES/CC-BY-NC-4.0.txt
+
+How to give credit, in a game, course or anything else made from this one,
+somewhere people will see it (a title screen, an ABOUT page or a README):
+
+   Based on SELECT * FROM BASEMENT by Alejandro González-Caro
+   https://github.com/Alegonca/select-star-from-basement
+
+and say if you changed it.
+
+For commercial use, ask first.
+
+These licences do not cover the fonts: see NOTICE.

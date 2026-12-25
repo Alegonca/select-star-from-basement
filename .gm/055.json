@@ -1,0 +1,15 @@
+{
+  "id": "055",
+  "title": "A promise is not a payment",
+  "slug": "a-promise-is-not-a-payment",
+  "level": 1,
+  "boss": false,
+  "badge": "Hat Remover",
+  "badge_reason": "Recognised the old loan in its new hat.",
+  "hints": [
+    "Pick a venture whose deals add up to far more than its house money, and read its deals one at a time. Which of them moved any money?",
+    "Two sorts of deal have to be left out, and yet a venture all of whose deals are left out, or that has none, still has to be compared. Where you put the conditions decides that.",
+    "First a WITH step that adds up, per venture, the deals which are not Promising and renew nothing. Then LEFT JOIN it to all the ventures, read a missing total as 0, and keep the rows where the two figures are more than 1 apart."
+  ],
+  "debrief": "There were two traps in the deals and one behind them. Promises and renewals are written down just like payments, with an amount, and adding everything up makes hundreds of ventures look overpaid. Leave them out and the ledgers nearly balance. The last catch is a venture with nothing on file at all: a plain join leaves it off the list, though it has the largest gap there is. When a filter belongs to the deals, put it in the step where the deals are, and the ventures all survive."
+}

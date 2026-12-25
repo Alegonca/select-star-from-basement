@@ -1,0 +1,16 @@
+.venv/
+casebook.duckdb
+casebook.building
+*.wal
+__pycache__/
+# the player's save: score, answers, history. It never belongs to the game's repository.
+save/
+# where saves used to be, until the game moves them into save/
+/progress.json
+/progress.json.*
+/PROGRESS.md
+/answers/
+.history
+.claude/worktrees/
+casebook.duckdb.tmp/
+*.health.json

@@ -1,0 +1,15 @@
+{
+  "id": "019",
+  "title": "On a roll",
+  "slug": "on-a-roll",
+  "level": 3,
+  "boss": false,
+  "badge": "Island Hopper",
+  "badge_reason": "Found the runs of consecutive meetings without tripping over double approvals.",
+  "hints": [
+    "What is the unit of a run here: a venture, or a meeting at which a firm had something approved? And what does 'next meeting' mean when the meeting numbers skip?",
+    "This is gaps and islands. Give the meetings a gapless sequence number, reduce the data to one row per firm and meeting, and look for stretches where the sequence advances by exactly one.",
+    "Number the distinct meetings by date; aggregate ventures to firm and meeting (count and money); subtract a per-firm row number from the meeting sequence to get a constant per run; group by firm and that constant, keep groups of three or more, and pick the first and last labels by sequence."
+  ],
+  "debrief": "The main trap was the grain: a firm often has several ventures approved at one meeting, and numbering venture rows instead of firm-meeting pairs breaks every run. The second catch was the calendar: the labels skip some numbers, so the run has to be measured on a sequence built from the meetings that exist, not on the number inside the label. Aggregating to firm and meeting first also gives you the venture count and the money for free. Take the first and last labels by sequence rather than MIN and MAX of the text, which only works while every label has two digits."
+}

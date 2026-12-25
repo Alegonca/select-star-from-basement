@@ -1,0 +1,15 @@
+{
+  "id": "054",
+  "title": "Belt and braces",
+  "slug": "belt-and-braces",
+  "level": 1,
+  "boss": false,
+  "badge": "Belt Inspector",
+  "badge_reason": "Counted the ways, and the money only once.",
+  "hints": [
+    "Take one venture with three deals. How many times does its house money turn up in your query?",
+    "The number of ways belongs to a venture and the house money belongs to a venture. Work out the first, one row per venture, before the second comes anywhere near it.",
+    "In a WITH step, group the deals by venture and count the different mechanisms. LEFT JOIN that to the ventures, which leaves one row each. Then group by trade, and use FILTER or CASE for the ventures with more than one."
+  ],
+  "debrief": "The trap was the fan-out: join ventures to deals and the house money is repeated on every deal, so the ventures with the most signatures are the most exaggerated, and those are the ones you were asked about. Bring the deals down to one row per venture first. The other catch is the word different. A loan that was signed twice makes two deals and one way, so COUNT(DISTINCT ...) is the counter to use."
+}

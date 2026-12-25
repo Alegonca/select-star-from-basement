@@ -1,0 +1,16 @@
+{
+  "id": "033",
+  "title": "Just beginning",
+  "slug": "just-beginning",
+  "level": 0,
+  "boss": false,
+  "desk": true,
+  "badge": "Zero Sifter",
+  "badge_reason": "Told a small amount from no amount, and kept the zeros off the bottom of the list.",
+  "hints": [
+    "Read the amounts in your five rows. Would the colleague call them small, or call them something else?",
+    "Sorting smallest first puts zeros at the top, and a zero here means no venture money at all. A test in WHERE removes those countries before the sort. Then check whether two of your five rows show the same amount: the second sort column settles which comes first.",
+    "One cabinet. Keep only countries whose venture money is greater than 0, sort by that amount smallest first and then by country name, and cap the list at five."
+  ],
+  "debrief": "The trap: a zero is not a small amount. Sorted smallest first with no filter, the first countries on the list all show 0, so the five rows would be countries with no venture money, which is the other slide. WHERE amount > 0 runs before ORDER BY and LIMIT, so the top of the list is taken from what is left. The quieter catch: countries can show exactly the same amount, and without the country name as a second sort column their order is whatever the engine felt like. Whenever a list is cut with LIMIT, look at the smallest values first and ask whether they are measurements or blanks."
+}

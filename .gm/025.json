@@ -1,0 +1,15 @@
+{
+  "id": "025",
+  "title": "Any, all or flagged",
+  "slug": "any-all-or-flagged",
+  "level": 1,
+  "boss": false,
+  "badge": "Flag Bearer",
+  "badge_reason": "Kept a flag on the loan and a flag on its countries apart, and counted each loan once under both.",
+  "hints": [
+    "Does your number of shared loans match a plain count of shared loans? And for single loans, which cover one country each, should columns 3, 4 and 5 not be very close to each other?",
+    "The flag exists at two levels: once per loan, and once per country. After joining a loan to its countries you have one row per loan-country pair, so anything you count there is counted per pair. 'At least one' and 'every' are statements about a loan's whole set of countries, and a loan without countries must not fall out of the join.",
+    "First build one row per loan: its type, its own flag, and two summaries of its countries' flags (the largest and the smallest value of a 0/1 flag say 'any' and 'all'), using outer joins so that a loan with no country stays, with both summaries at 0, and a country that is not on the list counts as 0. Then group those rows by type and count."
+  ],
+  "debrief": "The trap: one name, two flags. One sits on the loan and one on the country, they are not always written the same way (true/false in one place, 0/1 in another, depending on the copy of the records), and for shared loans the loan's own flag matches neither 'at least one island' nor 'islands only'. Joining and counting counts loan-country pairs, which leaves the single rows nearly untouched and inflates the shared ones, so it looks plausible at a glance. Collapse to one row per loan first; MAX and MIN of a 0/1 flag are a compact any/all. Mind the edges too: a loan with no countries is trivially 'all Island' under a careless NOT EXISTS, and a country missing from the list drops out of an inner join and out of MIN, which is why the case pinned both."
+}

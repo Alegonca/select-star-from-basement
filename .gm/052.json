@@ -1,0 +1,15 @@
+{
+  "id": "052",
+  "title": "Fan mail",
+  "slug": "fan-mail",
+  "level": 2,
+  "boss": false,
+  "badge": "Fair to Both",
+  "badge_reason": "Gave a shared first place to everybody who shared it.",
+  "hints": [
+    "What happens in your query to somebody with five letters about one trade and five about another?",
+    "Rank the trades within each person, by number of letters. There are three ranking functions, and they disagree about ties. One of them has to choose, and does not say how.",
+    "Join letters to their writer and to their venture. Group by person and trade and count. Over that result, RANK within the person by the count, and SUM the count within the person for the last column. Keep rank 1."
+  ],
+  "debrief": "The trap was the tie. ROW_NUMBER hands out a first place to exactly one row, and when two are equal it picks whichever it happened to see first, which may be the other one tomorrow. RANK gives both a 1. Whenever you hear \"the most\", ask what should happen if there are two of them. Note also the order of work in the reference: the windows run after the grouping, so one query can count and then add up its own counts."
+}

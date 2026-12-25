@@ -1,0 +1,15 @@
+{
+  "id": "048",
+  "title": "Kindred spirits",
+  "slug": "kindred-spirits",
+  "level": 3,
+  "boss": false,
+  "badge": "Seating Planner",
+  "badge_reason": "Met each pair once, and did not take two empty chairs for an agreement.",
+  "hints": [
+    "Find yourself two names in your result. Do they appear a second time, the other way round?",
+    "A cabinet can be joined to itself. Two votes belong to a pair when they are on the same venture and from different people. \"Different\" lets each pair in twice; \"before in the alphabet\" lets it in once.",
+    "Make a list of the For and Against votes with the name of the voter. Join it to itself on the venture, with the first name smaller than the second. Group by both names: count the rows, count those with equal votes, keep the groups of 80 or more."
+  ],
+  "debrief": "The trap was the empty chair: leave the votes `Out for tea` in, and two people who were both in the canteen are recorded as of one mind. The rest is the shape of a self-join. With <> each pair comes back twice and everybody is counted from both ends; with < it comes back once. The test belongs on something unique, and here the names happen to be. If two people could share a name, compare the staff numbers and sort the names afterwards."
+}

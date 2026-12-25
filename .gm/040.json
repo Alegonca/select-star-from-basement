@@ -1,0 +1,15 @@
+{
+  "id": "040",
+  "title": "Dear Sir or Madam",
+  "slug": "dear-sir-or-madam",
+  "level": 0,
+  "boss": false,
+  "badge": "Postmark Reader",
+  "badge_reason": "Kept the letters that match no venture, in a pile of their own.",
+  "hints": [
+    "Add up your second column. Is every letter in the sack on one of your lines?",
+    "A plain join keeps only the letters that find their venture. The others need to stay, and then need a name. Which cabinet has to come first for that?",
+    "Start from the letters and LEFT JOIN the ventures. Turn an empty trade into the words asked for, group by that, and count three things: all rows, different ventures found on the ventures side, and rows with no answer date."
+  ],
+  "debrief": "The trap was the plain join: it drops the letters that name no venture, and the ones that name a venture nobody here has heard of, without a word. Start from the cabinet whose rows must all survive. The quieter catch is the third column: counting the ventures named on the letters would give the Nobody line a number, because a venture that does not exist still has an ID written down. Counting the ID on the ventures side counts only the ones that were found."
+}

@@ -1,0 +1,8 @@
+-- Shadows for 029. Few rows, perhaps none, have a country and no stored region, or a stored region that none of their countries has.
+-- say: Your query would misclass a loan that lists a country and stores no region.
+UPDATE loans SET Region = NULL WHERE LoanID = (SELECT g.LoanID FROM loans g JOIN loan_countries gc ON gc.LoanID = g.LoanID JOIN countries c ON c.CountryID = gc.CountryID WHERE c.Region = 'Static Sea' AND g.Type = 'Single' GROUP BY g.LoanID HAVING count(*) = 1 ORDER BY g.LoanID LIMIT 1 OFFSET 0);
+-- say: Your query would misclass a loan whose stored region is not the region of any of its countries.
+UPDATE loans SET Region = 'Neon Strand', RegionCode = 'NEON' WHERE LoanID = (SELECT g.LoanID FROM loans g JOIN loan_countries gc ON gc.LoanID = g.LoanID JOIN countries c ON c.CountryID = gc.CountryID WHERE c.Region = 'Static Sea' AND g.Type = 'Single' GROUP BY g.LoanID HAVING count(*) = 1 ORDER BY g.LoanID LIMIT 1 OFFSET 1);
+-- say: Your query would lose or misfile a loan that lists no country and stores no region.
+DELETE FROM loan_countries WHERE LoanID = (SELECT g.LoanID FROM loans g JOIN loan_countries gc ON gc.LoanID = g.LoanID JOIN countries c ON c.CountryID = gc.CountryID WHERE c.Region = 'Static Sea' AND g.Type = 'Single' GROUP BY g.LoanID HAVING count(*) = 1 ORDER BY g.LoanID LIMIT 1 OFFSET 0);
+UPDATE loans SET Region = NULL WHERE LoanID = (SELECT g.LoanID FROM loans g JOIN loan_countries gc ON gc.LoanID = g.LoanID JOIN countries c ON c.CountryID = gc.CountryID WHERE c.Region = 'Static Sea' AND g.Type = 'Single' GROUP BY g.LoanID HAVING count(*) = 1 ORDER BY g.LoanID LIMIT 1 OFFSET 0);

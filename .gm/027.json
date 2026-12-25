@@ -1,0 +1,15 @@
+{
+  "id": "027",
+  "title": "A name on the folder",
+  "slug": "a-name-on-the-folder",
+  "level": 4,
+  "boss": false,
+  "badge": "Key Cutter",
+  "badge_reason": "Tested every proposed key for gaps and for shared values, and counted the loans in the way rather than the surplus.",
+  "hints": [
+    "A key makes two promises, not one. And when a value repeats, which number does the engineer need: how many rows are surplus, or how many loans cannot be told apart?",
+    "Uniqueness is a question about groups: group on the proposed columns themselves and look at the size of each group. Completeness is a separate test, and for a combination it fails as soon as any one part is missing.",
+    "One block per proposal, stacked: group the loans by the proposed columns, keeping per group its size and whether a part is missing; then per proposal add up the sizes of the groups with a missing part, add up the sizes of the complete groups larger than one, and turn the two totals into the verdict."
+  ],
+  "debrief": "The trap was the shortcut 'rows minus distinct values'. A distinct count skips NULLs, so missing references pass unnoticed, and the surplus undercounts the problem: a batch of loans under one repeated reference gives a surplus one smaller than the number of loans you cannot tell apart. Gluing columns together to test a combination is worse still, because one missing part blanks the whole value. For the Drawing Office's version, on the records this case was written on: only the plain ID and the file link hold, so the business reference becomes an ordinary attribute, at most with a uniqueness rule on the subset where it is a real reference. And note that even three business columns together do not separate every loan, which is worth a note in the margin as possible repeats."
+}

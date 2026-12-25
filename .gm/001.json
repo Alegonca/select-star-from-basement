@@ -1,0 +1,15 @@
+{
+  "id": "001",
+  "title": "Where the money sits",
+  "slug": "where-the-money-sits",
+  "level": 0,
+  "boss": false,
+  "badge": "Null Whisperer",
+  "badge_reason": "You noticed that a total of nothing is not the same as zero.",
+  "hints": [
+    "Look closely at every status in your result, column by column. Is there a cell with nothing in it? What did the case ask you to show there?",
+    "Adding up a column skips missing values. When every value in a group is missing, the total itself comes back missing, not zero. SQL has a function that swaps a missing value for a default. Lesson 8 has it.",
+    "One pass over the loans, grouped by status: count the rows, add up the requested amounts, the approved amounts and the amounts paid out, each total with a fallback of zero; divide the paid total by the approved total, times 100, rounded to one decimal. Sort by the count, largest first."
+  ],
+  "debrief": "The trap: where a status has no amount at all in a column, SUM returns NULL rather than 0, so the cell comes out blank, and so does anything worked out from it. Which column that happens in depends on the day the records were published, which is the reason to guard each total with COALESCE instead of only the one that looks empty today. Two colleague notes. The share here is total paid out over total approved; averaging each loan's own percentage would answer a different question and let small loans weigh as much as large ones. And multiply by 100.0 rather than 100 out of habit: in many databases integer division silently drops the decimals."
+}

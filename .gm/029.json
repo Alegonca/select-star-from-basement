@@ -1,0 +1,15 @@
+{
+  "id": "029",
+  "title": "Thrice told",
+  "slug": "thrice-told",
+  "level": 4,
+  "boss": false,
+  "badge": "Both Directions",
+  "badge_reason": "Compared two sets the whole way round instead of stopping at the first match.",
+  "hints": [
+    "When is a stored list a faithful copy of a derived one? Think about a loan whose countries sit in two regions while the loan stores one.",
+    "This is set equality, and it has two halves: everything stored must be derivable, and everything derivable must be stored. A join that finds a match proves neither half on its own. Also decide where a row with nothing on one side ends up.",
+    "Build two deduplicated sets per row, stored regions and country regions, in the same shape for both tables; match them region by region keeping the unmatched from both sides, and per row count stored, derived and matched; classify from those three numbers; start from the full list of rows so that one with nothing on either side is still there, count its countries on the lists themselves, then group by table and country-count class."
+  ],
+  "debrief": "The trap was testing one direction only: a join from the stored region to the country regions finds a match for every multi-region loan and reports a perfect copy, when the loan stores one region out of several. Equality of sets needs matched = stored = derived, and a row with nothing on one side has to be carried in from the full list of rows or it drops out of the count. The number of countries is a fact about the row's own list: counted after a join to the country cabinet, a listed country that the cabinet does not hold disappears from it. For the Drawing Office's version, on the records this case was written on: the region list on ventures is fully derivable and could go; the single region on a starter loan cannot express a loan that spans regions, so either drop it and derive, or keep it under a name that says what it is, such as a lead region."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "045",
+  "title": "The price of a cup",
+  "slug": "the-price-of-a-cup",
+  "level": 2,
+  "boss": false,
+  "badge": "Price Tag Reader",
+  "badge_reason": "Paid for every cup at the price of its own day.",
+  "hints": [
+    "Take one meeting and look up its price by hand. How did you choose the line on the list? How many lines begin before that day?",
+    "No column is equal on the two sides, so an equals sign will not join them. Each price has a start and, if you look at the next line, an end. LEAD gives you the next line.",
+    "Turn the list of prices into periods: the start as written, and the end from LEAD ordered by date. Join each meeting to the period with start on or before its day and end after it, letting the last period run on for ever. Then one row per meeting, group by year, sum cups times price, and divide by 100."
+  ],
+  "debrief": "The trap was joining a meeting to every price that began before it. That is a correct test and half of one: a price also has an end, which this list leaves you to work out from the next line. Matching on the year fails differently, since the price changes in the middle of the year and some years have no change at all. This is an as-of join, and it turns up wherever a rate has a start date: exchange rates, salaries, postage. Some databases have a word for it, ASOF JOIN, and DuckDB is one of them. If you write it with BETWEEN, mind the last day: a price does not apply on the morning its successor begins."
+}

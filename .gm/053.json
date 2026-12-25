@@ -1,0 +1,15 @@
+{
+  "id": "053",
+  "title": "Every way to say yes",
+  "slug": "every-way-to-say-yes",
+  "level": 0,
+  "boss": false,
+  "badge": "Catalogue Keeper",
+  "badge_reason": "Listed the ways to pay that nobody ever used.",
+  "hints": [
+    "How many lines should the list have? The catalogue knows, and the deals do not.",
+    "Two cabinets, and one of them must keep all its rows, partner or no partner. Then think about what COUNT should count, when the partner is missing.",
+    "Start from the catalogue, LEFT JOIN the deals, group by name and kind. Count something that belongs to a deal, not the rows, and take the largest amount as it comes."
+  ],
+  "debrief": "The trap comes in two sizes. A plain join drops every mechanism nobody has used, which were the ones Chip asked about. A LEFT JOIN keeps them, and then COUNT(*) gives each a 1, because the row that was kept is still a row. Counting a column from the deals gives 0. The largest amount needs no help: MAX of nothing is NULL, and an empty box is the honest answer to how large the largest of no deals was."
+}

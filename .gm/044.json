@@ -1,0 +1,15 @@
+{
+  "id": "044",
+  "title": "Back for the biscuits",
+  "slug": "back-for-the-biscuits",
+  "level": 1,
+  "boss": false,
+  "badge": "Badge Keeper",
+  "badge_reason": "Compared each vote with the day that person left, and kept the floors with nobody to report.",
+  "hints": [
+    "The date of a vote is not written on the vote. Where is it? And with what does it have to be compared: a fixed day, or a different day for each person?",
+    "You need three cabinets: the person knows the leaving date, the venture knows the meeting date, and the vote joins the two. A test comparing two columns is allowed anywhere a test is. Where you put it decides whether a floor with no such votes stays on the page.",
+    "First list the late votes: votes joined to their person and their venture, keeping those whose meeting date is later than the leaving date. Then start from the people who have left, LEFT JOIN that list, and group by floor: count different people, different people with a late vote, and late votes."
+  ],
+  "debrief": "Two traps. A vote has no date of its own, so without the venture there is nothing to compare, and it is easy to count every vote of everybody who has left, most of which were cast while they still had a desk. And once the test on the dates is written in WHERE after an outer join, anybody without a late vote vanishes, which shrinks the second column. Build the list of late votes first, and join it to the people last."
+}

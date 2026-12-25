@@ -1,0 +1,15 @@
+{
+  "id": "023",
+  "title": "Three or more",
+  "slug": "three-or-more",
+  "level": 0,
+  "boss": false,
+  "badge": "Late Filter",
+  "badge_reason": "Chose the meetings after counting, not before, so the public ventures stayed in the picture.",
+  "hints": [
+    "Pick one meeting from your result and count its ventures by hand, all kinds of ownership. Does your second column agree?",
+    "There are two places to put a condition. One removes rows before the groups are formed; the other removes whole groups after they have been counted. 'At least three private ventures' is a statement about a meeting, not about a row.",
+    "Group all ventures by meeting without filtering any rows out. Count the rows, count the private ones conditionally, sum house money, and keep only the groups whose conditional count reaches three. Sort by the meeting date."
+  ],
+  "debrief": "The trap: WHERE Ownership = 'Private' followed by HAVING count(*) >= 3 selects the right meetings, but the public ventures are gone before anything is counted, so the total count and the total money describe only the private slice. A condition on a group goes in HAVING, with the per-row test moved inside a conditional aggregate. Sorting by the meeting date rather than the label is the safer habit: text labels only sort correctly while every number has the same number of digits."
+}

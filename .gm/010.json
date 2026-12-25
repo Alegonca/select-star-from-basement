@@ -1,0 +1,15 @@
+{
+  "id": "010",
+  "title": "Two ledgers",
+  "slug": "two-ledgers",
+  "level": 1,
+  "boss": true,
+  "badge": "Ledger Reconciler",
+  "badge_reason": "Reconciled published firm totals against the venture list, keeping firms that exist on only one side.",
+  "hints": [
+    "Think about who can be missing. A firm can have a published record and no ventures in the list, and a firm can carry ventures without having a published record.",
+    "You need a join that keeps unmatched rows from both sides, and you need to decide what a missing side is worth before comparing: any comparison or subtraction involving NULL yields NULL, and a filter drops it.",
+    "Aggregate the ventures to one row per firm (count and house money sum, keeping the short name). Full-outer-join that to the published records on the firm identifier. Turn missing values into 0 and take the short name from whichever side has it, keep rows where counts differ or the money differs by more than one, and sort by the absolute gap, then short name."
+  ],
+  "debrief": "Two traps. Starting from the firm list (LEFT JOIN) misses the firms that appear on ventures and not in the firm list, and comparing without COALESCE silently drops every row where one side is NULL, because NULL <> x is never true. FULL JOIN plus COALESCE on every compared value handles both. Good practice in a reconciliation: aggregate each side to the same grain before joining, and compare money with a tolerance rather than exact equality, since these are floating-point sums."
+}

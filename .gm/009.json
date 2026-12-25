@@ -1,0 +1,15 @@
+{
+  "id": "009",
+  "title": "A voltine in",
+  "slug": "a-voltine-in",
+  "level": 1,
+  "boss": false,
+  "badge": "Ratio Realist",
+  "badge_reason": "Divided the group's total outside money by its total house money instead of averaging venture-level ratios.",
+  "hints": [
+    "The question is about each group's money as a whole. Would a 5 million venture and a 300 million venture move your number by the same amount?",
+    "A ratio of sums and an average of ratios are different statistics. 'Per house voltine that went into the group' means total outside money divided by total house money.",
+    "First reduce the country list to one row per venture with its number of countries. Attach that to the ventures, turn the number into the three labels, group by the label, and divide the summed outside money by the summed house money before rounding."
+  ],
+  "debrief": "The trap was averaging each venture's own ratio: it treats every venture as equally important whatever its size, and on these records it moves the figure a long way. For a 'per voltine' statement about a portfolio, divide sum by sum. Counting the countries in a subquery first also keeps the venture at one row, so the budget sums stay safe from fan-out; round only at the very end."
+}

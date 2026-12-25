@@ -1,0 +1,15 @@
+{
+  "id": "012",
+  "title": "Mind the gap",
+  "slug": "mind-the-gap",
+  "level": 2,
+  "boss": false,
+  "badge": "Gap Minder",
+  "badge_reason": "Gave the empty years their own rows, so 'previous year' really meant the previous year.",
+  "hints": [
+    "Count how many different years actually show up for these ventures. Is it twelve?",
+    "Looking back one row is only the same as looking back one year if every year has a row. You need a complete list of years that does not depend on the ventures.",
+    "Build the twelve years yourself, attach the yearly count and total to them so that empty years become 0, and only then compare each year with the row before it. The first year has nothing before it and stays empty."
+  ],
+  "debrief": "The trap was the gaps: several of the twelve years have no private food approval at all, so grouping and then looking back one row compares a year with whichever year stands before it on the list and drops the quiet years altogether. Build the spine of years first (range or generate_series), left join the aggregates onto it, coalesce to 0, then apply LAG. Keep the filter on trade and ownership inside the aggregate step or the join condition: put it in a WHERE after the left join and the empty years disappear again."
+}

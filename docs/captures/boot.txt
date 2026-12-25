@@ -1,0 +1,52 @@
+[2;32m CASEBOOK BIOS v1.986  (C) Registry Systems[0m
+[2;32m 640K base memory ... OK[0m
+[2;32m Mounting drive C:\CASEBOOK.DB ... 27,242 records[0m
+[2;32m Loading SELECT * FROM BASEMENT ...[0m
+[92m[0m
+[92m [0m[32m▄█▀▀▀█▄ ██▀▀▀▀▀  ██     ██▀▀▀▀▀  ▄█▀▀█▄  ▀▀██▀▀    [0m[93m▄▄ ▄▄    [0m[32m██▀▀▀▀▀ ██▀▀▀█▄ ▄█▀▀▀█▄ ██▄ ▄██[0m[0m
+[92m [0m[32m▀█▄▄▄▄  ██▄▄▄▄   ██     ██▄▄▄▄  ██         ██     [0m[93m▄▄███▄▄   [0m[32m██▄▄▄▄  ██  ▄██ ██   ██ ██▀█▀██[0m[0m
+[92m [0m[32m▄▄   ██ ██       ██     ██      ▀█▄  ▄▄    ██      [0m[93m▄█▀█▄    [0m[32m██      ██▀██▄  ██   ██ ██ ▀ ██[0m[0m
+[92m  [0m[32m▀▀▀▀▀  ▀▀▀▀▀▀▀  ▀▀▀▀▀▀ ▀▀▀▀▀▀▀   ▀▀▀▀     ▀▀               ▀▀      ▀▀  ▀▀▀  ▀▀▀▀▀  ▀▀   ▀▀[0m[0m
+[92m [0m[92m▄▄▄▄▄▄[0m[0m
+[92m [0m[92m██   ██       ▄▄▄[0m[0m
+[92m [0m[92m██▀▀▀█▄     ▄█▀ ▀█▄      ▄▄▄▄▄[0m[0m
+[92m [0m[92m██▄▄▄█▀     ██▄▄▄██     ██   ▀▀     ▄▄▄▄▄▄▄[0m[0m
+[92m [0m[2;32m▄▄▄▄▄▄▄▄▄▄▄▄[0m[92m██   ██      ▀▀▀▀█▄     ██          ▄▄   ▄▄[0m[0m
+[92m            [0m[2;32m█▄▄▄▄▄▄▄▄▄▄▄▄[0m[92m▀█▄▄▄█▀     ██▀▀▀▀      ███▄███     ▄▄▄▄▄▄▄[0m[0m
+[92m                        [0m[2;32m█▄▄▄▄▄▄▄▄▄▄▄▄[0m[92m██▄▄▄▄▄     ██ █ ██     ██          ▄▄   ▄▄[0m[0m
+[92m                                    [0m[2;32m█▄▄▄▄▄▄▄▄▄▄▄▄[0m[92m██   ██     ██▀▀▀▀      ███▄ ██      ▄▄▄▄▄▄[0m[0m
+[92m                                                [0m[2;32m█▄▄▄▄▄▄▄▄▄▄▄▄[0m[92m██▄▄▄▄▄     ██ ▀███        ██[0m[0m
+[92m                                                            [0m[2;32m█▄▄▄▄▄▄▄▄▄▄▄▄[0m[92m██   ██        ██[0m[0m
+[92m [93mA  T E X T  A D V E N T U R E  I N  S Q L[0m                              [0m[2;32m█▄▄▄▄▄▄▄▄▄▄▄▄   [0m[92m██[0m[0m
+[92m [2;32minvented records · 58 cases · 232 training drills[0m                                  [0m[2;32m█▄▄▄▄▄▄▄[0m[0m
+[92m[0m
+[2;32m An invented investment house, with invented records, about countries you will not find in[0m
+[2;32m any atlas but ours. It is all made up, for learning SQL.[0m
+[2;32m[0m
+[32m It is your first morning. They have given you a badge, a desk in the Registry on the[0m
+[32m ground floor, and a terminal wired to every filing cabinet in the building. The house[0m
+[32m puts money into ventures, some of them bakeries. People will send you questions. The[0m
+[32m cabinets hold the answers, though never quite where you expect.[0m
+[32m[0m
+[32m The lift only stops at floors your badge allows. Solve what lands on your desk, and the[0m
+[32m badge improves.[0m
+[32m[0m
+[2;32m────────────────────────────────────────────────────────────────────────────────────────────[0m
+[92m  DESK OFFICER   ·   GROUND FLOOR   ·   0 XP   ·   streak 0[0m
+[32m  Badges: none yet[0m
+[2;32m────────────────────────────────────────────────────────────────────────────────────────────[0m
+[32m[0m
+[32m[0m
+[2;32m ORIENTATION · THE ROOM · 1 of 15    (SKIP passes a step, SKIP ALL ends orientation)[0m
+[32m A figure with a lanyard full of keys is waiting by your desk. "I'm the Registrar. A[0m
+[32m quarter of an hour of orientation, then you're on your own. Everything here is done by[0m
+[32m typing a word and pressing ENTER. Start by getting your bearings."[0m
+[32m[0m
+[93m ► Type LOOK.[0m
+[32m[0m
+[2;32m[ORIENTATION · step 1 of 15][0m
+[92m> [0m[32m[0m
+[32m The terminal winds down with a falling whine. The building carries on humming without[0m
+[32m you.[0m
+[2;32m Progress saved on this computer, in save/. SYNC carries it further.[0m
+[2;32m[0m

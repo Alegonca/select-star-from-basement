@@ -1,0 +1,15 @@
+{
+  "id": "020",
+  "title": "The missing parents",
+  "slug": "the-missing-parents",
+  "level": 3,
+  "boss": true,
+  "badge": "Orphan Tracer",
+  "badge_reason": "Walked every branch down from the missing parents and counted each tag, venture and voltine once.",
+  "hints": [
+    "Two things to settle before writing anything: how far down does 'beneath' go, and how many times does one tag, or one venture, appear in the rows you are counting?",
+    "The tag list is a hierarchy stored as child and parent IDs, repeated once per venture. Build a one-row-per-tag list first, then walk it with a recursive query starting from the tags whose parent is not in that list.",
+    "Distinct tags with their parents; a recursive walk that starts at tags whose parent ID is absent from the list and carries that missing ID and a depth down each branch; then two separate roll-ups per missing parent, one over tags (depth one versus all) and one over the distinct pairs of missing parent and venture joined to house money; join the two and sort."
+  ],
+  "debrief": "Two traps. First, depth: the tags under a missing parent include children of children, so looking one level down undercounts most branches; the recursive walk has to start from the tags whose parent is absent, not from a NULL parent, which is another thing. Second, grain: the tag list repeats each tag once per venture and a venture usually carries several tags from the same branch, so tags, ventures and money each need collapsing to distinct rows before counting. Deduplicating the tags before the recursion also keeps the walk to a fraction of the rows, and carrying a depth column is a cheap guard that would expose a cycle."
+}

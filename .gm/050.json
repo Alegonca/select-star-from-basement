@@ -1,0 +1,15 @@
+{
+  "id": "050",
+  "title": "All the string",
+  "slug": "all-the-string",
+  "level": 4,
+  "boss": false,
+  "badge": "String Puller",
+  "badge_reason": "Told an empty link from one that leads nowhere, twelve times over.",
+  "hints": [
+    "A LEFT JOIN brings back an empty right-hand side in two different situations. Which two?",
+    "Nothing written and something wrong are separate findings. The first needs only the left-hand cabinet. For the second, leave the empty ones out first, then ask what cannot be found. Beware NOT IN if the list on the right could ever hold a blank.",
+    "Stack the twelve links into one list of (link, number, whether it was found): for each, the left column and a test with EXISTS or a LEFT JOIN to the right. Group by the link: count the rows, count the missing numbers, count the numbers that were written and not found. The verdict is a CASE over the last two."
+  ],
+  "debrief": "The trap was one test for two findings: after a LEFT JOIN, a row with nothing written and a row with a wrong number look the same from the right-hand side. A foreign key treats them differently. An empty one is allowed unless you add NOT NULL; a wrong one stops the constraint from being created at all. So a loose string is a choice, and a cut one is a job for somebody: find the missing record, empty the field, or keep the number as plain text and say so. For the Drawing Office's version, note that a firm can hold a venture without being on the register, which may be how the house means it, and then the answer is another table rather than a correction."
+}

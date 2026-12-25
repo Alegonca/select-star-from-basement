@@ -1,0 +1,131 @@
+# Does every case, drill and lesson still stand on the records in this repository?
+#
+# Nothing here prints a solution, an expected row or a file from .gm/: the checks print ids
+# and reason categories only, and no report is uploaded.
+name: check
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * 1"   # Mondays, 03:23 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash   # also on Windows: the steps use redirection and pipes
+
+jobs:
+  check:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS minutes are the dear ones: only the weekly and the manual run use them
+        os: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["ubuntu-latest", "windows-latest", "macos-latest"]' || '["ubuntu-latest", "windows-latest"]') }}
+    env:
+      PYTHONUTF8: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: Build the database
+        id: db
+        run: |
+          if [ ! -s casebook.duckdb ]; then
+            uv run build_db.py > /dev/null || echo "build_db.py ended with status $?"
+          fi
+          if [ ! -s casebook.duckdb ]; then
+            echo "::error title=Build::The database could not be built from the records."
+            exit 1
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      # Exits non-zero when a case is withheld, or a drill or an orientation step is set aside.
+      # It prints ids and reason categories, never a row, a value or a line of a solution.
+      - name: Data check
+        run: |
+          status=0
+          uv run check.py --data > data-check.txt || status=$?
+          cat data-check.txt
+          {
+            echo "### Data check (${{ matrix.os }})"
+            echo '```'
+            cat data-check.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if grep -q "playable, noted" data-check.txt; then
+            echo "::warning title=Data check::Some cases are playable but noted on today's records. Their ids are in the log."
+          fi
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=Data check::Something no longer stands on today's records: a case is withheld, or a drill or an orientation step is set aside. Their ids are in the log."
+            exit "$status"
+          fi
+
+      - name: Shadows
+        if: ${{ !cancelled() && steps.db.outputs.ready == 'true' }}
+        # Its notes after PROBLEM can quote the database's own error, and that can quote a line
+        # of a file in .gm/. Only the case id and the counts before it are shown here.
+        run: |
+          status=0
+          uv run check.py --shadows > shadows.txt 2> /dev/null || status=$?
+          sed 's/  PROBLEM:.*$/  PROBLEM (run uv run check.py --shadows on your own machine for the reason)/' shadows.txt
+          if [ "$status" -ne 0 ]; then
+            echo "::error title=Shadows::A shadow file has a problem on today's records. The case ids are in the log."
+            exit "$status"
+          fi
+
+      - name: Every lesson walked with its own answers
+        if: ${{ !cancelled() && steps.db.outputs.ready == 'true' }}
+        run: uv run simulate.py --walk
+
+      # The report stays on the runner: it is not printed and not uploaded.
+      - name: A few simulated players
+        if: ${{ !cancelled() && steps.db.outputs.ready == 'true' }}
+        run: |
+          uv run simulate.py --players 20 --out sim-report
+          uv run python - <<'EOF'
+          import json
+          import sys
+          report = json.load(open("sim-report/report.json", encoding="utf-8"))
+          crashes = len(report["crashes"])
+          print(f"Crashes: {crashes}. Save untouched: {report['meta']['protected_unchanged']}.")
+          sys.exit(1 if crashes or not report["meta"]["protected_unchanged"] else 0)
+          EOF
+
+      # The orientation, typed through a pipe. Two of its steps ask for a figure read off the
+      # records, which can be made afresh; those two are skipped.
+      - name: Orientation, played through a pipe
+        if: ${{ !cancelled() && steps.db.outputs.ready == 'true' }}
+        timeout-minutes: 3
+        run: |
+          status=0
+          uv run adventure.py < docs/captures/orientation.in > smoke.txt || status=$?
+          for line in "THE BUILDING · 15 of 15" "Type TRAIN for the Training Room" "Progress saved on this computer"; do
+            grep -qF "$line" smoke.txt || { status=1; echo "Not in the game's output: $line"; }
+          done
+          if [ "$status" -ne 0 ]; then
+            tail -n 40 smoke.txt
+            echo "::error title=Orientation::The game stopped early, or did not reach the last step and a clean QUIT."
+            exit 1
+          fi
+          echo "Orientation reached step 15 of 15 and the game closed cleanly."

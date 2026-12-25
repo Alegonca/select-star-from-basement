@@ -1,0 +1,15 @@
+{
+  "id": "013",
+  "title": "Between the dates",
+  "slug": "between-the-dates",
+  "level": 2,
+  "boss": false,
+  "badge": "Clock Watcher",
+  "badge_reason": "Turned text timestamps into plain day counts, without letting missing or back-to-front dates bend the numbers.",
+  "hints": [
+    "Before measuring anything, look at the dates themselves: what type are they, how many are missing, and does every later step really come after the earlier one?",
+    "The dates are text and have to become dates before you can subtract them. Each column of the answer has its own rule about which loans count, so one filter for the whole query cannot be right: think conditional aggregation.",
+    "Convert the three dates once in a first step. Then group by the year of approval, count all rows, take each median only over the loans that qualify for that leg (a condition inside the aggregate, not in WHERE), and count the rows where the start date is missing."
+  ],
+  "debrief": "The trap was in the dates: they are text timestamps, some loans have no start date, and a few are recorded as approved before submission or effective before approval. Filtering those rows out in WHERE shrinks the loan count and zeroes the missing-date column, while leaving the negative gaps in pulls the medians down. FILTER (or a CASE inside the aggregate) lets each column apply its own rule over the same set of rows. Cast the dates once in a CTE rather than in every expression, and cast to DATE or TIMESTAMP rather than a time-zone-aware type so the result does not depend on the machine's time zone."
+}

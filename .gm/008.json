@@ -1,0 +1,15 @@
+{
+  "id": "008",
+  "title": "Not yet on the list",
+  "slug": "not-yet-on-the-list",
+  "level": 1,
+  "boss": false,
+  "badge": "Null Dodger",
+  "badge_reason": "Found who was absent from a list that contains blanks, where NOT IN finds nobody.",
+  "hints": [
+    "If your third column is 0 everywhere, be suspicious. Look at what the starter loans hold in the field that identifies their delivery partner.",
+    "Some loans have no partner identifier at all. Comparing a value against a list that contains NULL with NOT IN gives 'unknown' rather than true, so no row ever passes.",
+    "For each registered firm, test whether at least one starter loan exists with its identifier (a correlated existence test, or an outer join followed by a check for no match), then count firms and count the unmatched ones per type."
+  ],
+  "debrief": "The trap was NOT IN over a column with NULLs: some starter loans have no partner identifier, which makes NOT IN return no rows at all. NOT EXISTS, or a LEFT JOIN with an IS NULL test, behaves the way people expect and is usually what the optimiser prefers too. If you do use an outer join here, join to the distinct partner identifiers, or firms with many loans will be counted many times."
+}
