@@ -49,8 +49,10 @@ function bench(ctx, out, t0) {
 }
 
 // how loud each one is, set from measurements so that none jumps out
-const LEVEL = { "key": 1.71, "enter": 0.90, "result": 1.35, "error": 1.10, "Dazzle Pemberton": 1.81, "Kevin Fourthnote": 1.09, "Madame Synthia": 0.87, "Gloria Cliffhanger": 1.36, "power": 0.87, "floppy": 0.95, "disk": 0.22, "modem": 0.43, "off": 0.75, "tube": 1.04, "printer": 0.54, "phone": 0.41, "tray": 0.30, "stamp": 0.33, "capsule": 0.33, "Walter Rewind": 0.34, "Dolores Fax": 0.40, "Chip Cufflink": 0.40, "The Masked Accountant": 0.30, "Lance Moustache": 0.37, "Trixie Highscore": 0.32, "Professor Perm": 0.60, "T.R.A.Y.": 0.38, "ending": 0.44 };
+const LEVEL = { "key": 1.71, "enter": 0.90, "result": 1.36, "error": 1.10, "Dazzle Pemberton": 1.81, "Kevin Fourthnote": 1.09, "Madame Synthia": 0.87, "Gloria Cliffhanger": 1.37, "power": 0.87, "floppy": 0.95, "disk": 0.22, "modem": 0.43, "off": 0.75, "tube": 1.04, "printer": 0.54, "phone": 0.41, "drawer": 0.97, "cabinet": 0.75, "stamp": 0.33, "capsule": 0.33, "Walter Rewind": 0.34, "Dolores Fax": 0.40, "Chip Cufflink": 0.40, "The Masked Accountant": 0.30, "Lance Moustache": 0.32, "Trixie Highscore": 0.32, "Professor Perm": 0.60, "T.R.A.Y.": 0.38, "ending": 0.44 };
 const wood = { type: "triangle", g: .2 }, buzz = { type: "square", g: .06 }, brass = { type: "sawtooth", g: .07, low: 1800, attack: .015 };
+
+const TURNS = { tray: ["drawer", "cabinet"] };      // two sounds for one thing, taking turns
 
 export const SOUNDS = {
   key: (b) => { const p = b.chance(.92, 1.1); b.noise(0, .005, { g: .13, f: 2300 * p, q: 1.2, release: .012 }); b.tone(.002, .012, 210 * p, { type: "sine", g: .07, release: .02 }); },
@@ -81,6 +83,7 @@ export class Desk {
   }
   /** Plays a sound by name: at once, when the ones before it have ended (after = true), or over them (after = "over"). Returns the seconds until its end. */
   play(name, after = false) {
+    if (TURNS[name]) name = TURNS[name].reverse()[1];
     if (!SOUNDS[name] && !FOLEY[name]) return 0;
     const click = name === "key" || name === "enter", t = this.ctx.currentTime;
     if (!click && !after) this.hush();

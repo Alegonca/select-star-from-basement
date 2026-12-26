@@ -87,6 +87,15 @@ const crowd = (r, t, dur, g, rise = 1) => { for (const [f, a] of [[420, 1], [760
 const scrape = (r, t, dur, rate, g, tones, { rough = .5, dry = .012 } = {}) => {
   let u = 0; while (u < dur) { const k = at(g, u) * r.rnd(.45, 1); for (const [f, share] of tones) r.ring(t + u, at(f, u) * r.rnd(.985, 1.015), dry * r.rnd(.7, 1.6), k * share); r.air(t + u, .004, { g: k * rough, f: r.rnd(2200, 5200), q: .8 }); u += 1 / (at(rate, u) * r.rnd(1 - rough * .5, 1 + rough * .5)); }
 };
+// a value that wanders between a and b, changing its mind about `rate` times a second, with no beat to it
+const wander = (r, a, b, rate) => { const p = [[0, r.rnd(a, b)]]; while (p.at(-1)[0] < 4) p.push([p.at(-1)[0] + r.rnd(.4, 1.6) / rate, r.rnd(a, b)]); return between(p); };
+// something heavy arrives and does not ring
+const dead = (r, t, g) => { r.air(t, .22, { g: (u) => g * 2.2 * Math.exp(-u * 34), f: 170, q: .6, kind: "low" }); r.air(t, .09, { g: (u) => g * .5 * Math.exp(-u * 60), f: 520, q: .6 }); r.air(t, .03, { g: (u) => g * .16 * Math.exp(-u * 150), f: 1500, q: .6 }); };
+const drag = (r, t, d, g, grit) => {
+  const edge = (u) => Math.min(1, u * 7, (d - u) * 14); const a = wander(r, .25, 1, 9), b = wander(r, 0, 1, 14), c = wander(r, 230, 420, 5), e = wander(r, 600, 1050, 6), h = wander(r, 1500, 2300, 7);
+  r.air(t, d, { g: (u) => .5 * g * edge(u) * a(u), f: c, q: .8 }); r.air(t, d, { g: (u) => .34 * g * edge(u) * a(u) * (.4 + .6 * b(u)), f: e, q: .8 }); r.air(t, d, { g: (u) => .13 * g * edge(u) * b(u), f: h, q: .7 });
+  for (let i = 0; i < d * grit; i++) { const u = r.rnd(0, d); r.air(t + u, r.rnd(.002, .009), { g: g * edge(u) * r.rnd(0, 1) ** 4 * 1.1, f: r.rnd(500, 2600), q: .7 }); }
+};
 const gong = (r, t, f, g, long = 1) => { for (const [m, fall, share] of STUFF.gong) r.ring(t, f * m * r.rnd(.997, 1.003), fall * long, g * share * .5); r.air(t, .008, { g: g * .5, f: 4200, q: .8 }); };
 const snare = (r, t, g) => { r.air(t, .13, { g: (u) => g * Math.exp(-u * 30), f: 2500, q: .5 }); r.ring(t, 186, .09, g * .6); };
 const kick = (r, t, g) => r.wave(t, .16, { f: (u) => 48 + 95 * Math.exp(-u * 45), g: (u) => g * Math.exp(-u * 17) });
@@ -169,22 +178,8 @@ export const FOLEY = {
     const v = new Reel(3.3, 20); v.air(1.98, 1.2, { g: .02, f: 1500, q: .5 }); v.say(2.12, [[0, 128, 400, 900, 2300, 0, 0, 900], [.05, 135, 330, 800, 2300, 1, 0, 900], [.16, 150, 640, 1100, 2400, 1, 0, 900], [.24, 132, 350, 820, 2300, .5, 0, 900], [.36, 142, 560, 1500, 2500, 1, 0, 900], [.46, 120, 340, 900, 2300, .45, 0, 900], [.6, 168, 620, 1250, 2400, 1, 0, 900], [.78, 205, 420, 1000, 2300, .8, 0, 900], [.9, 215, 400, 900, 2300, 0, 0, 900]], { g: .9 });      // the next desk, speaking
     r.mix(v.through(500, 2300, 3), 0, .55); return r.room(.22, .16);
   },
-  tray: (r = new Reel(2.6, 21)) => {
-    r.hit(.01, "steel", .4, .8); r.hit(.03, "latch", .3, .5); r.hit(.2, "steel", .5, .74); r.hit(.215, "latch", .25, .47);      // it is stuck; it is pulled again
-    // three heaves. Nothing here has a note: rust is many small breaks, over a grinding, over an empty steel box
-    for (const [t, d, k] of [[.36, .3, .7], [.74, .42, 1], [1.24, .34, .85]]) {
-      const edge = (u) => Math.min(1, u * 30, (d - u) * 22); let grip = 1, until = 0;
-      const catches = (u) => { if (u >= until || u < .001) { grip = r.rnd() < .3 ? r.rnd(.05, .3) : r.rnd(.5, 1); until = u + r.rnd(.008, .045); } return grip; };
-      r.air(t, d, { g: (u) => .3 * k * edge(u) * catches(u), f: () => r.rnd(1500, 2300), q: 1.6 }); until = 0;
-      r.air(t, d, { g: (u) => .16 * k * edge(u) * catches(u), f: () => r.rnd(3300, 5400), q: 1.8 }); until = 0;
-      r.air(t, d, { g: (u) => .34 * k * edge(u) * catches(u), f: () => r.rnd(260, 520), q: 1.5 });
-      for (let i = 0; i < d * 150; i++) { const u = r.rnd(0, d), g = r.rnd(0, 1) ** 3 * .5 * k; for (let m = 0; m < 3; m++) r.ring(t + u, r.rnd(700, 5200), r.rnd(.006, .022), g * .4); r.air(t + u, .004, { g, f: r.rnd(1800, 6000), q: .7 }); }
-      r.hit(t + d * .5, "steel", .16 * k, r.rnd(.78, .84), .2); r.hit(t + d, "steel", .3 * k, .76, .5);
-    }
-    r.hit(1.66, "steel", 1.2, .6); r.hit(1.668, "steel", .8, .83); r.hit(1.69, "latch", .35, .42); r.hit(1.79, "steel", .35, .63); r.hit(1.87, "steel", .16, .6);      // the end of the rail
-    for (let i = 0; i < 26; i++) r.air(1.72 + r.rnd(0, 1) ** 1.6 * .6, .003, { g: r.rnd(.02, .1), f: r.rnd(2500, 6500), q: 1 });      // flakes
-    return r.through(110, 6200, 1.6).room(.22, .16);
-  },
+  drawer: (r = new Reel(2.7, 61)) => { dead(r, .02, .35); drag(r, .16, 1.75, .8, 160); dead(r, 1.9, 1); return r.through(60, 2100).room(.12, .1); },      // one long dull pull
+  cabinet: (r = new Reel(1.9, 63)) => { drag(r, .02, .3, .75, 220); drag(r, .52, .72, 1, 260); dead(r, 1.23, 1.3); drag(r, 1.3, .14, .25, 200); return r.through(50, 1500).room(.18, .14); },      // a full filing cabinet
   stamp: (r = new Reel(4, 22)) => {
     for (let i = 0; i < 7; i++) { r.hit(.02 + i * .058, "latch", .3 + i * .03, .62 + i * .035); r.ring(.02 + i * .058, 2100 + i * 90, .02, .05); }      // the lever is wound back
     scrape(r, .43, .16, 120, .09, [[1500, .5], [2750, .5]], { rough: .7 });
