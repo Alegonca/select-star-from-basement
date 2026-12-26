@@ -170,14 +170,20 @@ export const FOLEY = {
     r.mix(v.through(500, 2300, 3), 0, .55); return r.room(.22, .16);
   },
   tray: (r = new Reel(2.6, 21)) => {
-    for (const t of [.01, .17]) { r.hit(t, "steel", .35, 1.7); r.hit(t + .012, "latch", .4, .6); }      // it is stuck; it is pulled again
-    const pull = (u) => (u < .35 ? 26 + 60 * u : 60 + 150 * (u - .35));
-    scrape(r, .34, 1.15, pull, (u) => .2 * (.55 + .45 * Math.sin(u * 23) ** 2), [[(u) => 640 + 190 * u, .5], [(u) => 1130 + 260 * u, .6], [(u) => 1890 + 330 * u, .5], [3270, .35], [4710, .25]], { rough: .9, dry: .05 });
-    for (const [t, d, f, to] of [[.42, .34, 1050, 1420], [.86, .2, 1500, 1330], [1.1, .4, 1180, 1960]]) r.wave(t, d, { f: (u) => f + (to - f) * u / d + 35 * Math.sin(u * 240), g: (u) => .06 * Math.sin(Math.PI * u / d) * (.55 + .45 * Math.sin(u * 310)), shape: (p) => Math.sin(p) + .7 * Math.sin(2 * p) + .5 * Math.sin(3 * p) + .3 * Math.sin(5 * p) });      // rust, singing
-    r.air(.34, 1.2, { g: (u) => .08 * Math.min(1, u * 8, (1.2 - u) * 8) * r.rnd(.3, 1), f: (u) => 2300 + 900 * u, q: .9 });
-    r.hit(1.52, "steel", 1.1, .95); r.hit(1.55, "steel", .7, 1.55); r.hit(1.6, "cup", .1, .8, .2); for (let i = 0, t = 1.68; i < 7; i++) { r.hit(t, "steel", .22 * .78 ** i, 2 + i * .05, .4); t += .085 * .86 ** i; }      // the end of the rail, and it shakes
-    for (let i = 0; i < 14; i++) r.air(1.62 + r.rnd(0, .5), .004, { g: r.rnd(.03, .1), f: r.rnd(3500, 6500), q: 1.5 });      // flakes
-    return r.through(150, 7000).room(.35, .22);
+    r.hit(.01, "steel", .4, .8); r.hit(.03, "latch", .3, .5); r.hit(.2, "steel", .5, .74); r.hit(.215, "latch", .25, .47);      // it is stuck; it is pulled again
+    // three heaves. Nothing here has a note: rust is many small breaks, over a grinding, over an empty steel box
+    for (const [t, d, k] of [[.36, .3, .7], [.74, .42, 1], [1.24, .34, .85]]) {
+      const edge = (u) => Math.min(1, u * 30, (d - u) * 22); let grip = 1, until = 0;
+      const catches = (u) => { if (u >= until || u < .001) { grip = r.rnd() < .3 ? r.rnd(.05, .3) : r.rnd(.5, 1); until = u + r.rnd(.008, .045); } return grip; };
+      r.air(t, d, { g: (u) => .3 * k * edge(u) * catches(u), f: () => r.rnd(1500, 2300), q: 1.6 }); until = 0;
+      r.air(t, d, { g: (u) => .16 * k * edge(u) * catches(u), f: () => r.rnd(3300, 5400), q: 1.8 }); until = 0;
+      r.air(t, d, { g: (u) => .34 * k * edge(u) * catches(u), f: () => r.rnd(260, 520), q: 1.5 });
+      for (let i = 0; i < d * 150; i++) { const u = r.rnd(0, d), g = r.rnd(0, 1) ** 3 * .5 * k; for (let m = 0; m < 3; m++) r.ring(t + u, r.rnd(700, 5200), r.rnd(.006, .022), g * .4); r.air(t + u, .004, { g, f: r.rnd(1800, 6000), q: .7 }); }
+      r.hit(t + d * .5, "steel", .16 * k, r.rnd(.78, .84), .2); r.hit(t + d, "steel", .3 * k, .76, .5);
+    }
+    r.hit(1.66, "steel", 1.2, .6); r.hit(1.668, "steel", .8, .83); r.hit(1.69, "latch", .35, .42); r.hit(1.79, "steel", .35, .63); r.hit(1.87, "steel", .16, .6);      // the end of the rail
+    for (let i = 0; i < 26; i++) r.air(1.72 + r.rnd(0, 1) ** 1.6 * .6, .003, { g: r.rnd(.02, .1), f: r.rnd(2500, 6500), q: 1 });      // flakes
+    return r.through(110, 6200, 1.6).room(.22, .16);
   },
   stamp: (r = new Reel(4, 22)) => {
     for (let i = 0; i < 7; i++) { r.hit(.02 + i * .058, "latch", .3 + i * .03, .62 + i * .035); r.ring(.02 + i * .058, 2100 + i * 90, .02, .05); }      // the lever is wound back
