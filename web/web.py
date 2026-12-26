@@ -23,16 +23,15 @@ SWAPS = {   # what is true of a folder on a computer, said for a browser
     "Progress saved on this computer, in save/. SYNC carries it further.": "Progress saved in this browser. SYNC gives you a copy to keep.",
 }
 
-CHIME = "boot"      # or "dream"
+BEEPS = {"right": "capsule", "wrong": "stamp"}      # the tunes of the terminal game that have a sound here; the rest are silent
 CUES = [            # (what the game prints, the sound that goes with it, whether it waits for the one before)
     ("CASEBOOK BIOS", "power", False),
     ("Loading SELECT * FROM BASEMENT", "floppy", True),
     ("You put the printout in the pneumatic tube", "tube", False),
     ("You roll the printout into the tube", "tube", False),
     ("C O R R E C T", "printer", True),
-    ("★ BADGE:", "badge", True),
     ("You ring the colleague", "phone", False),
-    ("The terminal beeps.", "error", False),
+    ("The terminal beeps.", "error", "over"),
     ("The book closes by itself", "Kevin Fourthnote", True),
 ]
 playing = None      # the game at the terminal: it knows whether SOUND is on
@@ -199,16 +198,15 @@ def load_game():
 
 
 def beep(self, tune):
-    if tune == "boot":
-        sleep(0 if self.fast else 1.6)       # the floppy drive is still reading
-    sound(CHIME if tune == "boot" else tune)
+    if tune in BEEPS:
+        sound(BEEPS[tune], True)
 
 
 def query(self, sql, remember=True):
     """The disk chatters for a moment before the rows arrive; not when the typewriter is off."""
     if remember and not self.fast:
         sound("disk")
-        sleep(.3)
+        sleep(.6)
 
 
 async def edit(self, _=None):
@@ -268,7 +266,7 @@ def prepare():
     adventure.Game.beep = beep
     adventure.Game.cmd_edit = edit
     adventure.Game.cmd_sync = sync
-    around(adventure.Game, "show", query, lambda self, ran: ran and sound("result"))
+    around(adventure.Game, "show", query, lambda self, ran: ran and sound("result", "over"))
     around(adventure.Game, "talk_regular", lambda self, name: sound(name))
     around(adventure.Game, "cmd_describe", lambda self, arg=None: sound("tray"))
     around(adventure.Game, "cmd_sound", after=lambda self, _: js.toPage("clicks", "on" if self.sound else "off"))

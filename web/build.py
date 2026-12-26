@@ -111,7 +111,7 @@ def main():
     (SITE / "manifest.json").write_text(json.dumps({"version": version.hexdigest()[:12], "files": listed}, indent=1), encoding="utf-8")
     for name in ("pyodide.mjs", "pyodide.asm.mjs"):
         shutil.copy(ENGINE / name, SITE / "engine" / name)
-    for name in ("worker.js", "sounds.js", "vt323.woff2", "box.woff2"):
+    for name in ("worker.js", "sounds.js", "foley.js", "vt323.woff2", "box.woff2"):
         shutil.copy(HERE / name, SITE / name)
     (SITE / "notices.txt").write_text((HERE / "notices.txt").read_text(encoding="utf-8") + "\n" + licence, encoding="utf-8")
     shutil.copy(GAME / "docs/art/snapshot-1986.jpg", SITE / "preview.jpg")
