@@ -13,9 +13,14 @@ forgotten how, that is what the basement is for.
 
 *The box, Christmas 1986. There was no box, and the photograph is no more real than the sundial.*
 
-**[Play](#-play)** · **[Read the manual](docs/manual.pdf)** · **[Every command](docs/PLAYING.md)**
+**[Play now, in your browser](https://alegonca.github.io/select-star-from-basement/)** · **[Install it](#-play)** · **[Read the manual](docs/manual.pdf)** · **[Every command](docs/PLAYING.md)**
 
 ## `>` PLAY
+
+**[Play it in your browser](https://alegonca.github.io/select-star-from-basement/).** There is nothing to install. The first visit downloads
+about 16 MB, and your progress stays in that browser; its **Save** button gives you a copy to take elsewhere.
+
+Or install it, which gives you a terminal of your own and a game that works offline:
 
 **1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/).** It is one small
 program, and it fetches everything else the game needs.
