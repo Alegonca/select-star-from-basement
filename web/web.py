@@ -19,8 +19,29 @@ GAME = Path("/game")
 SAVE = GAME / "save"
 SWAPS = {   # what is true of a folder on a computer, said for a browser
     "SYNC              commit your save; send it to your own repository": "SYNC              copy your save, or load one from another computer",
+    " Off Windows that means the terminal bell, on the big moments only.": "",
     "Progress saved on this computer, in save/. SYNC carries it further.": "Progress saved in this browser. SYNC gives you a copy to keep.",
 }
+
+CHIME = "boot"      # or "dream"
+CUES = [            # (what the game prints, the sound that goes with it, whether it waits for the one before)
+    ("CASEBOOK BIOS", "power", False),
+    ("Loading SELECT * FROM BASEMENT", "floppy", True),
+    ("You put the printout in the pneumatic tube", "tube", False),
+    ("You roll the printout into the tube", "tube", False),
+    ("C O R R E C T", "printer", True),
+    ("★ BADGE:", "badge", True),
+    ("You ring the colleague", "phone", False),
+    ("The terminal beeps.", "error", False),
+    ("The book closes by itself", "Kevin Fourthnote", True),
+]
+playing = None      # the game at the terminal: it knows whether SOUND is on
+
+
+def sound(name, after=False):
+    if playing is None or playing.sound:
+        screen.send()
+        js.toPage("sound", json.dumps([name, after]))
 
 
 class Screen:
@@ -30,6 +51,9 @@ class Screen:
         self.held = []
 
     def write(self, text):
+        for said, name, after in CUES:
+            if said in text:
+                sound(name, after)
         self.held.append(text)
         return len(text)
 
@@ -57,6 +81,22 @@ screen = Screen()
 def sleep(seconds):
     screen.send()
     js.toPage("wait", int(seconds * 1000))
+
+
+def around(cls, name, before=None, after=None):
+    """Have something happen before or after one of the game's own methods."""
+    method = getattr(cls, name)
+
+    def wrapped(self, *args, **more):
+        if before:
+            before(self, *args, **more)
+        got = method(self, *args, **more)
+        if after:
+            after(self, got)
+        return got
+
+    wrapped.__name__ = name
+    setattr(cls, name, wrapped)
 
 
 def system(command):
@@ -159,10 +199,16 @@ def load_game():
 
 
 def beep(self, tune):
-    import adventure
-    if self.sound:
-        screen.send()
-        js.toPage("tune", json.dumps(adventure.TUNES[tune]))
+    if tune == "boot":
+        sleep(0 if self.fast else 1.6)       # the floppy drive is still reading
+    sound(CHIME if tune == "boot" else tune)
+
+
+def query(self, sql, remember=True):
+    """The disk chatters for a moment before the rows arrive; not when the typewriter is off."""
+    if remember and not self.fast:
+        sound("disk")
+        sleep(.3)
 
 
 async def edit(self, _=None):
@@ -183,6 +229,7 @@ async def sync(self, arg=None):
     import play
     play.save(self.state, self.cases)
     self.say(" The out-tray opens. Your save lives in this browser; the copy in the tray goes wherever you take it.\n")
+    sound("modem")
     await read_line("", "sync")
 
 
@@ -221,17 +268,26 @@ def prepare():
     adventure.Game.beep = beep
     adventure.Game.cmd_edit = edit
     adventure.Game.cmd_sync = sync
+    around(adventure.Game, "show", query, lambda self, ran: ran and sound("result"))
+    around(adventure.Game, "talk_regular", lambda self, name: sound(name))
+    around(adventure.Game, "cmd_describe", lambda self, arg=None: sound("tray"))
+    around(adventure.Game, "cmd_sound", after=lambda self, _: js.toPage("clicks", "on" if self.sound else "off"))
+    around(adventure.Game, "next_folder", after=lambda self, _: self.case or sound("ending", True))
+    edit.__name__, sync.__name__ = "cmd_edit", "cmd_sync"      # the game goes by these names
     keywords = re.search(r'keywords = \(([^)]*)\)', (GAME / "adventure.py").read_text(encoding="utf-8")).group(1)
     return adventure, " ".join(re.findall(r'"([^"]*)"', keywords)).split()
 
 
 async def main():
+    global playing
     adventure, keywords = prepare()
     js.toPage("ready", "")
     await js.fromPage("", "start")
     while True:
-        game = adventure.Game()
+        game = playing = adventure.Game()
+        js.toPage("clicks", "on" if game.sound else "off")
         words(game, keywords)
         await game.run()
+        sound("off")
         game.con.close()
         await read_line(adventure.D + " [press ENTER to switch the terminal back on]" + adventure.X, "line")

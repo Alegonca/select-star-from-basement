@@ -67,11 +67,12 @@ textarea { display: block; width: 100%; height: 38vh; background: var(--bg); col
 <dialog id="editor"><p>Your answer sheet. Write as many lines as you like.</p><textarea id="sheet" aria-label="Your query" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><div class="row"><button id="keep">Save it</button><button id="drop">Put it back</button></div></dialog>
 <dialog id="out"><p>Your progress is kept in this browser, on this device. To carry it elsewhere, copy this text, open this box there and paste it in.</p><textarea id="copy" aria-label="Your save, as text" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea><p id="said" class="a" role="status"></p><div class="row"><button id="take">Copy</button><button id="load">Load what is in the box</button><button id="shut">Close</button></div></dialog>
 <script type="module">
+import { Desk } from "./sounds.js";
 const $ = (id) => document.getElementById(id);
 const SAVE = "basement-save", PAST = "basement-history", DRAFT = "basement-draft";
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } } };
 const phone = matchMedia("(pointer: coarse)").matches;
-let worker, ready = false, asked = null, busySince = 0, words = [], queue = [], working = false, hurry = false, muted = store.get("basement-muted") === "1";
+let worker, ready = false, asked = null, busySince = 0, words = [], queue = [], working = false, hurry = false;
 let pending = [], past = JSON.parse(store.get(PAST) || "[]"), at = past.length, note = "", told = false;
 
 // ---------- how many letters fit ----------
@@ -146,7 +147,8 @@ async function show() {
     if (m.t === "out") { print(m.v); down(); }
     else if (m.t === "wait") { if (!hurry) await new Promise((ok) => setTimeout(ok, m.v)); }
     else if (m.t === "clear") { $("log").replaceChildren(); row = null; }
-    else if (m.t === "tune") play(JSON.parse(m.v));
+    else if (m.t === "sound") cue(...JSON.parse(m.v));
+    else if (m.t === "clicks") { clicks = m.v === "on"; if (!clicks) desk?.hush(); }
     else if (m.t === "ask") ask(m);
   }
   working = false;
@@ -183,8 +185,8 @@ function enter(text) {
 // ---------- typing ----------
 const line = $("line");
 const keepDraft = () => { try { sessionStorage.setItem(DRAFT, line.value); } catch {} };
-$("entry").addEventListener("submit", (e) => { e.preventDefault(); const v = line.value; line.value = ""; keepDraft(); enter(v); });
-line.addEventListener("input", keepDraft);
+$("entry").addEventListener("submit", (e) => { e.preventDefault(); click("enter"); const v = line.value; line.value = ""; keepDraft(); enter(v); });
+line.addEventListener("input", () => { keepDraft(); click("key"); });
 line.addEventListener("paste", (e) => {
   const text = (e.clipboardData || { getData: () => "" }).getData("text").replace(/\r/g, "").replace(/\n+$/, "");
   if (!text.includes("\n")) return;
@@ -236,21 +238,13 @@ for (const [label, what] of [["ENTER", ""], ["LOOK", "LOOK"], ["HINT", "HINT"], 
   $("keys").append(b);
 }
 
-// ---------- sound: one square wave, as it should be ----------
-let audio = null;
-function play(notes) {
-  if (muted || !audio) return;
-  let t = audio.currentTime + .02;
-  for (const [hz, ms] of notes) {
-    const o = audio.createOscillator(), g = audio.createGain();
-    o.type = "square"; o.frequency.value = hz;
-    g.gain.setValueAtTime(.05, t); g.gain.setValueAtTime(.05, t + ms / 1000 - .008); g.gain.linearRampToValueAtTime(0, t + ms / 1000);
-    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + ms / 1000);
-    t += ms / 1000;
-  }
-}
-const label = () => { $("sound").textContent = "Sound: " + (muted ? "off" : "on"); };
-$("sound").addEventListener("click", () => { muted = !muted; store.set("basement-muted", muted ? "1" : "0"); label(); });
+// ---------- sound: made in sounds.js, on cue from the game ----------
+const LOUD = ["all", "no keys", "off"];
+let desk = null, clicks = true, loud = Math.max(0, LOUD.indexOf(store.get("basement-sound") || (store.get("basement-muted") === "1" ? "off" : "all")));
+const cue = (name, after) => { if (desk && LOUD[loud] !== "off") desk.play(name, after); };
+const click = (name) => { if (desk && clicks && LOUD[loud] === "all") desk.play(name); };
+const label = () => { $("sound").textContent = "Sound: " + LOUD[loud]; };
+$("sound").addEventListener("click", () => { loud = (loud + 1) % LOUD.length; store.set("basement-sound", LOUD[loud]); if (LOUD[loud] === "off") desk?.hush(); label(); });
 label();
 
 // ---------- the answer sheet and the out-tray ----------
@@ -313,7 +307,7 @@ function broken(why) {
   else $("stage").textContent = "The terminal did not start in this browser. Reload the page, or try a recent Chrome, Edge, Firefox or Safari.";
 }
 $("go").addEventListener("click", () => {
-  try { audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {}
+  try { const audio = new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); desk = new Desk(audio); } catch {}
   told = true; $("start").hidden = true; $("keys").classList.add("on"); fit();
   if (asked === "start") answer("");
   try { line.value = sessionStorage.getItem(DRAFT) || ""; } catch {}
