@@ -49,7 +49,7 @@ function bench(ctx, out, t0) {
 }
 
 // how loud each one is, set from measurements so that none jumps out
-const LEVEL = { "key": 1.72, "enter": 0.91, "result": 1.36, "error": 1.10, "Dazzle Pemberton": 1.81, "Kevin Fourthnote": 1.09, "Madame Synthia": 0.87, "Gloria Cliffhanger": 1.37, "power": 0.87, "floppy": 0.34, "disk": 0.23, "modem": 0.30, "off": 0.76, "tube": 1.04, "printer": 0.54, "phone": 0.42, "tray": 0.35, "stamp": 0.84, "capsule": 0.33, "Walter Rewind": 0.34, "Dolores Fax": 0.40, "Chip Cufflink": 0.41, "The Masked Accountant": 0.30, "Lance Moustache": 0.33, "Trixie Highscore": 0.34, "Professor Perm": 0.60, "T.R.A.Y.": 0.40, "ending": 0.45 };
+const LEVEL = { "key": 1.76, "enter": 0.90, "result": 1.36, "error": 1.10, "Dazzle Pemberton": 1.81, "Kevin Fourthnote": 1.09, "Madame Synthia": 0.87, "Gloria Cliffhanger": 1.36, "power": 0.87, "floppy": 0.95, "disk": 0.22, "modem": 0.43, "off": 0.75, "tube": 1.04, "printer": 0.54, "phone": 0.41, "tray": 0.30, "stamp": 0.33, "capsule": 0.33, "Walter Rewind": 0.34, "Dolores Fax": 0.40, "Chip Cufflink": 0.40, "The Masked Accountant": 0.30, "Lance Moustache": 0.29, "Trixie Highscore": 0.32, "Professor Perm": 0.60, "T.R.A.Y.": 0.38, "ending": 0.44 };
 const wood = { type: "triangle", g: .2 }, buzz = { type: "square", g: .06 }, brass = { type: "sawtooth", g: .07, low: 1800, attack: .015 };
 
 export const SOUNDS = {

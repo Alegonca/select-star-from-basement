@@ -83,6 +83,10 @@ const steps = (r, t, n, gap, g, pitch = 1) => { for (let i = 0; i < n; i++) { r.
 const hum = (r, t, dur, g, f = 50) => { for (const [h, a] of [[1, .5], [2, 1], [3, .3], [4, .45], [6, .2]]) r.wave(t, dur, { f: f * h, g: (u) => g * a * Math.min(1, u * 4, (dur - u) * 6) }); };
 const motor = (r, t, dur, f, g, grit = .5) => { let p = 0; r.wave(t, dur, { f: (u) => at(f, u) * (1 + .012 * Math.sin(u * 61) + .008 * Math.sin(u * 23)), g: (u) => at(g, u), shape: (q) => .5 * Math.sin(q) + .32 * Math.sin(2 * q + 1) + .3 * Math.sin(5 * q) + .16 * Math.sin(11 * q) }); r.air(t, dur, { g: (u) => { p = .6 + .4 * Math.sin(u * TAU * at(f, u) / 9); return at(g, u) * grit * p; }, f: (u) => 6 * at(f, u) + 300, q: 1.4 }); };
 const crowd = (r, t, dur, g, rise = 1) => { for (const [f, a] of [[420, 1], [760, .9], [1180, .55], [2500, .2]]) r.air(t, dur, { g: (u) => g * a * Math.min(1, u / .35) * Math.min(1, (dur - u) / .5) * (.8 + .2 * Math.sin(u * 17 + f)), f: (u) => f * (1 + .22 * rise * Math.sin(Math.PI * Math.min(1, u / dur))), q: 3.2 }); };
+// metal dragged over metal: it sticks, lets go, sticks again, and every slip rings what it is made of
+const scrape = (r, t, dur, rate, g, tones, { rough = .5, dry = .012 } = {}) => {
+  let u = 0; while (u < dur) { const k = at(g, u) * r.rnd(.45, 1); for (const [f, share] of tones) r.ring(t + u, at(f, u) * r.rnd(.985, 1.015), dry * r.rnd(.7, 1.6), k * share); r.air(t + u, .004, { g: k * rough, f: r.rnd(2200, 5200), q: .8 }); u += 1 / (at(rate, u) * r.rnd(1 - rough * .5, 1 + rough * .5)); }
+};
 const gong = (r, t, f, g, long = 1) => { for (const [m, fall, share] of STUFF.gong) r.ring(t, f * m * r.rnd(.997, 1.003), fall * long, g * share * .5); r.air(t, .008, { g: g * .5, f: 4200, q: .8 }); };
 const snare = (r, t, g) => { r.air(t, .13, { g: (u) => g * Math.exp(-u * 30), f: 2500, q: .5 }); r.ring(t, 186, .09, g * .6); };
 const kick = (r, t, g) => r.wave(t, .16, { f: (u) => 48 + 95 * Math.exp(-u * 45), g: (u) => g * Math.exp(-u * 17) });
@@ -97,14 +101,18 @@ export const FOLEY = {
     hum(r, .35, 1.9, .012); r.air(.4, 1.85, { g: (u) => .035 * Math.min(1, u / .9) * Math.min(1, (1.85 - u) * 3), f: 420, q: .5 }); r.hit(1.25, "steel", .05, 1.7, .1);
     return r.room(.2, .16);
   },
-  floppy: (r = new Reel(4.1, 5)) => {
-    r.air(0, .16, { g: .1, f: (u) => 1500 + 4000 * u, q: 1.2 }); r.hit(.17, "plastic", .8, .75); r.hit(.205, "latch", .3, .6);      // in it goes
-    r.air(.3, 3.6, { g: (u) => .09 * Math.min(1, u * 3, (3.6 - u) * 3) * (.25 + Math.max(0, Math.sin(u * TAU * 5)) ** 5), f: (u) => 1100 + 500 * Math.sin(u * TAU * 5), q: 1.1 });      // it rubs once a turn
-    motor(r, .28, 3.65, (u) => 61 * Math.min(1, .5 + u * 1.4), (u) => .05 * Math.min(1, u * 4, (3.65 - u) * 4), .5);
-    let t = .62; t = steps(r, t, 12, .017, .36); t += .1; t = steps(r, t, 2, .1, .5, .9);
-    for (const n of [9, 9, 14]) { t = steps(r, t + .08, n, .0145, .42, .82); r.hit(t, "steel", .3, 1.5); t += .16; r.air(t - .12, .11, { g: .13, f: 700, q: 5 }); }      // it tries that part again, and again
-    t = steps(r, t + .16, 1, .1, .6, .7); t = steps(r, t + .24, 1, .1, .6, .7); t = steps(r, t + .1, 20, .0125, .34, 1.1); r.hit(t + .05, "plastic", .7, .6); 
-    return r.drive(1.6).room(.1, .12);
+  floppy: (r = new Reel(4.6, 5)) => {
+    r.air(0, .15, { g: .12, f: (u) => 1800 + 5000 * u, q: 1.2 }); scrape(r, .02, .16, 160, .05, [[2300, .6], [3700, .4]]); r.hit(.2, "latch", .4, .8);      // in it goes, not willingly
+    // the motor pulls, the disk does not turn, the motor thinks again
+    for (const [t, d, top] of [[.32, .75, 74], [1.24, .6, 66], [2.0, 1.15, 82]]) {
+      motor(r, t, d, (u) => top * (.35 + .65 * Math.min(1, u * 9)) * (1 - .55 * u / d), (u) => .085 * Math.min(1, u * 30, (d - u) * 25) * (.7 + .3 * Math.sin(u * 95)), .9);
+      scrape(r, t + .06, d - .1, (u) => 95 - 62 * u / d, (u) => .1 * (.35 + .65 * u / d), [[(u) => 1450 - 260 * u, .5], [2620, .5], [4150, .35]], { rough: .8, dry: .02 });
+      r.hit(t + d, "latch", .5, .62); r.air(t + d, .03, { g: .16, f: 3200, q: 1 });
+    }
+    r.wave(2.45, .6, { f: (u) => 1240 + 420 * u + 45 * Math.sin(u * 210), g: (u) => .035 * Math.sin(Math.PI * u / .6) * (.6 + .4 * Math.sin(u * 133)), shape: (p) => Math.sin(p) + .5 * Math.sin(2 * p) + .35 * Math.sin(3 * p) });      // plastic, complaining
+    for (const t of [3.3, 3.39, 3.48, 3.62]) { r.hit(t, "latch", .34, r.rnd(.75, .95)); scrape(r, t + .01, .045, 240, .07, [[1900, .6], [3300, .4]]); }      // the arm, against something
+    r.hit(3.8, "latch", .75, .55); r.air(3.82, .5, { g: (u) => .15 * Math.min(1, u * 20) * Math.exp(-u * 4) * (.55 + .45 * Math.sin(u * TAU * (7 + 9 * u))), f: (u) => 900 + 1500 * u, q: 1 }); motor(r, 3.82, .6, (u) => 60 + 70 * Math.min(1, u * 3), (u) => .05 * Math.min(1, u * 20, (.6 - u) * 5), .5);      // and suddenly it is fine
+    return r.through(170, 6500, 1.5).room(.08, .1);
   },
   disk: (r = new Reel(2.1, 8)) => {
     motor(r, 0, 2, 58, (u) => .042 * Math.min(1, u * 9, (2 - u) * 5), .6); r.air(0, 2, { g: (u) => .07 * Math.min(1, u * 6, (2 - u) * 5) * Math.max(0, Math.sin(u * TAU * 5)) ** 4, f: 1500, q: 1.3 });
@@ -112,12 +120,19 @@ export const FOLEY = {
     r.air(t + .03, .2, { g: .1, f: (u) => 520 + 500 * u, q: 8 }); t = steps(r, t + .27, 5, .021, .45, .95); steps(r, t + .1, 1, .1, .65, .7);
     return r.drive(1.6).room(.1, .12);
   },
-  modem: (r = new Reel(3.7, 9)) => {
-    r.hit(0, "latch", .25, .6); const two = (t, d, a, b, g = .13) => { r.wave(t, d, { f: a, g }); r.wave(t, d, { f: b, g }); }; two(.08, .28, 350, 440, .08);
-    [[697, 1336], [852, 1209], [770, 1477], [941, 1336], [697, 1209], [852, 1477]].forEach(([a, b], i) => two(.42 + i * .1, .062, a, b)); r.hit(1.12, "latch", .16, .8); r.air(1.1, 2.4, { g: .012, f: 1500, q: .4 });
+  modem: (r = new Reel(3.8, 9)) => {
+    r.hit(0, "latch", .25, .6); const two = (t, d, a, b, g = .13) => { r.wave(t, d, { f: a, g }); r.wave(t, d, { f: b, g }); }; two(.08, .28, 350, 440, .1);
+    [[697, 1336], [852, 1209], [770, 1477], [941, 1336], [697, 1209], [852, 1477]].forEach(([a, b], i) => two(.42 + i * .1, .062, a, b)); r.hit(1.12, "latch", .16, .8); r.air(1.1, 2.4, { g: .02, f: 1500, q: .4 });
     r.wave(1.2, .34, { f: 2140, g: .13 }); two(1.6, .3, 1230, 2310); for (let i = 0; i < 15; i++) r.wave(1.95 + i * .024, .024, { f: i % 2 ? 1650 : 980, g: .15 });
     r.wave(2.36, .7, { f: (u) => 1700 + 260 * Math.sin(u * 190), g: .12 }); r.air(2.36, .75, { g: (u) => .3 * (.7 + .3 * Math.sign(Math.sin(u * 47))), f: 1800, q: .8 }); r.air(2.62, .1, { g: .4, f: 2700, q: 6 }); r.hit(3.14, "latch", .3, .6);
-    return r.through(420, 2600, 2.2).room(.08, .1);
+    r.through(520, 1900, 5);
+    // the speaker: a torn cone that rattles when pushed, a loose wire, and very little else
+    let env = 0, held = 0, cut = 1, next = 0; const x = r.x; for (let i = 0; i < x.length; i++) {
+      env += .002 * (Math.abs(x[i]) - env); if (i >= next) { cut = r.rnd() < .16 ? r.rnd(.05, .35) : 1; next = i + r.rnd(.02, cut < 1 ? .05 : .22) * RATE; }
+      if (!(i % 7)) held = Math.round(x[i] * 11) / 11; const buzz = Math.sin(i / RATE * TAU * 187) > .72 ? r.rnd(-1, 1) * env * 1.6 : 0; x[i] = (Math.max(held, -.13) * 1.1 + buzz) * cut;
+    }
+    for (let i = 0; i < 40; i++) r.air(r.rnd(.05, 3.2), .003, { g: r.rnd(.1, .5), f: r.rnd(900, 2600), q: 1 });
+    r.through(480, 2300, 1.6); r.wave(0, 3.4, { f: 100, g: .012, shape: (p) => Math.sin(p) + .6 * Math.sin(3 * p) + .5 * Math.sin(5 * p) }); return r.room(.04, .12);
   },
   off: (r = new Reel(2.9, 12)) => {
     r.hit(.01, "bakelite", .85, .62); r.hit(.05, "steel", .4, .8); r.hit(.09, "plastic", .5, .5);
@@ -154,14 +169,27 @@ export const FOLEY = {
     const v = new Reel(3.3, 20); v.air(1.98, 1.2, { g: .02, f: 1500, q: .5 }); v.say(2.12, [[0, 128, 400, 900, 2300, 0, 0, 900], [.05, 135, 330, 800, 2300, 1, 0, 900], [.16, 150, 640, 1100, 2400, 1, 0, 900], [.24, 132, 350, 820, 2300, .5, 0, 900], [.36, 142, 560, 1500, 2500, 1, 0, 900], [.46, 120, 340, 900, 2300, .45, 0, 900], [.6, 168, 620, 1250, 2400, 1, 0, 900], [.78, 205, 420, 1000, 2300, .8, 0, 900], [.9, 215, 400, 900, 2300, 0, 0, 900]], { g: .9 });      // the next desk, speaking
     r.mix(v.through(500, 2300, 3), 0, .55); return r.room(.22, .16);
   },
-  tray: (r = new Reel(1.6, 21)) => {
-    r.hit(.01, "latch", .5, .55); r.hit(.04, "steel", .3, 1.2);
-    r.air(.07, .56, { g: (u) => .14 * Math.min(1, u * 14) * (.55 + .45 * Math.sin(u * 125)), f: (u) => 420 + 700 * u, q: 1.4 }); for (let t = .09; t < .62; t += r.rnd(.02, .04)) r.hit(t, "steel", r.rnd(.05, .13), 1.3 + t * .6, .3);      // forty years of not being oiled
-    r.wave(.2, .36, { f: (u) => 610 + 260 * u + 30 * Math.sin(u * 90), g: (u) => .022 * Math.sin(Math.PI * u / .36), shape: (p) => Math.sin(p) + .5 * Math.sin(2 * p) + .4 * Math.sin(3 * p) });
-    r.hit(.65, "steel", 1, .72); r.hit(.69, "steel", .4, 1.05); for (const [t, f] of [[.95, 2600], [1.03, 3100], [1.1, 3600]]) r.air(t, .05, { g: (u) => .16 * Math.exp(-u * 60), f, q: .8 });
-    return r.room(.35, .24);
+  tray: (r = new Reel(2.6, 21)) => {
+    for (const t of [.01, .17]) { r.hit(t, "steel", .35, 1.7); r.hit(t + .012, "latch", .4, .6); }      // it is stuck; it is pulled again
+    const pull = (u) => (u < .35 ? 26 + 60 * u : 60 + 150 * (u - .35));
+    scrape(r, .34, 1.15, pull, (u) => .2 * (.55 + .45 * Math.sin(u * 23) ** 2), [[(u) => 640 + 190 * u, .5], [(u) => 1130 + 260 * u, .6], [(u) => 1890 + 330 * u, .5], [3270, .35], [4710, .25]], { rough: .9, dry: .05 });
+    for (const [t, d, f, to] of [[.42, .34, 1050, 1420], [.86, .2, 1500, 1330], [1.1, .4, 1180, 1960]]) r.wave(t, d, { f: (u) => f + (to - f) * u / d + 35 * Math.sin(u * 240), g: (u) => .06 * Math.sin(Math.PI * u / d) * (.55 + .45 * Math.sin(u * 310)), shape: (p) => Math.sin(p) + .7 * Math.sin(2 * p) + .5 * Math.sin(3 * p) + .3 * Math.sin(5 * p) });      // rust, singing
+    r.air(.34, 1.2, { g: (u) => .08 * Math.min(1, u * 8, (1.2 - u) * 8) * r.rnd(.3, 1), f: (u) => 2300 + 900 * u, q: .9 });
+    r.hit(1.52, "steel", 1.1, .95); r.hit(1.55, "steel", .7, 1.55); r.hit(1.6, "cup", .1, .8, .2); for (let i = 0, t = 1.68; i < 7; i++) { r.hit(t, "steel", .22 * .78 ** i, 2 + i * .05, .4); t += .085 * .86 ** i; }      // the end of the rail, and it shakes
+    for (let i = 0; i < 14; i++) r.air(1.62 + r.rnd(0, .5), .004, { g: r.rnd(.03, .1), f: r.rnd(3500, 6500), q: 1.5 });      // flakes
+    return r.through(150, 7000).room(.35, .22);
   },
-  stamp: (r = new Reel(1, 22)) => { r.hit(.01, "plastic", .12, .8); r.air(.05, .1, { g: .05, f: 700, q: 1 }); r.hit(.17, "wood", 1.1, .75); r.hit(.175, "steel", .35, .7); r.hit(.2, "latch", .14, .5); r.air(.36, .09, { g: (u) => .12 * Math.exp(-u * 25), f: 1100, q: 2 }); return r.room(.25, .2); },
+  stamp: (r = new Reel(4, 22)) => {
+    for (let i = 0; i < 7; i++) { r.hit(.02 + i * .058, "latch", .3 + i * .03, .62 + i * .035); r.ring(.02 + i * .058, 2100 + i * 90, .02, .05); }      // the lever is wound back
+    scrape(r, .43, .16, 120, .09, [[1500, .5], [2750, .5]], { rough: .7 });
+    r.hit(.64, "steel", 1.1, .6); r.hit(.645, "wood", 1.1, .6); r.hit(.66, "steel", .7, .637); r.hit(.69, "latch", .5, .45);      // down
+    for (let i = 0; i < 9; i++) r.wave(.72 + i * .045, .06, { f: 196 - i * 3, g: .1 * .8 ** i, shape: (p) => Math.sin(p) + .6 * Math.sin(2.76 * p) + .5 * Math.sin(5.4 * p) });      // a spring, wobbling
+    motor(r, 1.12, .3, (u) => 88 - 110 * u, (u) => .1 * Math.min(1, u * 30, (.3 - u) * 20), .9); r.hit(1.44, "latch", .55, .55);      // it jams on the way up
+    r.hit(1.62, "steel", .75, .53); r.hit(1.625, "wood", .8, .52); r.hit(1.68, "plastic", .35, .6); r.hit(1.74, "plastic", .2, .66);      // and stamps it again, to be sure
+    // then the clerk: a short breath in, a long one out
+    r.say(2.02, [[0, 110, 500, 1500, 2500, 0, 0, 1500], [.16, 110, 560, 1600, 2600, 0, .5, 1900], [.34, 110, 560, 1600, 2600, 0, .32, 2100], [.42, 150, 600, 1250, 2500, 0, .02, 1500], [.5, 148, 680, 1200, 2450, .3, .9, 1500], [.72, 128, 640, 1120, 2400, .24, 1, 1250], [1.05, 104, 520, 980, 2350, .1, .7, 950], [1.4, 90, 430, 880, 2300, .02, .35, 720], [1.75, 84, 400, 850, 2300, 0, 0, 600]], { g: 1.15, breath: .5, hiss: .8 });
+    return r.room(.25, .18);
+  },
   capsule: (r = new Reel(1.7, 23)) => { const w = new Reel(1.7, 24); let g = .1; for (let t = .02; t < .55; t += r.rnd(.03, .09)) { w.hit(t, "brass", g, r.rnd(.6, .9)); g *= 1.3; } w.air(0, .66, { g: (u) => .2 * (u / .66) ** 2, f: (u) => 380 + 700 * u, q: 1.5 }); r.mix(w.room(.5, .5)); r.hit(.66, "brass", .8, .7); r.hit(.69, "wood", .7, .9); r.hit(.9, "plastic", .4, .6); r.hit(1.01, "plastic", .25, .66); r.hit(1.09, "plastic", .15, .7); return r.room(.25, .2); },
 
   // ---------- the regulars ----------
